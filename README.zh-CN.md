@@ -2,6 +2,8 @@
 
 [English](README.md) | **简体中文** | [한국어](README.ko-KR.md)
 
+📖 **在线文档：** [https://homelei.github.io/Image-Sensor-ISP-Knowledge/zh-CN/](https://homelei.github.io/Image-Sensor-ISP-Knowledge/zh-CN/)
+
 这是一个系统整理 **图像传感器（Image Sensor）** 与 **图像信号处理（ISP）** 知识的开源文档库，从镜头光学一直讲到传感器时序、噪声、接口、ISP 流水线、3A、HDR、画质评测、调校、AI ISP 和嵌入式部署，最后用一个传感器 Bring-up 案例把前面的知识串起来。
 
 ## 适合谁阅读

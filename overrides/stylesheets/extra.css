@@ -1,0 +1,81 @@
+/* Image Sensor & ISP Knowledge – site styles.
+   Restrained, technical look: deep blue primary, teal accent. */
+
+:root {
+  --md-primary-fg-color:        #1f4e79;
+  --md-primary-fg-color--light: #2d6aa3;
+  --md-primary-fg-color--dark:  #163a5c;
+  --md-primary-bg-color:        #ffffff;
+  --md-accent-fg-color:         #0f8b8d;
+  --md-accent-fg-color--transparent: rgba(15, 139, 141, 0.1);
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color:        #18324d;
+  --md-primary-fg-color--light: #234870;
+  --md-primary-fg-color--dark:  #10243a;
+  --md-accent-fg-color:         #4fd1c5;
+  --md-accent-fg-color--transparent: rgba(79, 209, 197, 0.1);
+  --md-default-bg-color:        #121820;
+  --md-typeset-a-color:         #7cc4ff;
+}
+
+/* CJK-friendly font stack after the Latin text font. */
+.md-typeset,
+.md-nav,
+.md-header {
+  font-family: var(--md-text-font-family), "PingFang SC", "Microsoft YaHei",
+    "Noto Sans CJK SC", "Apple SD Gothic Neo", "Malgun Gothic",
+    "Noto Sans CJK KR", sans-serif;
+}
+
+/* Comfortable reading width and line height. */
+.md-grid { max-width: 1440px; }
+.md-typeset { line-height: 1.75; }
+.md-typeset h1 { font-weight: 700; letter-spacing: -0.01em; color: var(--md-default-fg-color); }
+.md-typeset h2 {
+  font-weight: 600;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+/* Tables: full width, zebra rows, compact header. */
+.md-typeset table:not([class]) {
+  display: table;
+  width: 100%;
+  font-size: 0.72rem;
+}
+.md-typeset table:not([class]) th {
+  background-color: var(--md-default-fg-color--lightest);
+  font-weight: 600;
+}
+.md-typeset table:not([class]) tbody tr:nth-child(2n) {
+  background-color: rgba(127, 127, 127, 0.04);
+}
+
+/* Images: centered, never wider than the content. */
+.md-typeset img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1em auto;
+  border-radius: 4px;
+}
+
+/* Mermaid diagrams: center and allow horizontal scroll on small screens. */
+.md-typeset .mermaid {
+  text-align: center;
+  overflow-x: auto;
+}
+
+/* Display math: scroll instead of overflowing on narrow screens. */
+.md-typeset div.arithmatex {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Code blocks: slightly smaller font. */
+.md-typeset pre > code { font-size: 0.78rem; }
+
+/* Language switcher: always show the label next to the icon on wide screens. */
+.md-header__option .md-select__inner { min-width: 7rem; }

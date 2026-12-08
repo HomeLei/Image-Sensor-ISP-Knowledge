@@ -2,6 +2,8 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md) | **한국어**
 
+📖 **온라인 문서:** [https://homelei.github.io/Image-Sensor-ISP-Knowledge/ko-KR/](https://homelei.github.io/Image-Sensor-ISP-Knowledge/ko-KR/)
+
 **이미지 센서(Image Sensor)** 와 **이미지 신호 처리(ISP)** 지식을 체계적으로 정리한 오픈 문서 저장소입니다. 렌즈 광학부터 센서 타이밍, 노이즈, 인터페이스, ISP 파이프라인, 3A, HDR, 화질 평가, 튜닝, AI ISP, 임베디드 배포까지 다루며, 마지막 장에서 센서 Bring-up 사례로 앞의 내용을 하나로 연결합니다.
 
 ## 대상 독자

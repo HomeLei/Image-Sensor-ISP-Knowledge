@@ -1,0 +1,182 @@
+# MkDocs configuration for the Image Sensor & ISP Knowledge site.
+#
+# Local preview:  pip install -r requirements.txt && mkdocs serve
+# Strict build:   mkdocs build --strict
+#
+# Source layout (unchanged from the GitHub repository):
+#   docs/en/      English (default, served at the site root)
+#   docs/zh-CN/   Simplified Chinese (served at /zh-CN/)
+#   docs/ko-KR/   Korean (served at /ko-KR/)
+
+site_name: Image Sensor & ISP Knowledge
+site_description: >-
+  An open knowledge base on image sensors and image signal processing (ISP):
+  optics, sensor timing, noise, interfaces, ISP pipeline, 3A, HDR, image
+  quality, tuning, AI ISP and embedded deployment.
+site_url: https://homelei.github.io/Image-Sensor-ISP-Knowledge/
+repo_url: https://github.com/HomeLei/Image-Sensor-ISP-Knowledge
+repo_name: HomeLei/Image-Sensor-ISP-Knowledge
+edit_uri: edit/main/docs/
+copyright: Image Sensor & ISP Knowledge
+
+docs_dir: docs
+use_directory_urls: true
+
+# Extra folders `mkdocs serve` reloads on (docs/ and mkdocs.yml are watched anyway).
+watch:
+  - assets
+  - hooks
+  - overrides
+
+theme:
+  name: material
+  language: en
+  custom_dir: overrides
+  icon:
+    logo: material/camera-iris
+    repo: fontawesome/brands/github
+  favicon: assets/favicon.svg
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to system preference
+  features:
+    - navigation.top
+    - navigation.footer
+    - navigation.tracking
+    - navigation.path
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - content.tooltips
+    - content.action.view
+    - content.action.edit
+
+plugins:
+  - search:
+      separator: '[\s​\-_,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
+  - i18n:
+      docs_structure: folder
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          name: English
+          default: true
+          build: true
+          site_name: Image Sensor & ISP Knowledge
+        - locale: zh-CN
+          name: 简体中文
+          build: true
+          site_name: Image Sensor & ISP 知识库
+          site_description: 系统整理图像传感器与图像信号处理（ISP）知识的开源文档库。
+          theme:
+            language: zh
+        - locale: ko-KR
+          name: 한국어
+          build: true
+          site_name: 이미지 센서 & ISP 지식 저장소
+          site_description: 이미지 센서와 이미지 신호 처리(ISP) 지식을 체계적으로 정리한 오픈 문서 저장소입니다.
+          theme:
+            language: ko
+
+hooks:
+  - hooks/site_links.py
+
+# Page titles come from each page's own "# heading", so the same nav
+# shows English, Chinese or Korean titles depending on the language.
+nav:
+  - README.md
+  - 01_Optics/README.md
+  - 02_Image_Sensor/README.md
+  - 03_Sensor_Timing/README.md
+  - 04_Sensor_Noise/README.md
+  - 05_Sensor_Interface/README.md
+  - 06_Image_Format/README.md
+  - 07_ISP_Pipeline/README.md
+  - 08_3A_Algorithms/README.md
+  - 09_HDR/README.md
+  - 10_Image_Quality/README.md
+  - 11_ISP_Tuning/README.md
+  - 12_AI_ISP/README.md
+  - 13_Embedded_Deployment/README.md
+  - 14_Sensor_Case_Study/README.md
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      permalink_title: Anchor link to this section
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/HomeLei/Image-Sensor-ISP-Knowledge
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
