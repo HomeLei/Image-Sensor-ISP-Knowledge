@@ -37,6 +37,33 @@ _LANG_BAR = re.compile(r"^\s*" + _LANG_ITEM + r"(?:\s*\|\s*" + _LANG_ITEM + r")+
 _MD_TARGET = re.compile(r"(\]\()([^)\s]+)((?:\s+\"[^\"]*\")?\))")
 _HTML_TARGET = re.compile(r"""((?:src|href)=["'])([^"']+)(["'])""")
 _FENCE = re.compile(r"^\s*(```|~~~)")
+# Mermaid front matter added to every diagram on the site.
+MERMAID_CONFIG = ["---", "config:", "  flowchart:", "    useMaxWidth: false", "---"]
+# A numbered list item whose link text already starts with the chapter number,
+# e.g. "1. [01 Optics](01_Optics/README.md)".
+_CHAPTER_ITEM = re.compile(r"^\d+\.\s+(\[\d{2}\s[^\]]*\]\([^)]*\).*)$")
+
+
+def _unnumber_chapter_lists(lines):
+    """Show chapter lists without the extra 1. 2. 3. list numbers.
+
+    The chapter titles already carry their number ("01 Optics"), so the
+    ordered-list numbers would repeat it. Such lists are wrapped in a
+    <div class="chapter-list"> that the site CSS shows without markers.
+    """
+    out = []
+    i = 0
+    while i < len(lines):
+        if _CHAPTER_ITEM.match(lines[i]):
+            block = []
+            while i < len(lines) and _CHAPTER_ITEM.match(lines[i]):
+                block.append("- " + _CHAPTER_ITEM.match(lines[i]).group(1))
+                i += 1
+            out += ['<div class="chapter-list" markdown>', ""] + block + ["", "</div>"]
+        else:
+            out.append(lines[i])
+            i += 1
+    return out
 
 
 def _repo_root(config) -> str:
@@ -91,10 +118,17 @@ def on_page_markdown(markdown, page, config, files):
 
     out = []
     in_fence = False
-    for line in markdown.split("\n"):
+    lines = markdown.split("\n")
+    for idx, line in enumerate(lines):
         if _FENCE.match(line):
             in_fence = not in_fence
             out.append(line)
+            has_own_config = idx + 1 < len(lines) and lines[idx + 1].strip() == "---"
+            if in_fence and line.strip().lower() == "```mermaid" and not has_own_config:
+                # Render at natural size; wide diagrams scroll horizontally
+                # instead of being shrunk to the content width. Diagrams with
+                # their own front matter keep their settings.
+                out += MERMAID_CONFIG
             continue
         if in_fence:
             out.append(line)
@@ -110,4 +144,4 @@ def on_page_markdown(markdown, page, config, files):
             line,
         )
         out.append(line)
-    return "\n".join(out)
+    return "\n".join(_unnumber_chapter_lists(out))

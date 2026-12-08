@@ -7,20 +7,23 @@ ISP（Image Signal Processor）把传感器输出的 RAW 数据转换为人眼�
 ## 1. 典型流程
 
 ```mermaid
-flowchart LR
-    A[Sensor RAW] --> B[BLC 黑电平校正]
-    B --> C[DPC 坏点校正]
-    C --> D[LSC 镜头阴影校正]
-    D --> E[RAW 降噪]
-    E --> F[AWB 增益]
-    F --> G[Demosaic 去马赛克]
-    G --> H[CCM 颜色校正]
-    H --> I[Gamma / Tone Mapping]
-    I --> J[RGB to YUV]
-    J --> K[YUV 降噪]
-    K --> L[锐化 / 边缘增强]
-    L --> M[色彩增强 / 缩放]
-    M --> N[输出 YUV]
+---
+config:
+  flowchart:
+    nodeSpacing: 20
+    rankSpacing: 25
+    padding: 8
+---
+flowchart TB
+    subgraph raw["RAW 域"]
+        direction LR
+        A["Sensor<br/>RAW"] --> B["BLC<br/>黑电平校正"] --> C["DPC<br/>坏点校正"] --> D["LSC<br/>镜头阴影校正"] --> E["RAW<br/>降噪"] --> F["AWB<br/>增益"] --> G["Demosaic<br/>去马赛克"]
+    end
+    subgraph rgb["RGB / YUV 域"]
+        direction LR
+        H["CCM<br/>颜色校正"] --> I["Gamma /<br/>Tone Mapping"] --> J["RGB<br/>to YUV"] --> K["YUV<br/>降噪"] --> L["锐化 /<br/>边缘增强"] --> M["色彩增强 /<br/>缩放"] --> N["输出<br/>YUV"]
+    end
+    raw --> rgb
 ```
 
 ## 2. 各模块说明

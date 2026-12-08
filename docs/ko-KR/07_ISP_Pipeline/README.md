@@ -7,20 +7,23 @@ ISP(Image Signal Processor)는 센서가 출력한 RAW 데이터를 사람 눈�
 ## 1. 일반적인 흐름
 
 ```mermaid
-flowchart LR
-    A[Sensor RAW] --> B[BLC 블랙 레벨 보정]
-    B --> C[DPC 불량 화소 보정]
-    C --> D[LSC 렌즈 쉐이딩 보정]
-    D --> E[RAW 노이즈 제거]
-    E --> F[AWB 게인]
-    F --> G[Demosaic 디모자이크]
-    G --> H[CCM 색 보정]
-    H --> I[Gamma / 톤 매핑]
-    I --> J[RGB to YUV]
-    J --> K[YUV 노이즈 제거]
-    K --> L[샤프닝]
-    L --> M[색 강조 / 스케일링]
-    M --> N[YUV 출력]
+---
+config:
+  flowchart:
+    nodeSpacing: 20
+    rankSpacing: 25
+    padding: 8
+---
+flowchart TB
+    subgraph raw["RAW 영역"]
+        direction LR
+        A["Sensor<br/>RAW"] --> B["BLC<br/>블랙 레벨 보정"] --> C["DPC<br/>불량 화소 보정"] --> D["LSC<br/>렌즈 쉐이딩 보정"] --> E["RAW<br/>노이즈 제거"] --> F["AWB<br/>게인"] --> G["Demosaic<br/>디모자이크"]
+    end
+    subgraph rgb["RGB / YUV 영역"]
+        direction LR
+        H["CCM<br/>색 보정"] --> I["Gamma /<br/>톤 매핑"] --> J["RGB<br/>to YUV"] --> K["YUV<br/>노이즈 제거"] --> L["샤프닝"] --> M["색 강조 /<br/>스케일링"] --> N["YUV<br/>출력"]
+    end
+    raw --> rgb
 ```
 
 ## 2. 모듈 설명

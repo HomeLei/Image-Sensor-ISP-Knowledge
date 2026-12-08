@@ -62,7 +62,7 @@
   border-radius: 4px;
 }
 
-/* Mermaid diagrams: center and allow horizontal scroll on small screens. */
+/* Mermaid diagrams: natural size, centered; wide ones scroll horizontally. */
 .md-typeset .mermaid {
   text-align: center;
   overflow-x: auto;
@@ -79,3 +79,14 @@
 
 /* Language switcher: always show the label next to the icon on wide screens. */
 .md-header__option .md-select__inner { min-width: 7rem; }
+
+/* Chapter lists: titles already carry "01", "02"…, so no list markers. */
+.md-typeset .chapter-list ul {
+  list-style: none;
+  margin-left: 0;
+  padding-left: 0;
+}
+.md-typeset .chapter-list ul li {
+  margin-left: 0;
+  margin-bottom: 0.35em;
+}

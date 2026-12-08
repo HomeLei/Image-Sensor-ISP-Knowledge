@@ -7,20 +7,23 @@ The ISP (image signal processor) turns sensor RAW data into an image that looks 
 ## 1. Typical flow
 
 ```mermaid
-flowchart LR
-    A[Sensor RAW] --> B[BLC black level]
-    B --> C[DPC defect pixels]
-    C --> D[LSC lens shading]
-    D --> E[RAW denoise]
-    E --> F[AWB gains]
-    F --> G[Demosaic]
-    G --> H[CCM color correction]
-    H --> I[Gamma / tone mapping]
-    I --> J[RGB to YUV]
-    J --> K[YUV denoise]
-    K --> L[Sharpening]
-    L --> M[Color enhance / scaling]
-    M --> N[YUV output]
+---
+config:
+  flowchart:
+    nodeSpacing: 20
+    rankSpacing: 25
+    padding: 8
+---
+flowchart TB
+    subgraph raw["RAW domain"]
+        direction LR
+        A["Sensor<br/>RAW"] --> B["BLC<br/>black level"] --> C["DPC<br/>defect pixels"] --> D["LSC<br/>lens shading"] --> E["RAW<br/>denoise"] --> F["AWB<br/>gains"] --> G["Demosaic"]
+    end
+    subgraph rgb["RGB / YUV domain"]
+        direction LR
+        H["CCM<br/>color correction"] --> I["Gamma /<br/>tone mapping"] --> J["RGB<br/>to YUV"] --> K["YUV<br/>denoise"] --> L["Sharpening"] --> M["Color enhance /<br/>scaling"] --> N["YUV<br/>output"]
+    end
+    raw --> rgb
 ```
 
 ## 2. Blocks
