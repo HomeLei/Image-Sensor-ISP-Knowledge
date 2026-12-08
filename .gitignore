@@ -1,0 +1,17 @@
+# Example outputs
+examples/**/output_*.ppm
+examples/**/output_*.png
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Large RAW captures
+*.raw
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
