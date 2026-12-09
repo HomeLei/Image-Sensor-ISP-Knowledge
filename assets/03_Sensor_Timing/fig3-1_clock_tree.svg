@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 490" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13">
+  <title>Figure 3-1. Sensor clock tree (generic, MIPI CCS style)</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="488" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="24" y="32" font-size="16" font-weight="600" fill="#1f2328">Sensor clock tree (generic model, names follow MIPI CCS / Linux ccs driver)</text>
+
+  <!-- input clock -->
+  <rect x="24" y="170" width="150" height="74" rx="6" fill="#eef4fa" stroke="#1f4e79"/>
+  <text x="99" y="192" text-anchor="middle" font-weight="600" fill="#1f4e79">External clock</text>
+  <text x="99" y="211" text-anchor="middle" fill="#1f2328">INCK / EXTCLK / MCLK</text>
+  <text x="99" y="230" text-anchor="middle" fill="#57606a">f_ext (e.g. 24 MHz)</text>
+
+  <!-- pre-div -->
+  <rect x="204" y="180" width="110" height="54" rx="6" fill="#ffffff" stroke="#57606a"/>
+  <text x="259" y="202" text-anchor="middle" fill="#1f2328">Pre-PLL divider</text>
+  <text x="259" y="221" text-anchor="middle" fill="#57606a">÷ pre_pll_clk_div</text>
+
+  <!-- PLL -->
+  <rect x="344" y="172" width="120" height="70" rx="6" fill="#fff7e6" stroke="#b45309"/>
+  <text x="404" y="196" text-anchor="middle" font-weight="600" fill="#b45309">PLL (VCO)</text>
+  <text x="404" y="215" text-anchor="middle" fill="#1f2328">× pll_multiplier</text>
+  <text x="404" y="233" text-anchor="middle" fill="#57606a">f_pll</text>
+
+  <line x1="174" y1="207" x2="202" y2="207" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="314" y1="207" x2="342" y2="207" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M464,207 H490 V113 H518" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M490,207 V317 H518" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- VT branch -->
+  <text x="520" y="70" font-weight="600" fill="#0f6f71">VT branch (video timing: pixel array, ADC, line/frame counters)</text>
+  <rect x="520" y="86" width="110" height="54" rx="6" fill="#ffffff" stroke="#57606a"/>
+  <text x="575" y="108" text-anchor="middle" fill="#1f2328">÷ sys_clk_div</text>
+  <text x="575" y="127" text-anchor="middle" fill="#57606a">vt sys clock</text>
+  <rect x="652" y="86" width="110" height="54" rx="6" fill="#ffffff" stroke="#57606a"/>
+  <text x="707" y="108" text-anchor="middle" fill="#1f2328">÷ pix_clk_div</text>
+  <text x="707" y="127" text-anchor="middle" fill="#57606a">vt pixel clock</text>
+  <rect x="784" y="86" width="92" height="54" rx="6" fill="#ffffff" stroke="#57606a"/>
+  <text x="830" y="108" text-anchor="middle" fill="#1f2328">× vt_lanes</text>
+  <text x="830" y="127" text-anchor="middle" fill="#57606a">pixel paths</text>
+  <line x1="630" y1="113" x2="650" y2="113" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="762" y1="113" x2="782" y2="113" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="876" y1="113" x2="896" y2="113" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="898" y="80" width="126" height="66" rx="6" fill="#e6f6f6" stroke="#0f8b8d"/>
+  <text x="961" y="101" text-anchor="middle" font-weight="600" fill="#0f6f71">Pixel rate</text>
+  <text x="961" y="119" text-anchor="middle" fill="#1f2328">f_pix [pixel/s]</text>
+  <text x="961" y="137" text-anchor="middle" font-size="11" fill="#57606a">HTS counts its periods</text>
+
+  <!-- OP branch -->
+  <text x="520" y="274" font-weight="600" fill="#1f4e79">OP branch (operational timing: output FIFO and MIPI transmitter)</text>
+  <rect x="520" y="290" width="110" height="54" rx="6" fill="#ffffff" stroke="#57606a"/>
+  <text x="575" y="312" text-anchor="middle" fill="#1f2328">÷ sys_clk_div</text>
+  <text x="575" y="331" text-anchor="middle" fill="#57606a">op sys clock</text>
+  <rect x="652" y="290" width="110" height="54" rx="6" fill="#ffffff" stroke="#57606a"/>
+  <text x="707" y="312" text-anchor="middle" fill="#1f2328">÷ pix_clk_div</text>
+  <text x="707" y="331" text-anchor="middle" fill="#57606a">op pixel clock</text>
+  <line x1="630" y1="317" x2="650" y2="317" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="762" y1="317" x2="782" y2="317" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="784" y="280" width="240" height="80" rx="6" fill="#eef4fa" stroke="#1f4e79"/>
+  <text x="904" y="301" text-anchor="middle" font-weight="600" fill="#1f4e79">Output FIFO + CSI-2 transmitter</text>
+  <text x="904" y="321" text-anchor="middle" fill="#1f2328">lane bit rate R_lane [bit/s per lane]</text>
+  <text x="904" y="341" text-anchor="middle" fill="#1f2328">D-PHY: link_freq = R_lane / 2 (3.1)</text>
+  <text x="520" y="380" fill="#57606a">Linux CCS code: op sys clock (SDR) = link_freq × 2 × N_lane</text>
+  <text x="520" y="398" fill="#57606a">(per lane in the lane-speed model)</text>
+
+  <!-- notes -->
+  <text x="24" y="434" fill="#57606a">• Two clock domains, often from one PLL: the pixel rate sets line and frame time; the OP clocks set the MIPI link rate. The output FIFO limits how far</text>
+  <text x="34" y="452" fill="#57606a">their rates may differ. Some sensors have no separate OP clocks; others have a second PLL front end for OP (dual PLL).</text>
+  <text x="24" y="474" fill="#57606a">• Register names, dividers and PLL structure differ between sensors. Always map registers using the datasheet.</text>
+</svg>

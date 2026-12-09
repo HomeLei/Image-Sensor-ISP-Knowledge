@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13">
+  <title>Figure 3-5. Exposure and gain control latency (frame delay)</title>
+  <defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker></defs>
+  <rect x="1" y="1" width="958" height="468" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="24" y="32" font-size="16" font-weight="600" fill="#1f2328">Control latency: exposure and analogue gain take effect on different frames</text>
+  <text x="118" y="102" text-anchor="end" font-weight="600" fill="#1f2328">Sensor output</text>
+  <text x="118" y="162" text-anchor="end" font-weight="600" fill="#1f2328">Register write</text>
+  <text x="118" y="222" text-anchor="end" font-weight="600" fill="#1f2328">Analogue gain</text>
+  <text x="118" y="282" text-anchor="end" font-weight="600" fill="#1f2328">Exposure</text>
+  <text x="118" y="342" text-anchor="end" font-weight="600" fill="#1f2328">Image brightness</text>
+  <rect x="130" y="80" width="184" height="34" rx="4" fill="#eef4fa" stroke="#1f4e79"/><text x="222.0" y="102" text-anchor="middle" fill="#1f4e79" font-weight="600">Frame N</text>
+  <rect x="320" y="80" width="184" height="34" rx="4" fill="#eef4fa" stroke="#1f4e79"/><text x="412.0" y="102" text-anchor="middle" fill="#1f4e79" font-weight="600">Frame N+1</text>
+  <rect x="510" y="80" width="184" height="34" rx="4" fill="#eef4fa" stroke="#1f4e79"/><text x="602.0" y="102" text-anchor="middle" fill="#1f4e79" font-weight="600">Frame N+2</text>
+  <rect x="700" y="80" width="184" height="34" rx="4" fill="#eef4fa" stroke="#1f4e79"/><text x="792.0" y="102" text-anchor="middle" fill="#1f4e79" font-weight="600">Frame N+3</text>
+  <line x1="127" y1="70" x2="127" y2="360" stroke="#d0d7de" stroke-dasharray="4 4"/>
+  <line x1="317" y1="70" x2="317" y2="360" stroke="#d0d7de" stroke-dasharray="4 4"/>
+  <line x1="507" y1="70" x2="507" y2="360" stroke="#d0d7de" stroke-dasharray="4 4"/>
+  <line x1="697" y1="70" x2="697" y2="360" stroke="#d0d7de" stroke-dasharray="4 4"/>
+  <line x1="887" y1="70" x2="887" y2="360" stroke="#d0d7de" stroke-dasharray="4 4"/>
+  <rect x="150" y="140" width="150" height="34" rx="4" fill="#fff7e6" stroke="#b45309"/><text x="225" y="155" text-anchor="middle" fill="#b45309">group hold: write</text><text x="225" y="169" text-anchor="middle" fill="#b45309">E2, G2 together</text>
+  <rect x="130" y="200" width="184" height="34" rx="4" fill="#f6f8fa" stroke="#8c959f"/><text x="222.0" y="222" text-anchor="middle" fill="#1f2328">G1</text>
+  <rect x="130" y="260" width="184" height="34" rx="4" fill="#f6f8fa" stroke="#8c959f"/><text x="222.0" y="282" text-anchor="middle" fill="#1f2328">E1</text>
+  <rect x="320" y="200" width="184" height="34" rx="4" fill="#e6f6f6" stroke="#0f8b8d"/><text x="412.0" y="222" text-anchor="middle" fill="#1f2328">G2</text>
+  <rect x="320" y="260" width="184" height="34" rx="4" fill="#f6f8fa" stroke="#8c959f"/><text x="412.0" y="282" text-anchor="middle" fill="#1f2328">E1</text>
+  <rect x="510" y="200" width="184" height="34" rx="4" fill="#e6f6f6" stroke="#0f8b8d"/><text x="602.0" y="222" text-anchor="middle" fill="#1f2328">G2</text>
+  <rect x="510" y="260" width="184" height="34" rx="4" fill="#e6f6f6" stroke="#0f8b8d"/><text x="602.0" y="282" text-anchor="middle" fill="#1f2328">E2</text>
+  <rect x="700" y="200" width="184" height="34" rx="4" fill="#e6f6f6" stroke="#0f8b8d"/><text x="792.0" y="222" text-anchor="middle" fill="#1f2328">G2</text>
+  <rect x="700" y="260" width="184" height="34" rx="4" fill="#e6f6f6" stroke="#0f8b8d"/><text x="792.0" y="282" text-anchor="middle" fill="#1f2328">E2</text>
+  <rect x="130" y="320" width="184" height="34" rx="4" fill="#f6f8fa" stroke="#8c959f"/><text x="222.0" y="342" text-anchor="middle" fill="#1f2328" font-weight="600">E1 × G1  ✓</text>
+  <rect x="320" y="320" width="184" height="34" rx="4" fill="#fdecea" stroke="#c2410c"/><text x="412.0" y="342" text-anchor="middle" fill="#c2410c" font-weight="600">E1 × G2  ✗ glitch</text>
+  <rect x="510" y="320" width="184" height="34" rx="4" fill="#e6f6f6" stroke="#0f8b8d"/><text x="602.0" y="342" text-anchor="middle" fill="#1f2328" font-weight="600">E2 × G2  ✓</text>
+  <rect x="700" y="320" width="184" height="34" rx="4" fill="#e6f6f6" stroke="#0f8b8d"/><text x="792.0" y="342" text-anchor="middle" fill="#1f2328" font-weight="600">E2 × G2  ✓</text>
+  <path d="M290,175 C320,190 330,195 345,200" fill="none" stroke="#c2410c" stroke-width="1.5" marker-end="url(#a5)"/>
+  <text x="352" y="196" fill="#c2410c">delay 1</text>
+  <path d="M300,170 C420,215 480,245 530,258" fill="none" stroke="#c2410c" stroke-width="1.5" marker-end="url(#a5)"/>
+  <text x="430" y="238" fill="#c2410c">delay 2</text>
+  <text x="24" y="396" fill="#1f2328">• Example delays: exposure = 2 frames, analogue gain = 1 frame (values listed for IMX219 in libcamera's sensor database).</text>
+  <text x="24" y="418" fill="#1f2328">• Other sensors list different values (e.g. 2 / 2). Group hold makes a write atomic; it does not equalize the delays.</text>
+  <text x="24" y="440" fill="#1f2328">• Fix: write each control early by its own delay so that all values land on the same frame (e.g. libcamera DelayedControls).</text>
+</svg>

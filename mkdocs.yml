@@ -73,6 +73,7 @@ theme:
     - content.tooltips
     - content.action.view
     - content.action.edit
+    - navigation.indexes
 
 plugins:
   - search:
@@ -95,6 +96,8 @@ plugins:
           site_description: 系统整理图像传感器与图像信号处理（ISP）知识的开源文档库。
           theme:
             language: zh
+          nav_translations:
+            03 Sensor Timing: 03 传感器时序
         - locale: ko-KR
           name: 한국어
           build: true
@@ -102,6 +105,8 @@ plugins:
           site_description: 이미지 센서와 이미지 신호 처리(ISP) 지식을 체계적으로 정리한 오픈 문서 저장소입니다.
           theme:
             language: ko
+          nav_translations:
+            03 Sensor Timing: 03 센서 타이밍
 
 hooks:
   - hooks/site_links.py
@@ -112,7 +117,17 @@ nav:
   - README.md
   - 01_Optics/README.md
   - 02_Image_Sensor/README.md
-  - 03_Sensor_Timing/README.md
+  - 03 Sensor Timing:
+      - 03_Sensor_Timing/README.md
+      - 03_Sensor_Timing/01_Clock_Tree.md
+      - 03_Sensor_Timing/02_Line_and_Frame_Timing.md
+      - 03_Sensor_Timing/03_Frame_Rate.md
+      - 03_Sensor_Timing/04_Exposure_and_Readout.md
+      - 03_Sensor_Timing/05_Gain_and_Control_Latency.md
+      - 03_Sensor_Timing/06_Operating_Modes.md
+      - 03_Sensor_Timing/07_Flicker_and_Sync.md
+      - 03_Sensor_Timing/08_Linux_V4L2.md
+      - 03_Sensor_Timing/09_Troubleshooting.md
   - 04_Sensor_Noise/README.md
   - 05_Sensor_Interface/README.md
   - 06_Image_Format/README.md
@@ -168,6 +183,7 @@ extra_css:
 
 extra_javascript:
   - javascripts/mathjax.js
+  - javascripts/sensor-timing-calculator.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 
 extra:

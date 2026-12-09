@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13">
+  <title>Figure 3-3. Exposure and readout timing of a rolling-shutter sensor (linear mode)</title>
+  <defs>
+    <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="468" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="24" y="32" font-size="16" font-weight="600" fill="#1f2328">Exposure and readout timing (rolling shutter, linear mode)</text>
+
+  <!-- axes -->
+  <line x1="90" y1="380" x2="920" y2="380" stroke="#57606a" marker-end="url(#a3)"/>
+  <text x="912" y="400" text-anchor="end" fill="#57606a">time</text>
+  <line x1="90" y1="96" x2="90" y2="380" stroke="#57606a"/>
+  <text x="80" y="110" text-anchor="end" fill="#57606a">row 0</text>
+  <text x="80" y="346" text-anchor="end" fill="#57606a">row H−1</text>
+  <text x="40" y="236" fill="#57606a" transform="rotate(-90 40 236)" text-anchor="middle">row (readout order)</text>
+
+  <!-- exposure areas (parallelograms) -->
+  <polygon points="110,106 270,106 530,342 370,342" fill="#fde7c7" stroke="none"/>
+  <polygon points="410,106 570,106 830,342 670,342" fill="#fde7c7" stroke="none"/>
+  <!-- reset (start of exposure) lines -->
+  <line x1="110" y1="106" x2="370" y2="342" stroke="#b45309" stroke-width="2" stroke-dasharray="7 5"/>
+  <line x1="410" y1="106" x2="670" y2="342" stroke="#b45309" stroke-width="2" stroke-dasharray="7 5"/>
+  <!-- readout lines -->
+  <line x1="270" y1="106" x2="530" y2="342" stroke="#1f4e79" stroke-width="3"/>
+  <line x1="570" y1="106" x2="830" y2="342" stroke="#1f4e79" stroke-width="3"/>
+  <text x="300" y="250" fill="#b45309" transform="rotate(42 300 250)">reset (exposure start)</text>
+  <text x="440" y="214" fill="#1f4e79" transform="rotate(42 440 214)">readout frame N</text>
+  <text x="740" y="214" fill="#1f4e79" transform="rotate(42 740 214)">readout frame N+1</text>
+
+  <!-- T_exp -->
+  <line x1="110" y1="88" x2="270" y2="88" stroke="#1f2328" marker-start="url(#a3)" marker-end="url(#a3)"/>
+  <text x="190" y="80" text-anchor="middle" fill="#1f2328">T_exp = N_exp × T_line</text>
+  <!-- T_frame -->
+  <line x1="270" y1="62" x2="570" y2="62" stroke="#1f2328" marker-start="url(#a3)" marker-end="url(#a3)"/>
+  <text x="420" y="56" text-anchor="middle" font-weight="600" fill="#1f2328">T_frame = VTS × T_line</text>
+  <!-- T_readout -->
+  <line x1="270" y1="364" x2="545" y2="364" stroke="#1f4e79" marker-start="url(#a3)" marker-end="url(#a3)"/>
+  <text x="400" y="358" text-anchor="middle" fill="#1f4e79">T_readout = H line slots × T_line</text>
+  <!-- VBLANK -->
+  <line x1="545" y1="364" x2="570" y2="364" stroke="#57606a" stroke-dasharray="3 3"/>
+  <line x1="530" y1="342" x2="530" y2="352" stroke="#57606a" stroke-dasharray="3 3"/>
+  <line x1="545" y1="352" x2="545" y2="380" stroke="#57606a" stroke-dasharray="3 3"/>
+  <line x1="570" y1="96" x2="570" y2="380" stroke="#57606a" stroke-dasharray="3 3"/>
+  <text x="550" y="400" text-anchor="middle" fill="#57606a">VBLANK × T_line<tspan font-size="11"> (from the end of the last active slot)</tspan></text>
+
+  <!-- notes -->
+  <text x="24" y="428" fill="#1f2328">• Each row integrates for the same T_exp, but rows start T_line apart, so the frame is not captured at one instant.</text>
+  <text x="24" y="450" fill="#1f2328">• Frame N+1 starts integrating before frame N finishes reading out: exposure written late cannot reach the first rows of N+1.</text>
+</svg>

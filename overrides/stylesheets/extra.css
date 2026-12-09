@@ -90,3 +90,54 @@
   margin-left: 0;
   margin-bottom: 0.35em;
 }
+
+/* Figures: SVG diagrams are drawn on a white card; keep them readable in dark mode. */
+.md-typeset figure img { box-shadow: 0 0 0 1px var(--md-default-fg-color--lightest); }
+.md-typeset figure figcaption { font-size: 0.72rem; color: var(--md-default-fg-color--light); }
+
+/* Interactive calculators */
+.md-typeset .timing-calc {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 6px;
+  padding: 0.8rem 1rem;
+  margin: 1em 0;
+  background: var(--md-code-bg-color);
+}
+.md-typeset .timing-calc .tc-presets { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem; }
+.md-typeset .timing-calc button {
+  border: 1px solid var(--md-primary-fg-color);
+  color: var(--md-primary-fg-color);
+  background: transparent;
+  border-radius: 4px;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+[data-md-color-scheme="slate"] .md-typeset .timing-calc button { color: var(--md-typeset-a-color); border-color: var(--md-typeset-a-color); }
+.md-typeset .timing-calc button:hover { background: var(--md-accent-fg-color--transparent); }
+.md-typeset .timing-calc .tc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.5rem 0.9rem;
+}
+.md-typeset .timing-calc label { display: flex; flex-direction: column; font-size: 0.68rem; color: var(--md-default-fg-color--light); }
+.md-typeset .timing-calc input,
+.md-typeset .timing-calc select {
+  margin-top: 0.15rem;
+  padding: 0.2rem 0.4rem;
+  font-size: 0.75rem;
+  font-family: var(--md-code-font-family);
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 4px;
+}
+.md-typeset .timing-calc table:not([class]) { font-size: 0.7rem; margin-top: 0.8rem; }
+.md-typeset .timing-calc td:nth-child(2) { font-family: var(--md-code-font-family); text-align: right; white-space: nowrap; }
+.md-typeset .timing-calc .tc-note { margin: 0.3rem 0; padding: 0.2rem 0.5rem; border-left: 3px solid; font-size: 0.7rem; }
+.md-typeset .timing-calc .tc-ok { border-color: #2da44e; }
+.md-typeset .timing-calc .tc-warn { border-color: #d97706; }
+.md-typeset .timing-calc .tc-err { border-color: #cf222e; }
+.md-typeset .timing-calc .tc-info { border-color: #6e7781; }
+.md-typeset .timing-calc .tc-group { margin: 0.8rem 0 0.3rem; font-size: 0.7rem; font-weight: 700; }
+.md-typeset .timing-calc input.tc-bad { outline: 2px solid #cf222e; outline-offset: -1px; }
