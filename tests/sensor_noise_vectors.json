@@ -1,0 +1,5984 @@
+[
+  {
+    "id": "N-1",
+    "source": "oracle",
+    "model": "M01-M03",
+    "protocol": "E",
+    "issue": "noise-model",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_model",
+    "input": {
+      "K": 0.5,
+      "sigma_d_e": 2,
+      "mu_e_sat": 10000,
+      "x_dn": [
+        0,
+        50,
+        5001
+      ],
+      "dsnu_e": 1,
+      "prnu": 0.01
+    },
+    "expected": {
+      "var_temporal_dn2": [
+        1.0833333333333333,
+        26.083333333333332,
+        null
+      ],
+      "var_spatial_dn2": [
+        0.25,
+        0.5,
+        null
+      ],
+      "var_single_frame_dn2": [
+        1.3333333333333333,
+        26.583333333333332,
+        null
+      ],
+      "x_read_eq_shot_dn": 2.1666666666666665,
+      "x_shot_eq_prnu_dn": 5000,
+      "beyond_sat": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "id": "N-3.zero",
+    "source": "spec",
+    "model": "M01-M03",
+    "protocol": "E",
+    "issue": "noise-model",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_model",
+    "input": {
+      "K": 0,
+      "sigma_d_e": 2,
+      "mu_e_sat": 10000,
+      "x_dn": [
+        0,
+        50,
+        5001
+      ],
+      "dsnu_e": 1,
+      "prnu": 0.01
+    },
+    "invalid": [
+      "E_NONPOSITIVE",
+      "K"
+    ]
+  },
+  {
+    "id": "N-3.nonfinite",
+    "source": "spec",
+    "model": "M01-M03",
+    "protocol": "E",
+    "issue": "noise-model",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_model",
+    "input": {
+      "K": 0.5,
+      "sigma_d_e": 2,
+      "mu_e_sat": 10000,
+      "x_dn": [
+        0,
+        "1"
+      ],
+      "dsnu_e": 1,
+      "prnu": 0.01
+    },
+    "invalid": [
+      "E_NONFINITE",
+      "x_dn[1]"
+    ]
+  },
+  {
+    "id": "N-8.zero-floor",
+    "source": "spec",
+    "model": "M01-M03",
+    "protocol": "E",
+    "issue": "noise-model",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_model",
+    "input": {
+      "K": 0.5,
+      "sigma_d_e": 0,
+      "mu_e_sat": 10000,
+      "x_dn": [
+        0,
+        50,
+        5001
+      ],
+      "dsnu_e": 1,
+      "prnu": 0.01,
+      "include_quantization": false
+    },
+    "expected": {
+      "slope_loglog": [
+        null,
+        0.5,
+        null
+      ],
+      "x_read_eq_shot_dn": 0
+    }
+  },
+  {
+    "id": "S-1",
+    "source": "oracle",
+    "model": "M11",
+    "protocol": "F",
+    "issue": "snr-dynamic-range",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_metrics",
+    "input": {
+      "K": 0.5,
+      "eta": 0.6,
+      "mu_e_sat": 10000,
+      "mu_e_eval": [
+        0,
+        100,
+        10000
+      ],
+      "sigma_d_e": 2
+    },
+    "expected": {
+      "mu_e_min": 2.640872096444188,
+      "dr_db": 71.56505264292265,
+      "snr_max_shot": 100
+    }
+  },
+  {
+    "id": "S-4",
+    "source": "spec",
+    "model": "M11",
+    "protocol": "F",
+    "issue": "snr-dynamic-range",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_metrics",
+    "input": {
+      "K": 0.5,
+      "eta": 0.6,
+      "mu_e_sat": 10000,
+      "mu_e_eval": [
+        0,
+        100,
+        10000
+      ],
+      "var_dark_dn2": 0.2
+    },
+    "expected": {
+      "status": "dr_lower_bound",
+      "noise_floor_e2": 0.9604
+    }
+  },
+  {
+    "id": "S-3",
+    "source": "hand",
+    "model": "M11",
+    "protocol": "F",
+    "issue": "snr-dynamic-range",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_metrics",
+    "input": {
+      "K": 0.5,
+      "eta": 0.6,
+      "mu_e_sat": 10000,
+      "mu_e_eval": [
+        0,
+        100,
+        10000
+      ],
+      "sigma_d_e": 0,
+      "quant_var_dn2": 0
+    },
+    "expected": {
+      "mu_e_min": 1,
+      "dr_simplified_db": null
+    }
+  },
+  {
+    "id": "S-5.eta-zero",
+    "source": "spec",
+    "model": "M11",
+    "protocol": "F",
+    "issue": "snr-dynamic-range",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_metrics",
+    "input": {
+      "K": 0.5,
+      "eta": 0,
+      "mu_e_sat": 10000,
+      "mu_e_eval": [
+        0,
+        100,
+        10000
+      ],
+      "sigma_d_e": 1
+    },
+    "invalid": [
+      "E_NONPOSITIVE",
+      "eta"
+    ]
+  },
+  {
+    "id": "E-1",
+    "source": "oracle",
+    "model": "M12",
+    "protocol": "G",
+    "issue": "exposure-normalization",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "normalize_exposure",
+    "input": {
+      "a_dn": 0.5,
+      "b_dn2": 4,
+      "k": 4,
+      "x_eval_dn": 1000,
+      "bl_dn": 256
+    },
+    "expected": {
+      "a_prime_dn": 2,
+      "b_prime_dn2": 64,
+      "var_at_x_dn2": 2064,
+      "clip_level_dn": 15356
+    }
+  },
+  {
+    "id": "E-3.average",
+    "source": "oracle",
+    "model": "M12",
+    "protocol": "G",
+    "issue": "exposure-normalization",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "normalize_exposure",
+    "input": {
+      "a_dn": 0.5,
+      "b_dn2": 4,
+      "operation": "average_N",
+      "N": 4,
+      "frames_independent": true
+    },
+    "expected": {
+      "a_prime_dn": 0.125,
+      "b_prime_dn2": 1
+    }
+  },
+  {
+    "id": "E-3.sum",
+    "source": "oracle",
+    "model": "M12",
+    "protocol": "G",
+    "issue": "exposure-normalization",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "normalize_exposure",
+    "input": {
+      "a_dn": 0.5,
+      "b_dn2": 4,
+      "operation": "sum_N",
+      "N": 4,
+      "frames_independent": true
+    },
+    "expected": {
+      "a_prime_dn": 0.5,
+      "b_prime_dn2": 16
+    }
+  },
+  {
+    "id": "E-4",
+    "source": "oracle",
+    "model": "M12",
+    "protocol": "G",
+    "issue": "exposure-normalization",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "normalize_exposure",
+    "input": {
+      "a_dn": 0.5,
+      "b_dn2": 4,
+      "operation": "bl_error",
+      "delta_dn": -10
+    },
+    "expected": {
+      "b_prime_dn2": -1,
+      "zero_var_x_dn": 2
+    }
+  },
+  {
+    "id": "E-5",
+    "source": "oracle",
+    "model": "M12",
+    "protocol": "G",
+    "issue": "exposure-normalization",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "normalize_exposure",
+    "input": {
+      "a_dn": 0.5,
+      "b_dn2": 4,
+      "operation": "normalize_unit",
+      "bl_dn": 256
+    },
+    "expected": {
+      "a_prime_norm": 0.00013024225058609013,
+      "b_prime_norm2": 2.714087014036783e-7,
+      "clip_level_norm": 1
+    }
+  },
+  {
+    "id": "E-13",
+    "source": "oracle",
+    "model": "M12",
+    "protocol": "G",
+    "issue": "exposure-normalization",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "normalize_exposure",
+    "input": {
+      "a_dn": 0.5,
+      "b_dn2": 4,
+      "scale_is_estimated": true
+    },
+    "invalid": [
+      "E_RANDOM_SCALE_UNSUPPORTED",
+      "scale_is_estimated"
+    ]
+  },
+  {
+    "id": "E-9",
+    "source": "oracle",
+    "model": "M12",
+    "protocol": "G",
+    "issue": "exposure-normalization",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "normalize_exposure",
+    "input": {
+      "a_dn": 0.5,
+      "b_dn2": 4,
+      "operation": "linear_combination",
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "variances": [
+        504,
+        504
+      ],
+      "independent": true
+    },
+    "expected": {
+      "var_at_x_dn2": 252
+    }
+  },
+  {
+    "id": "E-12",
+    "source": "oracle",
+    "model": "M12",
+    "protocol": "G",
+    "issue": "exposure-normalization",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "normalize_exposure",
+    "input": {
+      "a_dn": 0.5,
+      "b_dn2": 4,
+      "operation": "exposure_rescale",
+      "k": 4,
+      "b_short_dn2": 5.5
+    },
+    "expected": {
+      "b_prime_dn2": 88
+    }
+  },
+  {
+    "id": "E-15",
+    "source": "spec",
+    "model": "M12",
+    "protocol": "G",
+    "issue": "exposure-normalization",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "normalize_exposure",
+    "input": {
+      "a_dn": 0,
+      "b_dn2": -1,
+      "operation": "bl_error",
+      "delta_dn": 0
+    },
+    "expected": {
+      "zero_var_x_dn": null
+    }
+  },
+  {
+    "id": "H-3",
+    "source": "oracle",
+    "model": "M14",
+    "protocol": "D",
+    "issue": "conversion-gain",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "compare_conversion_gain",
+    "input": {
+      "H": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 2,
+        "sigma_d_e": 1.5
+      },
+      "L": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 0.5,
+        "sigma_d_e": 4
+      }
+    },
+    "expected": {
+      "r_K": 4,
+      "lcg_norm_b_dn2": 65.33333333333333,
+      "combined_status": "missing_inputs",
+      "dr_combined_ideal_db": null
+    }
+  },
+  {
+    "id": "H-3c",
+    "source": "oracle",
+    "model": "M14",
+    "protocol": "D",
+    "issue": "conversion-gain",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "compare_conversion_gain",
+    "input": {
+      "H": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 2,
+        "sigma_d_e": 1.5,
+        "capacity_source": "adc_top_theory",
+        "mu_e_sat": 1919.5
+      },
+      "L": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 0.5,
+        "sigma_d_e": 4,
+        "capacity_source": "adc_top_theory",
+        "mu_e_sat": 7678
+      },
+      "linear_range_e_H": [
+        3,
+        1900
+      ],
+      "linear_range_e_L": [
+        20,
+        7600
+      ],
+      "same_light_domain": true,
+      "switch_e": 1800,
+      "snr_target": 40
+    },
+    "expected": {
+      "dr_combined_ideal_db": 71.3115452453,
+      "snr_switch_lcg": 42.2352168666,
+      "combined_status": "ideal_upper_bound"
+    }
+  },
+  {
+    "id": "H-12",
+    "source": "spec",
+    "model": "M14",
+    "protocol": "D",
+    "issue": "conversion-gain",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "compare_conversion_gain",
+    "input": {
+      "H": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 2,
+        "sigma_d_e": 1.5,
+        "capacity_source": "adc_top_theory",
+        "mu_e_sat": 1919.5
+      },
+      "L": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 0.5,
+        "sigma_d_e": 4,
+        "capacity_source": "adc_top_theory",
+        "mu_e_sat": 7678
+      },
+      "linear_range_e_H": [
+        3,
+        1900
+      ],
+      "linear_range_e_L": [
+        20,
+        7600
+      ],
+      "same_light_domain": true,
+      "switch_e": 1910,
+      "snr_target": 40
+    },
+    "expected": {
+      "dr_combined_ideal_db": null,
+      "combined_status": "switch_outside_overlap"
+    }
+  },
+  {
+    "id": "H-15",
+    "source": "oracle",
+    "model": "M14",
+    "protocol": "D",
+    "issue": "conversion-gain",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "compare_conversion_gain",
+    "input": {
+      "H": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 2,
+        "sigma_d_e": 1.5,
+        "capacity_source": "adc_top_theory",
+        "mu_e_sat": 1919.5
+      },
+      "L": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 0.5,
+        "sigma_d_e": 4,
+        "capacity_source": "adc_top_theory",
+        "mu_e_sat": 7678
+      },
+      "linear_range_e_H": [
+        3,
+        1919.5
+      ],
+      "linear_range_e_L": [
+        20,
+        7600
+      ],
+      "same_light_domain": true,
+      "switch_e": 1919.5,
+      "snr_target": 40
+    },
+    "expected": {
+      "dr_combined_ideal_db": null,
+      "combined_status": "switch_at_or_above_saturation"
+    }
+  },
+  {
+    "id": "H-14",
+    "source": "spec",
+    "model": "M14",
+    "protocol": "D",
+    "issue": "conversion-gain",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "compare_conversion_gain",
+    "input": {
+      "H": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 2,
+        "sigma_d_e": 1.5,
+        "capacity_source": "adc_top_theory",
+        "mu_e_sat": 1919.5
+      },
+      "L": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 0.5,
+        "sigma_d_e": 4,
+        "capacity_source": "adc_top_theory",
+        "mu_e_sat": 7678
+      },
+      "linear_range_e_H": [
+        3,
+        1900
+      ],
+      "linear_range_e_L": [
+        2000,
+        7600
+      ],
+      "same_light_domain": true,
+      "switch_e": 1800,
+      "snr_target": 40
+    },
+    "expected": {
+      "dr_combined_ideal_db": null,
+      "combined_status": "no_overlap"
+    }
+  },
+  {
+    "id": "H-11",
+    "source": "oracle",
+    "model": "M14",
+    "protocol": "D",
+    "issue": "conversion-gain",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "compare_conversion_gain",
+    "input": {
+      "H": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 2,
+        "sigma_d_e": 1.5,
+        "capacity_source": "adc_top_theory",
+        "mu_e_sat": 1919.5
+      },
+      "L": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 0.5,
+        "sigma_d_e": 4,
+        "capacity_source": "adc_top_theory",
+        "mu_e_sat": 7678
+      },
+      "linear_range_e_H": [
+        3,
+        1900
+      ],
+      "linear_range_e_L": [
+        20,
+        7600
+      ],
+      "same_light_domain": true,
+      "switch_e": 1800,
+      "snr_target": 50
+    },
+    "expected": {
+      "dr_combined_ideal_db": null,
+      "combined_status": "lcg_snr_below_target"
+    }
+  },
+  {
+    "id": "H-light-domain",
+    "source": "regression",
+    "model": "M14",
+    "protocol": "D",
+    "issue": "conversion-gain",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "compare_conversion_gain",
+    "input": {
+      "H": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 2,
+        "sigma_d_e": 1.5,
+        "capacity_source": "adc_top_theory",
+        "mu_e_sat": 1919.5
+      },
+      "L": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 0.5,
+        "sigma_d_e": 4,
+        "capacity_source": "adc_top_theory",
+        "mu_e_sat": 7678
+      },
+      "linear_range_e_H": [
+        3,
+        1900
+      ],
+      "linear_range_e_L": [
+        20,
+        7600
+      ],
+      "same_light_domain": false,
+      "switch_e": 1800,
+      "snr_target": 40
+    },
+    "expected": {
+      "dr_combined_ideal_db": null,
+      "combined_status": "light_domain_unconfirmed"
+    }
+  },
+  {
+    "id": "H-invalid-range",
+    "source": "regression",
+    "model": "M14",
+    "protocol": "D",
+    "issue": "conversion-gain",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "compare_conversion_gain",
+    "input": {
+      "H": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 2,
+        "sigma_d_e": 1.5,
+        "capacity_source": "adc_top_theory",
+        "mu_e_sat": 1919.5
+      },
+      "L": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 0.5,
+        "sigma_d_e": 4,
+        "capacity_source": "adc_top_theory",
+        "mu_e_sat": 7678
+      },
+      "linear_range_e_H": [
+        3,
+        1920
+      ],
+      "linear_range_e_L": [
+        20,
+        7600
+      ],
+      "same_light_domain": true,
+      "switch_e": 1800,
+      "snr_target": 40
+    },
+    "expected": {
+      "dr_combined_ideal_db": null,
+      "combined_status": "invalid_endpoints_or_ranges"
+    }
+  },
+  {
+    "id": "H-13",
+    "source": "spec",
+    "model": "M14",
+    "protocol": "D",
+    "issue": "conversion-gain",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "compare_conversion_gain",
+    "input": {
+      "H": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 2,
+        "sigma_d_e": 1.5,
+        "capacity_source": "adc_top_theory",
+        "mu_e_sat": 1919.5
+      },
+      "L": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 0.5,
+        "sigma_d_e": 4,
+        "capacity_source": "adc_top_theory",
+        "mu_e_sat": 7678
+      },
+      "linear_range_e_H": [
+        3,
+        1900
+      ],
+      "linear_range_e_L": null,
+      "same_light_domain": true,
+      "switch_e": 1800,
+      "snr_target": 40
+    },
+    "expected": {
+      "dr_combined_ideal_db": null,
+      "combined_status": "missing_inputs"
+    }
+  },
+  {
+    "id": "H-5",
+    "source": "oracle",
+    "model": "M14",
+    "protocol": "D",
+    "issue": "conversion-gain",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "compare_conversion_gain",
+    "input": {
+      "H": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 2,
+        "sigma_d_e": 1.5
+      },
+      "L": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 0.5,
+        "sigma_d_e": 4
+      },
+      "r_R": 3.8461538461538463,
+      "u_rK": 0.02,
+      "u_rR": 0.03
+    },
+    "expected": {
+      "ratio_status": "not_compatible"
+    }
+  },
+  {
+    "id": "P-4",
+    "source": "oracle",
+    "model": "M04",
+    "protocol": "A",
+    "issue": "temporal-statistics",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "stack_correct",
+    "input": {
+      "s2_measured": 109.04,
+      "sigma2": 504,
+      "L": 100
+    },
+    "expected": {
+      "corrected": 104
+    }
+  },
+  {
+    "id": "D-6",
+    "source": "hand",
+    "model": "M08",
+    "protocol": "A",
+    "issue": "dark-calibration",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "dark_from_variance",
+    "input": {
+      "var_dark_dn2": 0.2,
+      "K": 0.5
+    },
+    "expected": {
+      "sigma_d_e": 0.8,
+      "status": "upper_bound"
+    }
+  },
+  {
+    "id": "N-2",
+    "source": "oracle",
+    "model": "M01-M03",
+    "protocol": "E",
+    "issue": "noise-model",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_model",
+    "input": {
+      "K": 0.5,
+      "sigma_d_e": 2,
+      "mu_e_sat": 10000,
+      "x_dn": [
+        0,
+        50,
+        5001
+      ],
+      "dsnu_e": 1,
+      "prnu": 0.01
+    },
+    "expected": {
+      "x_read_eq_shot_dn": 2.1666666666666665,
+      "x_shot_eq_prnu_dn": 5000
+    }
+  },
+  {
+    "id": "N-4",
+    "source": "spec",
+    "model": "M01-M03",
+    "protocol": "E",
+    "issue": "noise-model",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_model",
+    "input": {
+      "K": 0.5,
+      "sigma_d_e": 2,
+      "mu_e_sat": 10000,
+      "x_dn": [
+        6000
+      ],
+      "dsnu_e": 1,
+      "prnu": 0.01
+    },
+    "expected": {
+      "var_temporal_dn2": [
+        null
+      ],
+      "beyond_sat": [
+        true
+      ]
+    },
+    "note": "W_SATURATED"
+  },
+  {
+    "id": "N-5",
+    "source": "spec",
+    "model": "M01-M03",
+    "protocol": "E",
+    "issue": "noise-model",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_model",
+    "input": {
+      "K": 0.5,
+      "sigma_d_e": 2,
+      "mu_e_sat": 10000,
+      "x_dn": [
+        0,
+        50,
+        5001
+      ],
+      "dsnu_e": 1,
+      "prnu": 0
+    },
+    "expected": {
+      "x_shot_eq_prnu_dn": null
+    }
+  },
+  {
+    "id": "N-6",
+    "source": "hand",
+    "model": "M01-M03",
+    "protocol": "E",
+    "issue": "noise-model",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_model",
+    "input": {
+      "K": 0.5,
+      "sigma_d_e": 2,
+      "mu_e_sat": 10000,
+      "x_dn": [
+        50
+      ],
+      "dsnu_e": 1,
+      "prnu": 0.01,
+      "include_quantization": false
+    },
+    "expected": {
+      "var_temporal_dn2": [
+        26
+      ],
+      "slope_loglog": [
+        0.4807692307692308
+      ]
+    }
+  },
+  {
+    "id": "N-7",
+    "source": "hand",
+    "model": "M01-M03",
+    "protocol": "E",
+    "issue": "noise-model",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_model",
+    "input": {
+      "K": 0.5,
+      "sigma_d_e": 2,
+      "mu_e_sat": 10000,
+      "x_dn": [
+        50
+      ],
+      "dsnu_e": 1,
+      "prnu": 0.01,
+      "adc_lsb_dn": 16
+    },
+    "expected": {
+      "var_temporal_dn2": [
+        47.333333333333336
+      ]
+    }
+  },
+  {
+    "id": "N-8",
+    "source": "spec",
+    "model": "M01-M03",
+    "protocol": "E",
+    "issue": "noise-model",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_model",
+    "input": {
+      "K": 0.5,
+      "sigma_d_e": 2,
+      "mu_e_sat": 10000,
+      "x_dn": [
+        0
+      ],
+      "dsnu_e": 1,
+      "prnu": 0.01
+    },
+    "expected": {
+      "snr": [
+        0
+      ],
+      "snr_db": [
+        null
+      ],
+      "slope_loglog": [
+        0
+      ]
+    }
+  },
+  {
+    "id": "N-3.negative",
+    "source": "spec",
+    "model": "M01-M03",
+    "protocol": "E",
+    "issue": "noise-model",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_model",
+    "input": {
+      "K": -1,
+      "sigma_d_e": 2,
+      "mu_e_sat": 10000,
+      "x_dn": [
+        0,
+        50,
+        5001
+      ],
+      "dsnu_e": 1,
+      "prnu": 0.01
+    },
+    "expected": null,
+    "invalid": [
+      "E_NONPOSITIVE",
+      "K"
+    ]
+  },
+  {
+    "id": "N-3.prnu",
+    "source": "spec",
+    "model": "M01-M03",
+    "protocol": "E",
+    "issue": "noise-model",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_model",
+    "input": {
+      "K": 0.5,
+      "sigma_d_e": 2,
+      "mu_e_sat": 10000,
+      "x_dn": [
+        0,
+        50,
+        5001
+      ],
+      "dsnu_e": 1,
+      "prnu": -0.01
+    },
+    "expected": null,
+    "invalid": [
+      "E_RANGE",
+      "prnu"
+    ]
+  },
+  {
+    "id": "N-3.sat",
+    "source": "spec",
+    "model": "M01-M03",
+    "protocol": "E",
+    "issue": "noise-model",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_model",
+    "input": {
+      "K": 0.5,
+      "sigma_d_e": 2,
+      "mu_e_sat": 0,
+      "x_dn": [
+        0,
+        50,
+        5001
+      ],
+      "dsnu_e": 1,
+      "prnu": 0.01
+    },
+    "expected": null,
+    "invalid": [
+      "E_NONPOSITIVE",
+      "mu_e_sat"
+    ]
+  },
+  {
+    "id": "N-required",
+    "source": "regression",
+    "model": "M01-M03",
+    "protocol": "E",
+    "issue": "noise-model",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_model",
+    "input": {
+      "sigma_d_e": 2,
+      "mu_e_sat": 10000,
+      "x_dn": [
+        0,
+        50,
+        5001
+      ],
+      "dsnu_e": 1,
+      "prnu": 0.01
+    },
+    "expected": null,
+    "invalid": [
+      "E_REQUIRED",
+      "K"
+    ]
+  },
+  {
+    "id": "S-2",
+    "source": "oracle",
+    "model": "M11",
+    "protocol": "F",
+    "issue": "snr-dynamic-range",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_metrics",
+    "input": {
+      "K": 0.5,
+      "eta": 0.6,
+      "mu_e_sat": 10000,
+      "mu_e_eval": [
+        100,
+        10000
+      ],
+      "sigma_d_e": 2,
+      "dsnu_e": 1,
+      "prnu": 0.01
+    },
+    "expected": {
+      "snr_total": [
+        9.6976227575,
+        70.7012519134
+      ]
+    }
+  },
+  {
+    "id": "S-6",
+    "source": "oracle",
+    "model": "M11",
+    "protocol": "F",
+    "issue": "snr-dynamic-range",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_metrics",
+    "input": {
+      "K": 0.5,
+      "eta": 0.6,
+      "mu_e_sat": 2,
+      "mu_e_eval": [
+        0,
+        100,
+        10000
+      ],
+      "sigma_d_e": 2
+    },
+    "expected": {
+      "dr": 0.7573255829869127
+    },
+    "note": "W_BELOW_THRESHOLD"
+  },
+  {
+    "id": "S-7",
+    "source": "oracle",
+    "model": "M11",
+    "protocol": "F",
+    "issue": "snr-dynamic-range",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_metrics",
+    "input": {
+      "K": 1,
+      "eta": 1,
+      "mu_e_sat": 255,
+      "mu_e_eval": [
+        1
+      ],
+      "var_dark_dn2": 0.24009999999999998,
+      "quant_var_dn2": 0
+    },
+    "expected": {
+      "mu_e_min": 1.2000714249,
+      "dr": 212.4873525885,
+      "dr_db": 46.5466617122
+    }
+  },
+  {
+    "id": "S-8",
+    "source": "spec",
+    "model": "M11",
+    "protocol": "F",
+    "issue": "snr-dynamic-range",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_metrics",
+    "input": {
+      "K": 0.5,
+      "eta": 0.6,
+      "mu_e_sat": 10000,
+      "mu_e_eval": [
+        0,
+        100,
+        10000
+      ],
+      "sigma_d_e": 0,
+      "quant_var_dn2": 0
+    },
+    "expected": {
+      "dr_simplified_db": null
+    },
+    "note": "E_ZERO_READ_NOISE"
+  },
+  {
+    "id": "S-9",
+    "source": "oracle",
+    "model": "M11",
+    "protocol": "F",
+    "issue": "snr-dynamic-range",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_metrics",
+    "input": {
+      "K": 0.5,
+      "eta": 0.6,
+      "mu_e_sat": 10000,
+      "mu_e_eval": [
+        0,
+        100,
+        10000
+      ],
+      "sigma_d_e": 2
+    },
+    "expected": {
+      "snr_max_shot": 100,
+      "snr_at_sat": 99.9783403725
+    }
+  },
+  {
+    "id": "S-5.eta",
+    "source": "spec",
+    "model": "M11",
+    "protocol": "F",
+    "issue": "snr-dynamic-range",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_metrics",
+    "input": {
+      "K": 0.5,
+      "eta": 1.2,
+      "mu_e_sat": 10000,
+      "mu_e_eval": [
+        0,
+        100,
+        10000
+      ],
+      "sigma_d_e": 2
+    },
+    "expected": null,
+    "invalid": [
+      "E_NONPOSITIVE",
+      "eta"
+    ]
+  },
+  {
+    "id": "S-5.K",
+    "source": "spec",
+    "model": "M11",
+    "protocol": "F",
+    "issue": "snr-dynamic-range",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_metrics",
+    "input": {
+      "K": -1,
+      "eta": 0.6,
+      "mu_e_sat": 10000,
+      "mu_e_eval": [
+        0,
+        100,
+        10000
+      ],
+      "sigma_d_e": 2
+    },
+    "expected": null,
+    "invalid": [
+      "E_NONPOSITIVE",
+      "K"
+    ]
+  },
+  {
+    "id": "S-5.sigma_d_e",
+    "source": "spec",
+    "model": "M11",
+    "protocol": "F",
+    "issue": "snr-dynamic-range",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_metrics",
+    "input": {
+      "K": 0.5,
+      "eta": 0.6,
+      "mu_e_sat": 10000,
+      "mu_e_eval": [
+        0,
+        100,
+        10000
+      ],
+      "sigma_d_e": -1
+    },
+    "expected": null,
+    "invalid": [
+      "E_RANGE",
+      "sigma_d_e"
+    ]
+  },
+  {
+    "id": "S-5.mu_e_sat",
+    "source": "spec",
+    "model": "M11",
+    "protocol": "F",
+    "issue": "snr-dynamic-range",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "noise_metrics",
+    "input": {
+      "K": 0.5,
+      "eta": 0.6,
+      "mu_e_sat": 0,
+      "mu_e_eval": [
+        0,
+        100,
+        10000
+      ],
+      "sigma_d_e": 2
+    },
+    "expected": null,
+    "invalid": [
+      "E_NONPOSITIVE",
+      "mu_e_sat"
+    ]
+  },
+  {
+    "id": "E-2",
+    "source": "oracle",
+    "model": "M12",
+    "protocol": "G",
+    "issue": "exposure-normalization",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "normalize_exposure",
+    "input": {
+      "a_dn": 0.5,
+      "b_dn2": 4,
+      "k": 4,
+      "x_eval_dn": 1000,
+      "requantize": true,
+      "requant_independent": true
+    },
+    "expected": {
+      "var_at_x_dn2": 2064.0833333333335
+    }
+  },
+  {
+    "id": "E-2b",
+    "source": "spec",
+    "model": "M12",
+    "protocol": "G",
+    "issue": "exposure-normalization",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "normalize_exposure",
+    "input": {
+      "a_dn": 0.5,
+      "b_dn2": 4,
+      "k": 4,
+      "x_eval_dn": 1000,
+      "requantize": true
+    },
+    "expected": {
+      "requant_var_dn2": null,
+      "var_at_x_dn2": null
+    },
+    "note": "W_REQUANT_UNVERIFIED"
+  },
+  {
+    "id": "E-7.0",
+    "source": "spec",
+    "model": "M12",
+    "protocol": "G",
+    "issue": "exposure-normalization",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "normalize_exposure",
+    "input": {
+      "a_dn": 0.5,
+      "b_dn2": 4,
+      "k": 0
+    },
+    "expected": null,
+    "invalid": [
+      "E_NONPOSITIVE",
+      "k"
+    ]
+  },
+  {
+    "id": "E-7.-1",
+    "source": "spec",
+    "model": "M12",
+    "protocol": "G",
+    "issue": "exposure-normalization",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "normalize_exposure",
+    "input": {
+      "a_dn": 0.5,
+      "b_dn2": 4,
+      "k": -1
+    },
+    "expected": null,
+    "invalid": [
+      "E_NONPOSITIVE",
+      "k"
+    ]
+  },
+  {
+    "id": "E-7.identity",
+    "source": "spec",
+    "model": "M12",
+    "protocol": "G",
+    "issue": "exposure-normalization",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "normalize_exposure",
+    "input": {
+      "a_dn": 0.5,
+      "b_dn2": 4,
+      "k": 1
+    },
+    "expected": {
+      "a_prime_dn": 0.5,
+      "b_prime_dn2": 4
+    }
+  },
+  {
+    "id": "E-8",
+    "source": "hand",
+    "model": "M12",
+    "protocol": "G",
+    "issue": "exposure-normalization",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "normalize_exposure",
+    "input": {
+      "a_dn": 0.5,
+      "b_dn2": 4,
+      "k": 4,
+      "bl_dn": 256
+    },
+    "expected": {
+      "clip_level_dn": 15356
+    }
+  },
+  {
+    "id": "E-10",
+    "source": "oracle",
+    "model": "M12",
+    "protocol": "G",
+    "issue": "exposure-normalization",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "normalize_exposure",
+    "input": {
+      "a_dn": 0.5,
+      "b_dn2": 4,
+      "operation": "average_N",
+      "N": 2,
+      "frames_independent": false
+    },
+    "expected": null,
+    "invalid": [
+      "E_RANGE",
+      "frames_independent"
+    ]
+  },
+  {
+    "id": "E-11",
+    "source": "hand",
+    "model": "M12",
+    "protocol": "G",
+    "issue": "exposure-normalization",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "normalize_exposure",
+    "input": {
+      "a_dn": 0.5,
+      "b_dn2": 4,
+      "operation": "bl_error",
+      "delta_dn": -10,
+      "bl_dn": 256
+    },
+    "expected": {
+      "clip_level_dn": 3849
+    }
+  },
+  {
+    "id": "E-14",
+    "source": "spec",
+    "model": "M12",
+    "protocol": "G",
+    "issue": "exposure-normalization",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "normalize_exposure",
+    "input": {
+      "a_dn": 0.5,
+      "b_dn2": 4,
+      "operation": "normalize_unit",
+      "bl_dn": 256
+    },
+    "expected": {
+      "a_prime_norm": 0.00013024225058609013,
+      "clip_level_norm": 1
+    },
+    "absent": [
+      "clip_level_dn"
+    ]
+  },
+  {
+    "id": "E-16",
+    "source": "hand",
+    "model": "M12",
+    "protocol": "G",
+    "issue": "exposure-normalization",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "normalize_exposure",
+    "input": {
+      "a_dn": 0,
+      "b_dn2": 4,
+      "k": 2
+    },
+    "expected": {
+      "a_prime_dn": 0,
+      "b_prime_dn2": 16,
+      "zero_var_x_dn": null
+    }
+  },
+  {
+    "id": "H-1",
+    "source": "oracle",
+    "model": "M14",
+    "protocol": "D",
+    "issue": "conversion-gain",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "compare_conversion_gain",
+    "input": {
+      "H": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 2,
+        "sigma_d_e": 1.5
+      },
+      "L": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 0.5,
+        "sigma_d_e": 4
+      }
+    },
+    "expected": {
+      "H": {
+        "b_dn2": 9.083333333333334,
+        "floor_e": 1.5069284433,
+        "mu_e_min": 2.0877132403,
+        "mu_e_sat": 1919.5
+      },
+      "L": {
+        "b_dn2": 4.083333333333333,
+        "floor_e": 4.0414518843,
+        "mu_e_min": 4.5722639076,
+        "mu_e_sat": 7678
+      }
+    }
+  },
+  {
+    "id": "H-2",
+    "source": "oracle",
+    "model": "M14",
+    "protocol": "D",
+    "issue": "conversion-gain",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "compare_conversion_gain",
+    "input": {
+      "H": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 2,
+        "sigma_d_e": 1.5
+      },
+      "L": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 0.5,
+        "sigma_d_e": 4
+      }
+    },
+    "expected": {
+      "r_K": 4,
+      "lcg_norm_a_dn": 2,
+      "lcg_norm_b_dn2": 65.33333333333333
+    }
+  },
+  {
+    "id": "H-4",
+    "source": "oracle",
+    "model": "M14",
+    "protocol": "D",
+    "issue": "conversion-gain",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "compare_conversion_gain",
+    "input": {
+      "H": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 2,
+        "sigma_d_e": 1.5
+      },
+      "L": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 0.5,
+        "sigma_d_e": 4
+      },
+      "switch_e": 1919.5
+    },
+    "expected": {
+      "snr_switch_hcg": 43.7862061609,
+      "snr_switch_lcg": 43.6268779191,
+      "snr_step_db": 0.0316636593
+    }
+  },
+  {
+    "id": "H-6",
+    "source": "spec",
+    "model": "M14",
+    "protocol": "D",
+    "issue": "conversion-gain",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "compare_conversion_gain",
+    "input": {
+      "H": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 0.5,
+        "sigma_d_e": 4
+      },
+      "L": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 2,
+        "sigma_d_e": 1.5
+      }
+    },
+    "expected": {
+      "r_K": 0.25
+    },
+    "note": "W_GAIN_ORDER"
+  },
+  {
+    "id": "H-7",
+    "source": "spec",
+    "model": "M14",
+    "protocol": "D",
+    "issue": "conversion-gain",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "compare_conversion_gain",
+    "input": {
+      "H": {
+        "bl_dn": 4095,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 2,
+        "sigma_d_e": 1.5
+      },
+      "L": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 0.5,
+        "sigma_d_e": 4
+      }
+    },
+    "expected": null,
+    "invalid": [
+      "E_BL_GE_WHITE",
+      "bl_dn"
+    ]
+  },
+  {
+    "id": "H-8",
+    "source": "oracle",
+    "model": "M14",
+    "protocol": "D",
+    "issue": "conversion-gain",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "compare_conversion_gain",
+    "input": {
+      "H": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 2,
+        "sigma_d_e": 1.5
+      },
+      "L": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 0.5,
+        "sigma_d_e": 4
+      },
+      "r_R": 4,
+      "u_rK": 0.02,
+      "u_rR": 0.03
+    },
+    "expected": {
+      "ratio_status": "compatible_with_equal_ratio",
+      "mu_e_ratio_H_over_L": 1
+    }
+  },
+  {
+    "id": "H-9",
+    "source": "oracle",
+    "model": "M14",
+    "protocol": "D",
+    "issue": "conversion-gain",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "compare_conversion_gain",
+    "input": {
+      "H": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 2,
+        "sigma_d_e": 1.5
+      },
+      "L": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 0.5,
+        "sigma_d_e": 4
+      },
+      "r_R": 5
+    },
+    "expected": {
+      "mu_e_ratio_H_over_L": 1.25
+    }
+  },
+  {
+    "id": "H-10",
+    "source": "oracle",
+    "model": "M14",
+    "protocol": "D",
+    "issue": "conversion-gain",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "compare_conversion_gain",
+    "input": {
+      "H": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 2,
+        "sigma_d_e": 1.5
+      },
+      "L": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 0.5,
+        "sigma_d_e": 4
+      },
+      "signal_H": 2000,
+      "signal_L": 500,
+      "var_H": 4,
+      "var_L": 0.25,
+      "cov_HL": 0.8,
+      "u_rK": 0
+    },
+    "expected": {
+      "r_R": 4,
+      "r_R_se": 0.0025298221
+    }
+  },
+  {
+    "id": "H-required",
+    "source": "regression",
+    "model": "M14",
+    "protocol": "D",
+    "issue": "conversion-gain",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "compare_conversion_gain",
+    "input": {
+      "H": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 2,
+        "sigma_d_e": 1.5
+      },
+      "L": {
+        "bl_dn": 256,
+        "white_level": 4095,
+        "analog_gain": 1,
+        "digital_gain": 1,
+        "exposure_s_effective": 0.01,
+        "K": 0.5,
+        "sigma_d_e": 4
+      }
+    },
+    "expected": null,
+    "invalid": [
+      "E_REQUIRED",
+      "H.analog_gain"
+    ]
+  },
+  {
+    "id": "P-5",
+    "source": "oracle",
+    "model": "M04",
+    "protocol": "A",
+    "issue": "temporal-statistics",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "dark_from_variance",
+    "input": {
+      "var_dark_dn2": 4,
+      "K": 0.5
+    },
+    "expected": {
+      "sigma_d_e": 3.958114029,
+      "status": "measured"
+    }
+  },
+  {
+    "id": "Q-1",
+    "source": "oracle",
+    "model": "M03",
+    "protocol": "A",
+    "issue": "quantization",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "dark_from_variance",
+    "input": {
+      "var_dark_dn2": 51.2,
+      "K": 8,
+      "adc_lsb_dn": 16
+    },
+    "expected": {
+      "sigma_d_e": 0.8,
+      "status": "upper_bound"
+    },
+    "note": "W_LOW_DARK_NOISE"
+  },
+  {
+    "id": "PT-1",
+    "source": "oracle",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "light-1",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 164,
+            "light_temporal_variance": 54,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "light-2",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 464,
+            "light_temporal_variance": 204,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "light-3",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 964,
+            "light_temporal_variance": 454,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "light-4",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 1664,
+            "light_temporal_variance": 804,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      },
+      "noise_whiteness_confirmed": true
+    },
+    "expected": {
+      "K_dn_per_e": 0.5,
+      "resid_intercept_dn2": 0,
+      "temporal_dark_noise_e_at_t": 3.958114029,
+      "read_noise_e": null,
+      "input_referred_total_floor_e": 4
+    }
+  },
+  {
+    "id": "PT-2",
+    "source": "oracle",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "B_fixed_irradiance",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "B0",
+            "exposure_s": 0.2,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 170,
+            "light_temporal_variance": 57,
+            "dark_mean": 70,
+            "dark_temporal_variance": 7,
+            "dark_pair_id": "D0",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "B1",
+            "exposure_s": 0.4,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 276,
+            "light_temporal_variance": 110,
+            "dark_mean": 76,
+            "dark_temporal_variance": 10,
+            "dark_pair_id": "D1",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "B2",
+            "exposure_s": 0.6,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 382,
+            "light_temporal_variance": 163,
+            "dark_mean": 82,
+            "dark_temporal_variance": 13,
+            "dark_pair_id": "D2",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "B3",
+            "exposure_s": 0.8,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 488,
+            "light_temporal_variance": 216,
+            "dark_mean": 88,
+            "dark_temporal_variance": 16,
+            "dark_pair_id": "D3",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "B4",
+            "exposure_s": 1,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 594,
+            "light_temporal_variance": 269,
+            "dark_mean": 94,
+            "dark_temporal_variance": 19,
+            "dark_pair_id": "D4",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "B5",
+            "exposure_s": 1.2,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 700,
+            "light_temporal_variance": 322,
+            "dark_mean": 100,
+            "dark_temporal_variance": 22,
+            "dark_pair_id": "D5",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      }
+    },
+    "expected": {
+      "K_dn_per_e": 0.5,
+      "resid_intercept_dn2": 0,
+      "var_dark_dn2_t0": 4,
+      "read_noise_e": 3.958114029
+    }
+  },
+  {
+    "id": "PT-3",
+    "source": "oracle",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "light-1",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 164,
+            "light_temporal_variance": 54,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "light-2",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 464,
+            "light_temporal_variance": 204,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "light-3",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 964,
+            "light_temporal_variance": 454,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "light-4",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 1664,
+            "light_temporal_variance": 804,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      },
+      "quant_var_dn2": 0.25
+    },
+    "expected": {
+      "resid_intercept_dn2": 0,
+      "temporal_dark_noise_e_at_t": 3.872983346207417,
+      "read_noise_e": null
+    }
+  },
+  {
+    "id": "PT-4",
+    "source": "oracle",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "p0",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 164,
+            "light_temporal_variance": 54,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4.3,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p1",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 464,
+            "light_temporal_variance": 204,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4.3,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p2",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 964,
+            "light_temporal_variance": 454,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4.3,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p3",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 1664,
+            "light_temporal_variance": 804,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4.3,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      }
+    },
+    "expected": {
+      "K_dn_per_e": 0.5,
+      "resid_intercept_dn2": -0.3
+    }
+  },
+  {
+    "id": "PT-5",
+    "source": "oracle",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "p0",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 164,
+            "light_temporal_variance": 54,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p1",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 464,
+            "light_temporal_variance": 204,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p2",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 964,
+            "light_temporal_variance": 454,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p3",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 1664,
+            "light_temporal_variance": 804,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      },
+      "noise_whiteness_confirmed": true
+    },
+    "expected": {
+      "u_se_dn2": [
+        0.2991279643605726,
+        1.1271680498044645,
+        2.5081167066272054,
+        4.4415694369
+      ]
+    }
+  },
+  {
+    "id": "PT-6.summary",
+    "source": "oracle",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "p0",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 164,
+            "light_temporal_variance": 51.3,
+            "dark_mean": 64,
+            "dark_temporal_variance": 3.8,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": [
+              "frame_correlation"
+            ]
+          },
+          {
+            "point_id": "p1",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 464,
+            "light_temporal_variance": 193.8,
+            "dark_mean": 64,
+            "dark_temporal_variance": 3.8,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p2",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 964,
+            "light_temporal_variance": 431.3,
+            "dark_mean": 64,
+            "dark_temporal_variance": 3.8,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p3",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 1664,
+            "light_temporal_variance": 763.8,
+            "dark_mean": 64,
+            "dark_temporal_variance": 3.8,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      },
+      "noise_whiteness_confirmed": true
+    },
+    "expected": {
+      "K_dn_per_e": 0.475,
+      "var_dark_dn2": 3.8,
+      "K_se": null
+    },
+    "note": "W_FRAME_CORRELATION"
+  },
+  {
+    "id": "PT-7",
+    "source": "oracle",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "p0",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 164,
+            "light_temporal_variance": 54.3,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p1",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 464,
+            "light_temporal_variance": 203.6,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p2",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 964,
+            "light_temporal_variance": 454.9,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p3",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 1664,
+            "light_temporal_variance": 803.4,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      },
+      "noise_whiteness_confirmed": true,
+      "method": "wls_model"
+    },
+    "expected": {
+      "K_dn_per_e": 0.4994865115,
+      "resid_intercept_dn2": 0.3285433247
+    }
+  },
+  {
+    "id": "PT-8",
+    "source": "oracle",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "p0",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 164,
+            "light_temporal_variance": 54,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4.3,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p1",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 464,
+            "light_temporal_variance": 204,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4.3,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p2",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 964,
+            "light_temporal_variance": 454,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "D2",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p3",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 1664,
+            "light_temporal_variance": 804,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "D2",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      },
+      "noise_whiteness_confirmed": true
+    },
+    "expected": {
+      "K_dn_per_e": 0.5002325581395349,
+      "resid_intercept_dn2": -0.3244186046511628
+    }
+  },
+  {
+    "id": "PT-9.0",
+    "source": "oracle",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "p0",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 164,
+            "light_temporal_variance": 54,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "0",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p1",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 464,
+            "light_temporal_variance": 204,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "0",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p2",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 964,
+            "light_temporal_variance": 454,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "0",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p3",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 1664,
+            "light_temporal_variance": 804,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "0",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      },
+      "noise_whiteness_confirmed": true
+    },
+    "expected": {
+      "K_se": 0.002960742903
+    }
+  },
+  {
+    "id": "PT-9.1",
+    "source": "oracle",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "p0",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 164,
+            "light_temporal_variance": 54,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "0",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p1",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 464,
+            "light_temporal_variance": 204,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "0",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p2",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 964,
+            "light_temporal_variance": 454,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "1",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p3",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 1664,
+            "light_temporal_variance": 804,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "1",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      },
+      "noise_whiteness_confirmed": true
+    },
+    "expected": {
+      "K_se": 0.002960842005
+    }
+  },
+  {
+    "id": "PT-9.2",
+    "source": "oracle",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "p0",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 164,
+            "light_temporal_variance": 54,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "0",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p1",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 464,
+            "light_temporal_variance": 204,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "1",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p2",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 964,
+            "light_temporal_variance": 454,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "2",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p3",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 1664,
+            "light_temporal_variance": 804,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "3",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      },
+      "noise_whiteness_confirmed": true
+    },
+    "expected": {
+      "K_se": 0.002960806824
+    }
+  },
+  {
+    "id": "PT-10",
+    "source": "oracle",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "p0",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 64.001,
+            "light_temporal_variance": 4.0005,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p1",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 164,
+            "light_temporal_variance": 54,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p2",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 464,
+            "light_temporal_variance": 204,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p3",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 964,
+            "light_temporal_variance": 454,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      },
+      "noise_whiteness_confirmed": true
+    },
+    "expected": {
+      "x_gate": [
+        "excluded_x_error",
+        "used",
+        "used",
+        "used"
+      ]
+    },
+    "note": "W_X_ERROR"
+  },
+  {
+    "id": "PT-11",
+    "source": "oracle",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "p0",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 65,
+            "light_temporal_variance": 3.8999999999999995,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4.1,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p1",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 164,
+            "light_temporal_variance": 54.1,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4.1,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p2",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 464,
+            "light_temporal_variance": 204.1,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4.1,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p3",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 964,
+            "light_temporal_variance": 454.1,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4.1,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      },
+      "noise_whiteness_confirmed": true
+    },
+    "expected": {
+      "u_dn2": [
+        -0.2,
+        50,
+        200,
+        450
+      ]
+    }
+  },
+  {
+    "id": "PT-12",
+    "source": "oracle",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "p0",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 16384,
+            "mean_light": 164,
+            "light_temporal_variance": 54,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p1",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 16384,
+            "mean_light": 464,
+            "light_temporal_variance": 204,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p2",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 16384,
+            "mean_light": 964,
+            "light_temporal_variance": 454,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p3",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 16384,
+            "mean_light": 1664,
+            "light_temporal_variance": 804,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      },
+      "noise_whiteness_confirmed": true
+    },
+    "expected": {
+      "x_se_dn": [
+        0.023109686652732876,
+        0.040969095631646545,
+        0.0598816785810777,
+        0.07909553410670542
+      ]
+    }
+  },
+  {
+    "id": "F-1",
+    "source": "hand",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "p0",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 164,
+            "light_temporal_variance": 54,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p1",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 464,
+            "light_temporal_variance": 204,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p2",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 964,
+            "light_temporal_variance": 454,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p3",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 1664,
+            "light_temporal_variance": 804,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p4",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 2564,
+            "light_temporal_variance": 1254,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p5",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 3064,
+            "light_temporal_variance": 900,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      },
+      "fit_rule": "engineering_affine"
+    },
+    "expected": {
+      "a_dn": 0.5,
+      "b_affine_dn2": 4,
+      "n_used": 4,
+      "read_noise_e": null
+    }
+  },
+  {
+    "id": "F-3",
+    "source": "spec",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "p0",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 164,
+            "light_temporal_variance": 54,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p1",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 464,
+            "light_temporal_variance": 204,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p2",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 964,
+            "light_temporal_variance": 454,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p3",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 1664,
+            "light_temporal_variance": 804,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p4",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 2564,
+            "light_temporal_variance": 1254,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p5",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 3064,
+            "light_temporal_variance": 900,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      },
+      "fit_rule": "engineering_affine",
+      "mu_sat_dn": 1000
+    },
+    "expected": null,
+    "invalid": [
+      "E_FIT_TOO_FEW_POINTS",
+      "points"
+    ]
+  },
+  {
+    "id": "F-4",
+    "source": "spec",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "p0",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 69,
+            "light_temporal_variance": 5,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p1",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 69,
+            "light_temporal_variance": 5,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p2",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 69,
+            "light_temporal_variance": 5,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      }
+    },
+    "expected": null,
+    "invalid": [
+      "E_FIT_DEGENERATE",
+      "points"
+    ]
+  },
+  {
+    "id": "F-5",
+    "source": "spec",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "p0",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 65,
+            "light_temporal_variance": 9,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p1",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 66,
+            "light_temporal_variance": 8,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p2",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 67,
+            "light_temporal_variance": 7,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      }
+    },
+    "expected": null,
+    "invalid": [
+      "E_FIT_NONPOSITIVE_SLOPE",
+      "points"
+    ]
+  },
+  {
+    "id": "F-6",
+    "source": "hand",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "p0",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": null,
+            "mean_light": 164,
+            "light_temporal_variance": 50.2,
+            "dark_mean": null,
+            "dark_temporal_variance": null,
+            "dark_pair_id": null,
+            "black_level": 64,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p1",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": null,
+            "mean_light": 264,
+            "light_temporal_variance": 100.2,
+            "dark_mean": null,
+            "dark_temporal_variance": null,
+            "dark_pair_id": null,
+            "black_level": 64,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p2",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": null,
+            "mean_light": 364,
+            "light_temporal_variance": 150.2,
+            "dark_mean": null,
+            "dark_temporal_variance": null,
+            "dark_pair_id": null,
+            "black_level": 64,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p3",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": null,
+            "mean_light": 464,
+            "light_temporal_variance": 200.2,
+            "dark_mean": null,
+            "dark_temporal_variance": null,
+            "dark_pair_id": null,
+            "black_level": 64,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      },
+      "fit_rule": "engineering_affine",
+      "convention": "B",
+      "method": "wls_model"
+    },
+    "expected": {
+      "a_dn": 0.5,
+      "b_affine_dn2": 0.2,
+      "method": "ols",
+      "read_noise_e": null,
+      "read_noise_status": "not_available"
+    },
+    "note": "W_WLS_FALLBACK"
+  },
+  {
+    "id": "F-6b.native",
+    "source": "hand",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "p0",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 164,
+            "light_temporal_variance": 50.2,
+            "dark_mean": 64,
+            "dark_temporal_variance": 0.2,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p1",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 264,
+            "light_temporal_variance": 100.2,
+            "dark_mean": 64,
+            "dark_temporal_variance": 0.2,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p2",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 364,
+            "light_temporal_variance": 150.2,
+            "dark_mean": 64,
+            "dark_temporal_variance": 0.2,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p3",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 464,
+            "light_temporal_variance": 200.2,
+            "dark_mean": 64,
+            "dark_temporal_variance": 0.2,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      }
+    },
+    "expected": {
+      "temporal_dark_noise_e_at_t": 0.8,
+      "temporal_dark_noise_status": "upper_bound",
+      "read_noise_e": null
+    }
+  },
+  {
+    "id": "F-6b.custom",
+    "source": "hand",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "p0",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 164,
+            "light_temporal_variance": 50.05,
+            "dark_mean": 64,
+            "dark_temporal_variance": 0.05,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p1",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 264,
+            "light_temporal_variance": 100.05,
+            "dark_mean": 64,
+            "dark_temporal_variance": 0.05,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p2",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 364,
+            "light_temporal_variance": 150.05,
+            "dark_mean": 64,
+            "dark_temporal_variance": 0.05,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p3",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 464,
+            "light_temporal_variance": 200.05,
+            "dark_mean": 64,
+            "dark_temporal_variance": 0.05,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      },
+      "quant_var_dn2": 0.1
+    },
+    "expected": {
+      "temporal_dark_noise_e_at_t": null,
+      "read_noise_e": null
+    }
+  },
+  {
+    "id": "F-9",
+    "source": "oracle",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "p0",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 164,
+            "light_temporal_variance": 59,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p1",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 464,
+            "light_temporal_variance": 224,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p2",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 964,
+            "light_temporal_variance": 539,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p3",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 1664,
+            "light_temporal_variance": 1064,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      }
+    },
+    "expected": {
+      "K_dn_per_e": 0.6732558139534883,
+      "resid_intercept_dn2": -37.44186046511628,
+      "linearity_dev_simplified": 0.12043753598157743
+    },
+    "note": "W_NONLINEAR"
+  },
+  {
+    "id": "F-10",
+    "source": "spec",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": []
+      }
+    },
+    "expected": null,
+    "invalid": [
+      "E_EMPTY",
+      "points"
+    ]
+  },
+  {
+    "id": "F-11",
+    "source": "spec",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "light-1",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 164,
+            "light_temporal_variance": -1,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "light-2",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 464,
+            "light_temporal_variance": 204,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "light-3",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 964,
+            "light_temporal_variance": 454,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "light-4",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 1664,
+            "light_temporal_variance": 804,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      }
+    },
+    "expected": null,
+    "invalid": [
+      "E_NEGATIVE_VARIANCE",
+      "points[0].light_temporal_variance"
+    ]
+  },
+  {
+    "id": "F-12",
+    "source": "spec",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "p0",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 164,
+            "light_temporal_variance": 54,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p1",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 464,
+            "light_temporal_variance": 204,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0.005,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p2",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 964,
+            "light_temporal_variance": 454,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p3",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 1664,
+            "light_temporal_variance": 804,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p4",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 2564,
+            "light_temporal_variance": 1254,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p5",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": 65536,
+            "mean_light": 3064,
+            "light_temporal_variance": 900,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      },
+      "fit_rule": "engineering_affine"
+    },
+    "expected": {
+      "n_used": 3,
+      "unexcluded": {
+        "slope": 0.5,
+        "intercept": 4
+      }
+    }
+  },
+  {
+    "id": "F-14",
+    "source": "spec",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "p0",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": null,
+            "mean_light": 164,
+            "light_temporal_variance": 50.2,
+            "dark_mean": null,
+            "dark_temporal_variance": null,
+            "dark_pair_id": null,
+            "black_level": 64,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p1",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": null,
+            "mean_light": 264,
+            "light_temporal_variance": 100.2,
+            "dark_mean": null,
+            "dark_temporal_variance": null,
+            "dark_pair_id": null,
+            "black_level": 64,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p2",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": null,
+            "mean_light": 364,
+            "light_temporal_variance": 150.2,
+            "dark_mean": null,
+            "dark_temporal_variance": null,
+            "dark_pair_id": null,
+            "black_level": 64,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p3",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": null,
+            "mean_light": 464,
+            "light_temporal_variance": 200.2,
+            "dark_mean": null,
+            "dark_temporal_variance": null,
+            "dark_pair_id": null,
+            "black_level": 64,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      },
+      "fit_rule": "engineering_affine",
+      "convention": "B"
+    },
+    "expected": {
+      "a_dn": 0.5
+    }
+  },
+  {
+    "id": "F-14.domain",
+    "source": "spec",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "net",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "p0",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": null,
+            "mean_light": 164,
+            "light_temporal_variance": 50.2,
+            "dark_mean": null,
+            "dark_temporal_variance": null,
+            "dark_pair_id": null,
+            "black_level": 64,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p1",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": null,
+            "mean_light": 264,
+            "light_temporal_variance": 100.2,
+            "dark_mean": null,
+            "dark_temporal_variance": null,
+            "dark_pair_id": null,
+            "black_level": 64,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p2",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": null,
+            "mean_light": 364,
+            "light_temporal_variance": 150.2,
+            "dark_mean": null,
+            "dark_temporal_variance": null,
+            "dark_pair_id": null,
+            "black_level": 64,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p3",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": null,
+            "mean_light": 464,
+            "light_temporal_variance": 200.2,
+            "dark_mean": null,
+            "dark_temporal_variance": null,
+            "dark_pair_id": null,
+            "black_level": 64,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      },
+      "fit_rule": "engineering_affine",
+      "convention": "B"
+    },
+    "expected": null,
+    "invalid": [
+      "E_RANGE",
+      "domain"
+    ]
+  },
+  {
+    "id": "F-15",
+    "source": "spec",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "B_fixed_irradiance",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "B0",
+            "exposure_s": 0.2,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 170,
+            "light_temporal_variance": 57,
+            "dark_mean": 70,
+            "dark_temporal_variance": 7,
+            "dark_pair_id": "D0",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "B1",
+            "exposure_s": 0.4,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 276,
+            "light_temporal_variance": 110,
+            "dark_mean": 76,
+            "dark_temporal_variance": 10,
+            "dark_pair_id": "D1",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "B2",
+            "exposure_s": 0.6,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 382,
+            "light_temporal_variance": 163,
+            "dark_mean": 82,
+            "dark_temporal_variance": 13,
+            "dark_pair_id": "D2",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "B3",
+            "exposure_s": 0.8,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 488,
+            "light_temporal_variance": 216,
+            "dark_mean": 88,
+            "dark_temporal_variance": 16,
+            "dark_pair_id": "D3",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "B4",
+            "exposure_s": 1,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 594,
+            "light_temporal_variance": 269,
+            "dark_mean": 94,
+            "dark_temporal_variance": 19,
+            "dark_pair_id": "D4",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "B5",
+            "exposure_s": 1.2,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 700,
+            "light_temporal_variance": 322,
+            "dark_mean": 100,
+            "dark_temporal_variance": 22,
+            "dark_pair_id": "D5",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      },
+      "fit_rule": "engineering_affine"
+    },
+    "expected": null,
+    "invalid": [
+      "E_CONVENTION_REQUIRES_FIXED_T",
+      "points"
+    ]
+  },
+  {
+    "id": "F-16",
+    "source": "spec",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "p0",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": null,
+            "mean_light": 164,
+            "light_temporal_variance": 50.2,
+            "dark_mean": null,
+            "dark_temporal_variance": null,
+            "dark_pair_id": null,
+            "black_level": 64,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p1",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": null,
+            "mean_light": 264,
+            "light_temporal_variance": 100.2,
+            "dark_mean": null,
+            "dark_temporal_variance": null,
+            "dark_pair_id": null,
+            "black_level": 64,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p2",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": null,
+            "mean_light": 364,
+            "light_temporal_variance": 150.2,
+            "dark_mean": null,
+            "dark_temporal_variance": null,
+            "dark_pair_id": null,
+            "black_level": 64,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "p3",
+            "exposure_s": 0.01,
+            "n_pixels": 65536,
+            "n_pixels_dark": null,
+            "mean_light": 464,
+            "light_temporal_variance": 200.2,
+            "dark_mean": null,
+            "dark_temporal_variance": null,
+            "dark_pair_id": null,
+            "black_level": 64,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      },
+      "fit_rule": "engineering_affine",
+      "convention": "B"
+    },
+    "expected": {
+      "read_noise_e": null,
+      "read_noise_status": "not_available"
+    }
+  },
+  {
+    "id": "F-17",
+    "source": "spec",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "B_fixed_irradiance",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "B0",
+            "exposure_s": 0.2,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 170,
+            "light_temporal_variance": 57,
+            "dark_mean": 70,
+            "dark_temporal_variance": 7,
+            "dark_pair_id": "D0",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "B1",
+            "exposure_s": 0.2,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 270,
+            "light_temporal_variance": 107,
+            "dark_mean": 70,
+            "dark_temporal_variance": 7,
+            "dark_pair_id": "D1",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "B2",
+            "exposure_s": 0.2,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 370,
+            "light_temporal_variance": 157,
+            "dark_mean": 70,
+            "dark_temporal_variance": 7,
+            "dark_pair_id": "D2",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "B3",
+            "exposure_s": 0.4,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 476,
+            "light_temporal_variance": 210,
+            "dark_mean": 76,
+            "dark_temporal_variance": 10,
+            "dark_pair_id": "D3",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "B4",
+            "exposure_s": 0.4,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 576,
+            "light_temporal_variance": 260,
+            "dark_mean": 76,
+            "dark_temporal_variance": 10,
+            "dark_pair_id": "D4",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "B5",
+            "exposure_s": 0.4,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 676,
+            "light_temporal_variance": 310,
+            "dark_mean": 76,
+            "dark_temporal_variance": 10,
+            "dark_pair_id": "D5",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      }
+    },
+    "expected": {
+      "var_dark_dn2_t0": null,
+      "read_noise_e": null
+    },
+    "note": "E_DARK_EXTRAPOLATION_FAILED"
+  },
+  {
+    "id": "F-18",
+    "source": "spec",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "light-1",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 164,
+            "light_temporal_variance": 54,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "light-2",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 464,
+            "light_temporal_variance": 204,
+            "dark_mean": 64,
+            "dark_temporal_variance": 5,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "light-3",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 964,
+            "light_temporal_variance": 454,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "light-4",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 1664,
+            "light_temporal_variance": 804,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      }
+    },
+    "expected": null,
+    "invalid": [
+      "E_DARK_GROUP_INCONSISTENT",
+      "points[1].dark_pair_id"
+    ]
+  },
+  {
+    "id": "F-19",
+    "source": "spec",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "light-1",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 164,
+            "light_temporal_variance": 54,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "light-2",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 464,
+            "light_temporal_variance": 204,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "light-3",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 964,
+            "light_temporal_variance": 454,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "light-4",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 1664,
+            "light_temporal_variance": 804,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      }
+    },
+    "expected": {
+      "K_se": null,
+      "K_ci95": null,
+      "u_se_dn2": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "x_gate": [
+        "unverified",
+        "unverified",
+        "unverified",
+        "unverified"
+      ]
+    }
+  },
+  {
+    "id": "F-required-exposure",
+    "source": "regression",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "light-1",
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 164,
+            "light_temporal_variance": 54,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "light-2",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 464,
+            "light_temporal_variance": 204,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "light-3",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 964,
+            "light_temporal_variance": 454,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "light-4",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 1664,
+            "light_temporal_variance": 804,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      }
+    },
+    "expected": null,
+    "invalid": [
+      "E_REQUIRED",
+      "points[0].exposure_s"
+    ]
+  },
+  {
+    "id": "F-required-points",
+    "source": "regression",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        }
+      }
+    },
+    "expected": null,
+    "invalid": [
+      "E_REQUIRED",
+      "points"
+    ]
+  },
+  {
+    "id": "F-invalid-adc",
+    "source": "regression",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": "1",
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "light-1",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 164,
+            "light_temporal_variance": 54,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "light-2",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 464,
+            "light_temporal_variance": 204,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "light-3",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 964,
+            "light_temporal_variance": 454,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "light-4",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 1664,
+            "light_temporal_variance": 804,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      }
+    },
+    "expected": null,
+    "invalid": [
+      "E_NONFINITE",
+      "adc_lsb_dn"
+    ]
+  },
+  {
+    "id": "F-first-error",
+    "source": "regression",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python",
+      "javascript"
+    ],
+    "tool": "fit_ptc",
+    "input": {
+      "ptc_points": {
+        "schema": "ptc-points/1.0",
+        "domain": "raw",
+        "adc_lsb_dn": 1,
+        "white_level": 4095,
+        "ptc_flow": "A_fixed_exposure",
+        "saturation_reference": {
+          "mean_light": 3064,
+          "dark_mean": 64,
+          "frac_at_white": 0.0015
+        },
+        "points": [
+          {
+            "point_id": "light-1",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 164,
+            "light_temporal_variance": 54,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "light-1",
+            "exposure_s": -1,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 464,
+            "light_temporal_variance": 204,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "light-3",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 964,
+            "light_temporal_variance": 454,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          },
+          {
+            "point_id": "light-4",
+            "exposure_s": 0.01,
+            "n_pixels": 4096,
+            "n_pixels_dark": 4096,
+            "mean_light": 1664,
+            "light_temporal_variance": 804,
+            "dark_mean": 64,
+            "dark_temporal_variance": 4,
+            "dark_pair_id": "dark-A",
+            "black_level": null,
+            "frac_at_white": 0,
+            "frac_at_zero": 0,
+            "flags": []
+          }
+        ]
+      }
+    },
+    "expected": null,
+    "invalid": [
+      "E_RANGE",
+      "points[1].point_id"
+    ]
+  }
+]

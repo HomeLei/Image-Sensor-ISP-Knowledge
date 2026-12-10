@@ -1,0 +1,2764 @@
+[
+  {
+    "id": "D-4",
+    "source": "oracle",
+    "model": "M08-M09",
+    "protocol": "A",
+    "issue": "dark-calibration",
+    "input": {
+      "image": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          3,
+          4,
+          5
+        ]
+      ]
+    },
+    "expected": [
+      1.6666666666666667,
+      1,
+      0.6666666666666666,
+      0
+    ],
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "spatial_components"
+  },
+  {
+    "id": "D-5",
+    "source": "oracle",
+    "model": "M08-M09",
+    "protocol": "A",
+    "issue": "dark-calibration",
+    "input": {
+      "image": [
+        [
+          2,
+          1,
+          3
+        ],
+        [
+          2,
+          5,
+          5
+        ]
+      ]
+    },
+    "expected": [
+      2.3333333333333335,
+      -0.3333333333333333,
+      -1.3333333333333333,
+      4
+    ],
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "spatial_components"
+  },
+  {
+    "id": "P-1",
+    "source": "oracle",
+    "model": "M04",
+    "protocol": "A",
+    "issue": "temporal-statistics",
+    "input": {
+      "f0": [
+        10,
+        12,
+        14,
+        16
+      ],
+      "f1": [
+        11,
+        11,
+        15,
+        15
+      ]
+    },
+    "expected": {
+      "sigma2": 0.5
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "temporal_var_two_frame"
+  },
+  {
+    "id": "P-1.spatial",
+    "source": "oracle",
+    "model": "M04",
+    "protocol": "A",
+    "issue": "temporal-statistics",
+    "input": {
+      "f0": [
+        10,
+        12,
+        14,
+        16
+      ],
+      "f1": [
+        11,
+        11,
+        15,
+        15
+      ]
+    },
+    "expected": {
+      "s2": 4
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "spatial_cov_two_frame"
+  },
+  {
+    "id": "P-2",
+    "source": "oracle",
+    "model": "M04",
+    "protocol": "A",
+    "issue": "temporal-statistics",
+    "input": {
+      "f0": [
+        10,
+        12,
+        14,
+        16
+      ],
+      "f1": [
+        13,
+        13,
+        17,
+        17
+      ]
+    },
+    "expected": {
+      "sigma2": 0.5
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "temporal_var_two_frame"
+  },
+  {
+    "id": "P-2.spatial",
+    "source": "oracle",
+    "model": "M04",
+    "protocol": "A",
+    "issue": "temporal-statistics",
+    "input": {
+      "f0": [
+        10,
+        12,
+        14,
+        16
+      ],
+      "f1": [
+        13,
+        13,
+        17,
+        17
+      ]
+    },
+    "expected": {
+      "s2": 4
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "spatial_cov_two_frame"
+  },
+  {
+    "id": "P-3",
+    "source": "oracle",
+    "model": "M04",
+    "protocol": "A",
+    "issue": "temporal-statistics",
+    "input": {
+      "frames": [
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          10
+        ]
+      ]
+    },
+    "expected": {
+      "sigma2": 0.8333333333333334,
+      "pixel_var": [
+        1.6666666666666667,
+        0
+      ]
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "temporal_var_stack"
+  },
+  {
+    "id": "P-6",
+    "source": "spec",
+    "model": "M04",
+    "protocol": "A",
+    "issue": "temporal-statistics",
+    "input": {
+      "f0": [
+        1
+      ],
+      "f1": [
+        1
+      ]
+    },
+    "expected": null,
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "temporal_var_two_frame",
+    "invalid": [
+      "E_EMPTY",
+      "f0"
+    ]
+  },
+  {
+    "id": "P-6.shape",
+    "source": "spec",
+    "model": "M04",
+    "protocol": "A",
+    "issue": "temporal-statistics",
+    "input": {
+      "f0": [
+        1,
+        2
+      ],
+      "f1": [
+        1,
+        2,
+        3
+      ]
+    },
+    "expected": null,
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "temporal_var_two_frame",
+    "invalid": [
+      "E_SHAPE",
+      "f1"
+    ]
+  },
+  {
+    "id": "P-7",
+    "source": "oracle",
+    "model": "M04",
+    "protocol": "A",
+    "issue": "temporal-statistics",
+    "input": {
+      "f0": [
+        1010,
+        990,
+        1010,
+        990
+      ],
+      "f1": [
+        1020.1,
+        999.9,
+        1020.1,
+        999.9
+      ]
+    },
+    "expected": {
+      "sigma2": 0.005
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "temporal_var_two_frame"
+  },
+  {
+    "id": "P-7.spatial",
+    "source": "oracle",
+    "model": "M04",
+    "protocol": "A",
+    "issue": "temporal-statistics",
+    "input": {
+      "f0": [
+        1010,
+        990,
+        1010,
+        990
+      ],
+      "f1": [
+        1020.1,
+        999.9,
+        1020.1,
+        999.9
+      ]
+    },
+    "expected": {
+      "s2": 101
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "spatial_cov_two_frame"
+  },
+  {
+    "id": "P-8",
+    "source": "oracle",
+    "model": "M04",
+    "protocol": "A",
+    "issue": "temporal-statistics",
+    "input": {
+      "f0": [
+        1,
+        3
+      ],
+      "f1": [
+        3,
+        1
+      ]
+    },
+    "expected": {
+      "s2": -1
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "spatial_cov_two_frame",
+    "note": "W_NEGATIVE_ESTIMATE"
+  },
+  {
+    "id": "P-9",
+    "source": "oracle",
+    "model": "M04",
+    "protocol": "A",
+    "issue": "temporal-statistics",
+    "input": {
+      "f0": [
+        5,
+        7,
+        9
+      ],
+      "f1": [
+        5,
+        7,
+        9
+      ]
+    },
+    "expected": {
+      "sigma2": 0
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "temporal_var_two_frame"
+  },
+  {
+    "id": "P-10",
+    "source": "oracle",
+    "model": "M04",
+    "protocol": "A",
+    "issue": "temporal-statistics",
+    "input": {
+      "f0": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "f1": [
+        3,
+        3,
+        1,
+        1
+      ]
+    },
+    "expected": {
+      "sigma2": 2
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "temporal_var_two_frame"
+  },
+  {
+    "id": "P-11",
+    "source": "oracle",
+    "model": "M04",
+    "protocol": "A",
+    "issue": "temporal-statistics",
+    "input": {
+      "f0": [
+        1,
+        9
+      ],
+      "f1": [
+        2,
+        5
+      ],
+      "noise_whiteness_confirmed": true
+    },
+    "expected": {
+      "se": null
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "temporal_var_two_frame"
+  },
+  {
+    "id": "P-12",
+    "source": "oracle",
+    "model": "M04",
+    "protocol": "A",
+    "issue": "temporal-statistics",
+    "input": {
+      "f0": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29
+      ],
+      "f1": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "uniform_signal": true,
+      "noise_whiteness_confirmed": true
+    },
+    "expected": {
+      "sigma2": 0.5,
+      "se": 0.07071067811865475,
+      "se_kind": "gaussian_iid_homoscedastic"
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "temporal_var_two_frame"
+  },
+  {
+    "id": "P-13",
+    "source": "oracle",
+    "model": "M04",
+    "protocol": "A",
+    "issue": "temporal-statistics",
+    "input": {
+      "f0": [
+        [
+          30,
+          30
+        ],
+        [
+          32,
+          32
+        ]
+      ],
+      "f1": [
+        [
+          32,
+          32
+        ],
+        [
+          30,
+          30
+        ]
+      ],
+      "uniform_signal": true
+    },
+    "expected": {
+      "se": null
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "temporal_var_two_frame"
+  },
+  {
+    "id": "F-2",
+    "source": "oracle",
+    "model": "M05",
+    "protocol": "F",
+    "issue": "ptc-fit",
+    "input": {
+      "x": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "y": [
+        1,
+        3,
+        2,
+        5
+      ]
+    },
+    "expected": [
+      1.1,
+      1.1
+    ],
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "linear_fit"
+  },
+  {
+    "id": "D-1",
+    "source": "oracle",
+    "model": "M08-M09",
+    "protocol": "A",
+    "issue": "dark-calibration",
+    "input": {
+      "exposure_series": [
+        {
+          "t_s": 0,
+          "mean_dn": 64,
+          "var_dn2": 4
+        },
+        {
+          "t_s": 0.5,
+          "mean_dn": 79,
+          "var_dn2": 11.5
+        },
+        {
+          "t_s": 1,
+          "mean_dn": 94,
+          "var_dn2": 19
+        },
+        {
+          "t_s": 1.5,
+          "mean_dn": 109,
+          "var_dn2": 26.5
+        },
+        {
+          "t_s": 2,
+          "mean_dn": 124,
+          "var_dn2": 34
+        },
+        {
+          "t_s": 2.5,
+          "mean_dn": 139,
+          "var_dn2": 41.5
+        }
+      ],
+      "K_dn_per_e": 0.5
+    },
+    "expected": {
+      "pedestal_t0_dn": 64,
+      "var_dark_dn2_t0": 4,
+      "dark_current_e_per_s_mean": 60,
+      "dark_current_e_per_s_var": 60,
+      "slope_ratio": 0.5
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "fit_dark_current"
+  },
+  {
+    "id": "D-2",
+    "source": "oracle",
+    "model": "M08-M09",
+    "protocol": "A",
+    "issue": "dark-calibration",
+    "input": {
+      "exposure_series": [
+        {
+          "t_s": 0,
+          "mean_dn": 64,
+          "var_dn2": 4
+        },
+        {
+          "t_s": 0.5,
+          "mean_dn": 64,
+          "var_dn2": 11.5
+        },
+        {
+          "t_s": 1,
+          "mean_dn": 64,
+          "var_dn2": 19
+        },
+        {
+          "t_s": 1.5,
+          "mean_dn": 64,
+          "var_dn2": 26.5
+        },
+        {
+          "t_s": 2,
+          "mean_dn": 64,
+          "var_dn2": 34
+        },
+        {
+          "t_s": 2.5,
+          "mean_dn": 64,
+          "var_dn2": 41.5
+        }
+      ],
+      "K_dn_per_e": 0.5
+    },
+    "expected": {
+      "pedestal_t0_dn": 64,
+      "var_dark_dn2_t0": 4,
+      "dark_current_e_per_s_mean": null,
+      "dark_current_e_per_s_var": 60,
+      "slope_ratio": null
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "fit_dark_current"
+  },
+  {
+    "id": "D-3",
+    "source": "spec",
+    "model": "M08-M09",
+    "protocol": "A",
+    "issue": "dark-calibration",
+    "input": {
+      "exposure_series": [
+        {
+          "t_s": 0,
+          "mean_dn": 64,
+          "var_dn2": 4
+        },
+        {
+          "t_s": 0.5,
+          "mean_dn": 79,
+          "var_dn2": 11.5
+        },
+        {
+          "t_s": 1,
+          "mean_dn": 94,
+          "var_dn2": 19
+        },
+        {
+          "t_s": 1.5,
+          "mean_dn": 109,
+          "var_dn2": 26.5
+        }
+      ],
+      "K_dn_per_e": 0.5
+    },
+    "expected": {
+      "pedestal_t0_dn": 64,
+      "var_dark_dn2_t0": 4,
+      "dark_current_e_per_s_mean": 60,
+      "dark_current_e_per_s_var": 60,
+      "slope_ratio": 0.5
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "fit_dark_current",
+    "note": "W_FEWER_THAN_EMVA"
+  },
+  {
+    "id": "D-8",
+    "source": "oracle",
+    "model": "M08-M09",
+    "protocol": "A",
+    "issue": "dark-calibration",
+    "input": {
+      "exposure_series": [
+        {
+          "t_s": 0.1,
+          "mean_dn": 67,
+          "var_dn2": 5.5
+        },
+        {
+          "t_s": 0.2,
+          "mean_dn": 70,
+          "var_dn2": 7
+        },
+        {
+          "t_s": 0.3,
+          "mean_dn": 73,
+          "var_dn2": 8.5
+        },
+        {
+          "t_s": 0.4,
+          "mean_dn": 76,
+          "var_dn2": 10
+        },
+        {
+          "t_s": 0.5,
+          "mean_dn": 79,
+          "var_dn2": 11.5
+        },
+        {
+          "t_s": 0.6,
+          "mean_dn": 82,
+          "var_dn2": 13
+        }
+      ],
+      "K_dn_per_e": 0.5
+    },
+    "expected": {
+      "pedestal_t0_dn": 64,
+      "var_dark_dn2_t0": 4,
+      "dark_current_e_per_s_mean": 60,
+      "dark_current_e_per_s_var": 60,
+      "slope_ratio": 0.5
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "fit_dark_current"
+  },
+  {
+    "id": "D-9",
+    "source": "spec",
+    "model": "M08-M09",
+    "protocol": "A",
+    "issue": "dark-calibration",
+    "input": {
+      "exposure_series": [
+        {
+          "t_s": 0,
+          "mean_dn": 64,
+          "var_dn2": 4
+        },
+        {
+          "t_s": 0.5,
+          "mean_dn": 79,
+          "var_dn2": 4
+        },
+        {
+          "t_s": 1,
+          "mean_dn": 94,
+          "var_dn2": 4
+        },
+        {
+          "t_s": 1.5,
+          "mean_dn": 109,
+          "var_dn2": 4
+        },
+        {
+          "t_s": 2,
+          "mean_dn": 124,
+          "var_dn2": 4
+        },
+        {
+          "t_s": 2.5,
+          "mean_dn": 139,
+          "var_dn2": 4
+        }
+      ],
+      "K_dn_per_e": 0.5
+    },
+    "expected": {
+      "pedestal_t0_dn": 64,
+      "var_dark_dn2_t0": 4,
+      "dark_current_e_per_s_mean": 60,
+      "dark_current_e_per_s_var": 0,
+      "slope_ratio": null
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "fit_dark_current",
+    "note": "W_DARK_METHOD_DISAGREEMENT"
+  },
+  {
+    "id": "D-7",
+    "source": "oracle",
+    "model": "M08-M09",
+    "protocol": "A",
+    "issue": "dark-calibration",
+    "input": {
+      "image": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        200
+      ],
+      "shape": [
+        10,
+        10
+      ],
+      "frames": 2
+    },
+    "expected": {
+      "hot_pixel_count": 1,
+      "hot_threshold_dn": 65.443375673
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "dark_image"
+  },
+  {
+    "id": "C-5",
+    "source": "oracle",
+    "model": "M09",
+    "protocol": "B",
+    "issue": "flat-field-prnu",
+    "input": {
+      "flat_stack": [
+        [
+          [
+            154,
+            174
+          ],
+          [
+            164,
+            164
+          ]
+        ],
+        [
+          [
+            154,
+            174
+          ],
+          [
+            164,
+            164
+          ]
+        ]
+      ],
+      "master_dark": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "L_D": 2,
+      "sigma2_dark_dn2": 0,
+      "white_level": 4095,
+      "highpass": "fullband"
+    },
+    "expected": {
+      "gain_map": [
+        [
+          1.1111111111111112,
+          0.9090909090909091
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "response_map": [
+        [
+          0.9,
+          1.1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "prnu_flow_b"
+  },
+  {
+    "id": "C-6",
+    "source": "hand",
+    "model": "M09",
+    "protocol": "B",
+    "issue": "flat-field-prnu",
+    "input": {
+      "tile_means": [
+        98,
+        100,
+        102,
+        100
+      ]
+    },
+    "expected": {
+      "tile_uniformity_proxy_pct": 4
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "tile_uniformity",
+    "note": "I_UNIFORMITY_PROXY"
+  },
+  {
+    "id": "CFA-2.4.4.flip_h",
+    "source": "oracle",
+    "model": "M10",
+    "protocol": "A",
+    "issue": "cfa-geometry",
+    "input": {
+      "pattern": "RGGB",
+      "width": 4,
+      "height": 4,
+      "flip_h": true
+    },
+    "expected": "GRBG",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "cfa_pattern"
+  },
+  {
+    "id": "CFA-2.4.4.flip_v",
+    "source": "oracle",
+    "model": "M10",
+    "protocol": "A",
+    "issue": "cfa-geometry",
+    "input": {
+      "pattern": "RGGB",
+      "width": 4,
+      "height": 4,
+      "flip_v": true
+    },
+    "expected": "GBRG",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "cfa_pattern"
+  },
+  {
+    "id": "CFA-2.4.4.rotate_180",
+    "source": "oracle",
+    "model": "M10",
+    "protocol": "A",
+    "issue": "cfa-geometry",
+    "input": {
+      "pattern": "RGGB",
+      "width": 4,
+      "height": 4,
+      "rotate_180": true
+    },
+    "expected": "BGGR",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "cfa_pattern"
+  },
+  {
+    "id": "CFA-2.4.5.flip_h",
+    "source": "oracle",
+    "model": "M10",
+    "protocol": "A",
+    "issue": "cfa-geometry",
+    "input": {
+      "pattern": "RGGB",
+      "width": 4,
+      "height": 5,
+      "flip_h": true
+    },
+    "expected": "GRBG",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "cfa_pattern"
+  },
+  {
+    "id": "CFA-2.4.5.flip_v",
+    "source": "oracle",
+    "model": "M10",
+    "protocol": "A",
+    "issue": "cfa-geometry",
+    "input": {
+      "pattern": "RGGB",
+      "width": 4,
+      "height": 5,
+      "flip_v": true
+    },
+    "expected": "RGGB",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "cfa_pattern"
+  },
+  {
+    "id": "CFA-2.4.5.rotate_180",
+    "source": "oracle",
+    "model": "M10",
+    "protocol": "A",
+    "issue": "cfa-geometry",
+    "input": {
+      "pattern": "RGGB",
+      "width": 4,
+      "height": 5,
+      "rotate_180": true
+    },
+    "expected": "GRBG",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "cfa_pattern"
+  },
+  {
+    "id": "CFA-2.5.4.flip_h",
+    "source": "oracle",
+    "model": "M10",
+    "protocol": "A",
+    "issue": "cfa-geometry",
+    "input": {
+      "pattern": "RGGB",
+      "width": 5,
+      "height": 4,
+      "flip_h": true
+    },
+    "expected": "RGGB",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "cfa_pattern"
+  },
+  {
+    "id": "CFA-2.5.4.flip_v",
+    "source": "oracle",
+    "model": "M10",
+    "protocol": "A",
+    "issue": "cfa-geometry",
+    "input": {
+      "pattern": "RGGB",
+      "width": 5,
+      "height": 4,
+      "flip_v": true
+    },
+    "expected": "GBRG",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "cfa_pattern"
+  },
+  {
+    "id": "CFA-2.5.4.rotate_180",
+    "source": "oracle",
+    "model": "M10",
+    "protocol": "A",
+    "issue": "cfa-geometry",
+    "input": {
+      "pattern": "RGGB",
+      "width": 5,
+      "height": 4,
+      "rotate_180": true
+    },
+    "expected": "GBRG",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "cfa_pattern"
+  },
+  {
+    "id": "CFA-2.5.5.flip_h",
+    "source": "oracle",
+    "model": "M10",
+    "protocol": "A",
+    "issue": "cfa-geometry",
+    "input": {
+      "pattern": "RGGB",
+      "width": 5,
+      "height": 5,
+      "flip_h": true
+    },
+    "expected": "RGGB",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "cfa_pattern"
+  },
+  {
+    "id": "CFA-2.5.5.flip_v",
+    "source": "oracle",
+    "model": "M10",
+    "protocol": "A",
+    "issue": "cfa-geometry",
+    "input": {
+      "pattern": "RGGB",
+      "width": 5,
+      "height": 5,
+      "flip_v": true
+    },
+    "expected": "RGGB",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "cfa_pattern"
+  },
+  {
+    "id": "CFA-2.5.5.rotate_180",
+    "source": "oracle",
+    "model": "M10",
+    "protocol": "A",
+    "issue": "cfa-geometry",
+    "input": {
+      "pattern": "RGGB",
+      "width": 5,
+      "height": 5,
+      "rotate_180": true
+    },
+    "expected": "RGGB",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "cfa_pattern"
+  },
+  {
+    "id": "CFA-1.x",
+    "source": "oracle",
+    "model": "M10",
+    "protocol": "A",
+    "issue": "cfa-geometry",
+    "input": {
+      "pattern": "RGGB",
+      "width": 4,
+      "height": 4,
+      "x": 1
+    },
+    "expected": "GRBG",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "cfa_pattern"
+  },
+  {
+    "id": "CFA-1.y",
+    "source": "oracle",
+    "model": "M10",
+    "protocol": "A",
+    "issue": "cfa-geometry",
+    "input": {
+      "pattern": "RGGB",
+      "width": 4,
+      "height": 4,
+      "y": 1
+    },
+    "expected": "GBRG",
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "cfa_pattern"
+  },
+  {
+    "id": "B-1",
+    "source": "spec",
+    "model": "M10",
+    "protocol": "A",
+    "issue": "boundary-and-quality",
+    "input": {
+      "frames": []
+    },
+    "expected": null,
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "temporal_var_stack",
+    "invalid": [
+      "E_EMPTY",
+      "frames"
+    ]
+  },
+  {
+    "id": "B-6",
+    "source": "oracle",
+    "model": "M10",
+    "protocol": "A",
+    "issue": "boundary-and-quality",
+    "input": {
+      "image": [
+        [
+          1000000001,
+          1000000002,
+          1000000003
+        ]
+      ]
+    },
+    "expected": [
+      0.6666666666666666,
+      null,
+      null,
+      null
+    ],
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "spatial_components"
+  },
+  {
+    "id": "B-3",
+    "source": "spec",
+    "model": "M10",
+    "protocol": "A",
+    "issue": "boundary-and-quality",
+    "input": {
+      "image": [
+        64,
+        64,
+        64,
+        64,
+        65,
+        66,
+        64,
+        67
+      ],
+      "shape": [
+        2,
+        4
+      ],
+      "frames": 2,
+      "declared_bl_dn": 64
+    },
+    "expected": {
+      "quality": {
+        "frac_at_zero_by_frame": [
+          0,
+          0
+        ],
+        "zero_pileup_by_frame": [
+          0.625,
+          0.625
+        ]
+      }
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "dark_image",
+    "note": "W_ZERO_PILEUP",
+    "forbidden_note": "W_UNDERFLOW"
+  },
+  {
+    "id": "B-7",
+    "source": "spec",
+    "model": "M10",
+    "protocol": "A",
+    "issue": "boundary-and-quality",
+    "input": {
+      "image": [
+        0,
+        0,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "shape": [
+        10,
+        20
+      ],
+      "frames": 2,
+      "declared_bl_dn": 32
+    },
+    "expected": {
+      "quality": {
+        "frac_at_zero_by_frame": [
+          0.01,
+          0.01
+        ]
+      }
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "dark_image",
+    "note": "W_UNDERFLOW",
+    "forbidden_note": "W_ZERO_PILEUP"
+  },
+  {
+    "id": "B-7.edge",
+    "source": "spec",
+    "model": "M10",
+    "protocol": "A",
+    "issue": "boundary-and-quality",
+    "input": {
+      "image": [
+        0,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65
+      ],
+      "shape": [
+        10,
+        20
+      ],
+      "frames": 2
+    },
+    "expected": {
+      "quality": {
+        "frac_at_zero_by_frame": [
+          0.005,
+          0.005
+        ]
+      }
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "dark_image",
+    "forbidden_note": "W_UNDERFLOW"
+  },
+  {
+    "id": "B-8",
+    "source": "spec",
+    "model": "M10",
+    "protocol": "A",
+    "issue": "boundary-and-quality",
+    "input": {
+      "image": [
+        64,
+        80,
+        96,
+        112,
+        128,
+        144
+      ],
+      "shape": [
+        2,
+        3
+      ],
+      "frames": 2
+    },
+    "expected": {
+      "quality": {
+        "adc_code_common_factor": 16
+      }
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "dark_image",
+    "note": "I_ADC_CODE_FACTOR"
+  },
+  {
+    "id": "B-8.unit",
+    "source": "spec",
+    "model": "M10",
+    "protocol": "A",
+    "issue": "boundary-and-quality",
+    "input": {
+      "image": [
+        64,
+        81,
+        96,
+        112,
+        128,
+        144
+      ],
+      "shape": [
+        2,
+        3
+      ],
+      "frames": 2
+    },
+    "expected": {
+      "quality": {
+        "adc_code_common_factor": null
+      }
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "dark_image",
+    "forbidden_note": "I_ADC_CODE_FACTOR"
+  },
+  {
+    "id": "B-8.degenerate",
+    "source": "spec",
+    "model": "M10",
+    "protocol": "A",
+    "issue": "boundary-and-quality",
+    "input": {
+      "image": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "shape": [
+        2,
+        2
+      ],
+      "frames": 2
+    },
+    "expected": {
+      "quality": {
+        "adc_code_factor_status": "undetermined"
+      }
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "dark_image",
+    "forbidden_note": "I_ADC_CODE_FACTOR"
+  },
+  {
+    "id": "PT-drift",
+    "source": "regression",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "input": {
+      "dark_stack": [
+        [
+          [
+            998,
+            998
+          ],
+          [
+            998,
+            998
+          ]
+        ],
+        [
+          [
+            1002,
+            1002
+          ],
+          [
+            1002,
+            1002
+          ]
+        ]
+      ],
+      "white_level": 4095
+    },
+    "expected": {
+      "quality": {
+        "drift": {
+          "status": "drift"
+        }
+      }
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "calibrate_dark",
+    "note": "W_DRIFT"
+  },
+  {
+    "id": "PT-drift.edge",
+    "source": "regression",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "input": {
+      "dark_stack": [
+        [
+          [
+            999,
+            999
+          ],
+          [
+            999,
+            999
+          ]
+        ],
+        [
+          [
+            1001,
+            1001
+          ],
+          [
+            1001,
+            1001
+          ]
+        ]
+      ],
+      "white_level": 4095
+    },
+    "expected": {
+      "quality": {
+        "drift": {
+          "status": "within_threshold"
+        }
+      }
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "calibrate_dark",
+    "forbidden_note": "W_DRIFT"
+  },
+  {
+    "id": "PT-drift.degenerate",
+    "source": "regression",
+    "model": "M05",
+    "protocol": "C/F",
+    "issue": "ptc-fit",
+    "input": {
+      "dark_stack": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "white_level": 4095
+    },
+    "expected": {
+      "quality": {
+        "drift": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "calibrate_dark",
+    "forbidden_note": "W_DRIFT"
+  },
+  {
+    "id": "G-reference",
+    "source": "regression",
+    "model": "M13",
+    "protocol": "G",
+    "issue": "raw-synthesis",
+    "input": {
+      "clean_dn": [
+        0,
+        1
+      ],
+      "K": 0,
+      "noise_model": "hetero_gaussian",
+      "output_mode": "linear_float",
+      "b_measured_dn2": 0,
+      "seed": 42,
+      "reference_frame_count": 4
+    },
+    "expected": {
+      "meta": {
+        "reference_residual_variance_fraction": 0.25
+      }
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "synthesize",
+    "note": "W_NOISY_REFERENCE"
+  },
+  {
+    "id": "G-reference.one",
+    "source": "regression",
+    "model": "M13",
+    "protocol": "G",
+    "issue": "raw-synthesis",
+    "input": {
+      "clean_dn": [
+        0,
+        1
+      ],
+      "K": 0,
+      "noise_model": "hetero_gaussian",
+      "output_mode": "linear_float",
+      "b_measured_dn2": 0,
+      "seed": 42,
+      "reference_frame_count": 1
+    },
+    "expected": {
+      "meta": {
+        "reference_residual_variance_fraction": 1
+      }
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "synthesize",
+    "note": "W_NOISY_REFERENCE"
+  },
+  {
+    "id": "G-reference.none",
+    "source": "regression",
+    "model": "M13",
+    "protocol": "G",
+    "issue": "raw-synthesis",
+    "input": {
+      "clean_dn": [
+        0,
+        1
+      ],
+      "K": 0,
+      "noise_model": "hetero_gaussian",
+      "output_mode": "linear_float",
+      "b_measured_dn2": 0,
+      "seed": 42
+    },
+    "expected": {
+      "y": [
+        0,
+        1
+      ]
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "synthesize",
+    "forbidden_note": "W_NOISY_REFERENCE"
+  },
+  {
+    "id": "G-reference.zero",
+    "source": "regression",
+    "model": "M13",
+    "protocol": "G",
+    "issue": "raw-synthesis",
+    "input": {
+      "clean_dn": [
+        0,
+        1
+      ],
+      "K": 0,
+      "noise_model": "hetero_gaussian",
+      "output_mode": "linear_float",
+      "b_measured_dn2": 0,
+      "seed": 42,
+      "reference_frame_count": 0
+    },
+    "expected": null,
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "synthesize",
+    "invalid": [
+      "E_RANGE",
+      "reference_frame_count"
+    ]
+  },
+  {
+    "id": "G-7h",
+    "source": "spec",
+    "model": "M13",
+    "protocol": "G",
+    "issue": "raw-synthesis",
+    "input": {
+      "clean_dn": [
+        0,
+        1
+      ],
+      "K": 0,
+      "noise_model": "hetero_gaussian",
+      "output_mode": "linear_float",
+      "b_measured_dn2": 0,
+      "seed": 42
+    },
+    "expected": {
+      "y": [
+        0,
+        1
+      ]
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "synthesize"
+  },
+  {
+    "id": "G-6.clamp",
+    "source": "spec",
+    "model": "M13",
+    "protocol": "G",
+    "issue": "raw-synthesis",
+    "input": {
+      "clean_dn": [
+        -1,
+        0
+      ],
+      "K": 0.5,
+      "output_mode": "raw_quantized",
+      "b_pre_quantization_dn2": 0,
+      "bl_dn": 256,
+      "seed": 1,
+      "negative_policy": "clamp"
+    },
+    "expected": {
+      "raw": [
+        256,
+        256
+      ],
+      "meta": {
+        "clamped_count": 1
+      }
+    },
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "synthesize"
+  },
+  {
+    "id": "G-7.b",
+    "source": "spec",
+    "model": "M13",
+    "protocol": "G",
+    "issue": "raw-synthesis",
+    "input": {
+      "clean_dn": [
+        0
+      ],
+      "K": 0.5,
+      "output_mode": "raw_quantized",
+      "b_pre_quantization_dn2": -1,
+      "bl_dn": 256,
+      "seed": 1
+    },
+    "expected": null,
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "synthesize",
+    "invalid": [
+      "E_B_NEGATIVE",
+      "b_pre_quantization_dn2"
+    ]
+  },
+  {
+    "id": "G-12.0.1",
+    "source": "spec",
+    "model": "M13",
+    "protocol": "G",
+    "issue": "raw-synthesis",
+    "input": {
+      "clean_dn": [
+        0
+      ],
+      "K": 0.5,
+      "output_mode": "raw_quantized",
+      "b_measured_dn2": 0.1
+    },
+    "expected": null,
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "synthesize",
+    "invalid": [
+      "E_NOISE_BUDGET_UNIDENTIFIABLE",
+      "b_pre_quantization_dn2"
+    ]
+  },
+  {
+    "id": "G-12.0.05",
+    "source": "spec",
+    "model": "M13",
+    "protocol": "G",
+    "issue": "raw-synthesis",
+    "input": {
+      "clean_dn": [
+        0
+      ],
+      "K": 0.5,
+      "output_mode": "raw_quantized",
+      "b_measured_dn2": 0.05
+    },
+    "expected": null,
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "synthesize",
+    "invalid": [
+      "E_NOISE_BUDGET_UNIDENTIFIABLE",
+      "b_pre_quantization_dn2"
+    ]
+  },
+  {
+    "id": "G-12.4",
+    "source": "spec",
+    "model": "M13",
+    "protocol": "G",
+    "issue": "raw-synthesis",
+    "input": {
+      "clean_dn": [
+        0
+      ],
+      "K": 0.5,
+      "output_mode": "raw_quantized",
+      "b_measured_dn2": 4
+    },
+    "expected": null,
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "synthesize",
+    "invalid": [
+      "E_NOISE_BUDGET_UNIDENTIFIABLE",
+      "b_pre_quantization_dn2"
+    ]
+  },
+  {
+    "id": "Q-2",
+    "source": "oracle",
+    "model": "M03",
+    "protocol": "G",
+    "issue": "quantization",
+    "input": {
+      "values": [
+        0,
+        1.5,
+        3,
+        4.5
+      ],
+      "bl_dn": 0,
+      "white_level": 4095
+    },
+    "expected": [
+      0,
+      2,
+      3,
+      5
+    ],
+    "tolerance": {
+      "relative": 2e-9,
+      "absolute": 2e-9
+    },
+    "applicable_runtime": [
+      "python"
+    ],
+    "tool": "quantize_raw"
+  }
+]

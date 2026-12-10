@@ -141,3 +141,35 @@
 .md-typeset .timing-calc .tc-info { border-color: #6e7781; }
 .md-typeset .timing-calc .tc-group { margin: 0.8rem 0 0.3rem; font-size: 0.7rem; font-weight: 700; }
 .md-typeset .timing-calc input.tc-bad { outline: 2px solid #cf222e; outline-offset: -1px; }
+
+/* Chapter 04 noise calculators (reuse the .timing-calc card above). */
+.md-typeset .noise-calc { --nc-c1: #0072B2; --nc-c2: #D55E00; --nc-c3: #444444; }
+[data-md-color-scheme="slate"] .md-typeset .noise-calc { --nc-c1: #56B4E9; --nc-c2: #E69F00; --nc-c3: #cccccc; }
+.md-typeset .noise-calc label.nc-wide { grid-column: 1 / -1; }
+.md-typeset .noise-calc textarea {
+  margin-top: 0.15rem;
+  padding: 0.3rem 0.4rem;
+  font-size: 0.72rem;
+  font-family: var(--md-code-font-family);
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 4px;
+  resize: vertical;
+}
+.md-typeset .noise-calc textarea.tc-bad { outline: 2px solid #cf222e; outline-offset: -1px; }
+.md-typeset .noise-calc .nc-chart-box { margin-top: 0.6rem; }
+.md-typeset .noise-calc svg.nc-chart { display: block; width: 100%; max-width: 36rem; height: auto; margin: 0 auto; }
+.md-typeset .noise-calc .nc-grid { stroke: var(--md-default-fg-color--lightest); stroke-width: 1; }
+.md-typeset .noise-calc .nc-frame { fill: none; stroke: var(--md-default-fg-color--lighter); }
+.md-typeset .noise-calc .nc-tick { fill: var(--md-default-fg-color--light); font-size: 11px; }
+.md-typeset .noise-calc .nc-axis { fill: var(--md-default-fg-color); font-size: 12px; }
+.md-typeset .noise-calc svg.nc-compact .nc-tick { font-size: 12px; }
+.md-typeset .noise-calc svg.nc-compact .nc-axis { font-size: 13px; }
+.md-typeset .noise-calc .nc-ref { stroke: var(--md-default-fg-color--light); stroke-dasharray: 4 3; }
+.md-typeset .noise-calc .nc-line { fill: none; stroke-width: 2; }
+.md-typeset .noise-calc .nc-line.nc-c1, .md-typeset .noise-calc .nc-key.nc-c1, .md-typeset .noise-calc .nc-dot.nc-c1 { stroke: var(--nc-c1); fill: var(--nc-c1); }
+.md-typeset .noise-calc .nc-line.nc-c2, .md-typeset .noise-calc .nc-key.nc-c2, .md-typeset .noise-calc .nc-dot.nc-c2 { stroke: var(--nc-c2); fill: var(--nc-c2); }
+.md-typeset .noise-calc .nc-line.nc-c3, .md-typeset .noise-calc .nc-key.nc-c3, .md-typeset .noise-calc .nc-dot.nc-c3 { stroke: var(--nc-c3); fill: var(--nc-c3); }
+.md-typeset .noise-calc .nc-line { fill: none !important; }
+.md-typeset .noise-calc .nc-dot.nc-c2 { fill: none; stroke-width: 1.6; }

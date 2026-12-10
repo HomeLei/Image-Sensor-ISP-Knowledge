@@ -1,0 +1,207 @@
+{
+  "id": "F-13",
+  "source": "Deterministic synthetic RAW frame construction.",
+  "frame_shape": [
+    64,
+    64
+  ],
+  "channel": "single CFA sublattice",
+  "code_dtype": "uint16",
+  "frame_construction": "Expand each amplitude to [+a,-a] in order, tile this eight-element vector to 4096 pixels in row-major order. Frame 0=mean+d, frame 1=mean-d. No masking.",
+  "exposure_s": 0.01,
+  "white_level": 4095,
+  "saturation_reference": {
+    "source": "separate same-mode synthetic saturation reference supplied as measured-summary fixture; 6 of 4000 bright samples are at W; the remaining 3994 sum to 12231430; matched dark mean is 64",
+    "mean_light": 3064,
+    "dark_mean": 64,
+    "frac_at_white": 0.0015
+  },
+  "pairs": [
+    {
+      "id": "dark-A",
+      "mean": 64,
+      "amplitudes": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "frame_ids": [
+        "dark-A-0",
+        "dark-A-1"
+      ]
+    },
+    {
+      "id": "light-1",
+      "mean": 164,
+      "amplitudes": [
+        10,
+        2,
+        2,
+        0
+      ],
+      "frame_ids": [
+        "light-1-0",
+        "light-1-1"
+      ]
+    },
+    {
+      "id": "light-2",
+      "mean": 464,
+      "amplitudes": [
+        20,
+        2,
+        2,
+        0
+      ],
+      "frame_ids": [
+        "light-2-0",
+        "light-2-1"
+      ]
+    },
+    {
+      "id": "light-3",
+      "mean": 964,
+      "amplitudes": [
+        30,
+        2,
+        2,
+        0
+      ],
+      "frame_ids": [
+        "light-3-0",
+        "light-3-1"
+      ]
+    },
+    {
+      "id": "light-4",
+      "mean": 1664,
+      "amplitudes": [
+        40,
+        2,
+        2,
+        0
+      ],
+      "frame_ids": [
+        "light-4-0",
+        "light-4-1"
+      ]
+    }
+  ],
+  "pairing": [
+    {
+      "light": "light-1",
+      "dark": "dark-A"
+    },
+    {
+      "light": "light-2",
+      "dark": "dark-A"
+    },
+    {
+      "light": "light-3",
+      "dark": "dark-A"
+    },
+    {
+      "light": "light-4",
+      "dark": "dark-A"
+    }
+  ],
+  "expected_c_output": {
+    "schema": "ptc-points/1.0",
+    "domain": "raw",
+    "adc_lsb_dn": 1,
+    "white_level": 4095,
+    "ptc_flow": "A_fixed_exposure",
+    "saturation_reference": {
+      "mean_light": 3064,
+      "dark_mean": 64,
+      "frac_at_white": 0.0015
+    },
+    "points": [
+      {
+        "point_id": "light-1",
+        "exposure_s": 0.01,
+        "n_pixels": 4096,
+        "n_pixels_dark": 4096,
+        "mean_light": 164,
+        "light_temporal_variance": 54,
+        "dark_mean": 64,
+        "dark_temporal_variance": 4,
+        "dark_pair_id": "dark-A",
+        "black_level": null,
+        "frac_at_white": 0,
+        "frac_at_zero": 0,
+        "flags": []
+      },
+      {
+        "point_id": "light-2",
+        "exposure_s": 0.01,
+        "n_pixels": 4096,
+        "n_pixels_dark": 4096,
+        "mean_light": 464,
+        "light_temporal_variance": 204,
+        "dark_mean": 64,
+        "dark_temporal_variance": 4,
+        "dark_pair_id": "dark-A",
+        "black_level": null,
+        "frac_at_white": 0,
+        "frac_at_zero": 0,
+        "flags": []
+      },
+      {
+        "point_id": "light-3",
+        "exposure_s": 0.01,
+        "n_pixels": 4096,
+        "n_pixels_dark": 4096,
+        "mean_light": 964,
+        "light_temporal_variance": 454,
+        "dark_mean": 64,
+        "dark_temporal_variance": 4,
+        "dark_pair_id": "dark-A",
+        "black_level": null,
+        "frac_at_white": 0,
+        "frac_at_zero": 0,
+        "flags": []
+      },
+      {
+        "point_id": "light-4",
+        "exposure_s": 0.01,
+        "n_pixels": 4096,
+        "n_pixels_dark": 4096,
+        "mean_light": 1664,
+        "light_temporal_variance": 804,
+        "dark_mean": 64,
+        "dark_temporal_variance": 4,
+        "dark_pair_id": "dark-A",
+        "black_level": null,
+        "frac_at_white": 0,
+        "frac_at_zero": 0,
+        "flags": []
+      }
+    ]
+  },
+  "f_options": {
+    "fit_rule": "emva_0_70_free_offset",
+    "method": "ols",
+    "quant_var_dn2": 0.25,
+    "noise_whiteness_confirmed": true
+  },
+  "expected_f": {
+    "mu_sat_dn": 3000,
+    "n_used": 4,
+    "K_dn_per_e": 0.5,
+    "resid_intercept_dn2": 0,
+    "temporal_dark_noise_e_at_t": 3.872983346207417,
+    "temporal_dark_noise_status": "measured",
+    "read_noise_e": null,
+    "read_noise_status": "not_available",
+    "input_referred_total_floor_e": 4,
+    "x_gate": [
+      "used",
+      "used",
+      "used",
+      "used"
+    ]
+  },
+  "note": "White-noise flag is an externally supplied branch fixture condition, not inferred from deterministic frame pixels."
+}

@@ -1,0 +1,707 @@
+{
+  "schema": "sensor-noise-statistical-acceptance/1",
+  "source": "Analytic moments and independent discrete probability sums.",
+  "random": {
+    "bit_generator": "PCG64",
+    "root_seed": 20261209,
+    "spawn_count": 20,
+    "policy": "Use child at seed_index, fresh generator per assertion; inject rng through the statistical test runner. Pin/record NumPy version; no retries with alternate seeds."
+  },
+  "estimators": {
+    "shape": "Materialize the scalar clean_dn as a float64 array of the listed shape before calling G; fixtures represent a single channel. The root seed selects a spawned child, never the raw seed index.",
+    "sample_variance": "ddof=1; use float64 after casting raw and before arithmetic",
+    "third_central_moment": "mean((x-mean(x))**3)",
+    "event_count": "count of output equal to event_code; expected is a probability",
+    "postprocess": "(float64(output)+offset)*multiply",
+    "row_means": "Compute one float64 mean per row first"
+  },
+  "risk": {
+    "nominal_family_alpha": 0.001,
+    "finite_sample_guarantee": "Exact branches control their assigned alpha under the stated model; CLT branches are nominal, and the mixed suite has no asserted finite-sample hard guarantee."
+  },
+  "fault_injection": [
+    {
+      "id": "duplicate-quantization",
+      "assertion": 11,
+      "operation": "add 1/12 to the continuous b input while keeping threshold unchanged",
+      "minimum_expected_shift_dn2": 0.08333333333333333
+    },
+    {
+      "id": "bypass-clip",
+      "assertion": 15,
+      "operation": "form half-up integer output without upper clipping or unsigned cast; unchanged threshold",
+      "minimum_expected_shift_dn": 17
+    },
+    {
+      "id": "half-even",
+      "assertion": "G-18",
+      "operation": "replace correct rounding with half-even at 256.5; deterministic expected 257 unchanged"
+    }
+  ],
+  "assertions": [
+    {
+      "id": 1,
+      "seed_index": 0,
+      "alpha": 5e-05,
+      "domain": "S1",
+      "input": {
+        "output_mode": "linear_float",
+        "noise_model": "poisson_gaussian",
+        "K": 0.5,
+        "clean_dn": 1000,
+        "sigma_row_dn": 0,
+        "adc_lsb_dn": 1,
+        "negative_policy": "error",
+        "b_measured_dn2": 4
+      },
+      "shape": [
+        1,
+        1000000
+      ],
+      "sample_count": 1000000,
+      "independent_unit": "pixel",
+      "statistic": "mean",
+      "expected": 1000,
+      "threshold": {
+        "kind": "clt_normal",
+        "z": 4.055626981121907,
+        "se": 0.02244994432064365,
+        "lower": 999.9089514000885,
+        "upper": 1000.0910485999115
+      },
+      "assumptions": "Independent simulated pixels; no row offset; fixed clean signal."
+    },
+    {
+      "id": 2,
+      "seed_index": 1,
+      "alpha": 5e-05,
+      "domain": "S1",
+      "input": {
+        "output_mode": "linear_float",
+        "noise_model": "poisson_gaussian",
+        "K": 0.5,
+        "clean_dn": 1000,
+        "sigma_row_dn": 0,
+        "adc_lsb_dn": 1,
+        "negative_policy": "error",
+        "b_measured_dn2": 4
+      },
+      "shape": [
+        1,
+        1000000
+      ],
+      "sample_count": 1000000,
+      "independent_unit": "pixel",
+      "statistic": "sample_variance",
+      "expected": 504,
+      "threshold": {
+        "kind": "clt_normal",
+        "z": 4.055626981121907,
+        "se": 0.7128513168957464,
+        "lower": 501.1089409656693,
+        "upper": 506.8910590343307
+      },
+      "assumptions": "Independent simulated pixels; no row offset; fixed clean signal."
+    },
+    {
+      "id": 3,
+      "seed_index": 2,
+      "alpha": 5e-05,
+      "domain": "S1",
+      "input": {
+        "output_mode": "linear_float",
+        "noise_model": "poisson_gaussian",
+        "K": 0.5,
+        "clean_dn": 0,
+        "sigma_row_dn": 0,
+        "adc_lsb_dn": 1,
+        "negative_policy": "error",
+        "b_measured_dn2": 4
+      },
+      "shape": [
+        1,
+        1000000
+      ],
+      "sample_count": 1000000,
+      "independent_unit": "pixel",
+      "statistic": "sample_variance",
+      "expected": 4,
+      "threshold": {
+        "kind": "exact_chi_square",
+        "df": 999999,
+        "rule": "accept iff chi-square quantiles at alpha/2 and 1-alpha/2 bracket (n-1)*sample_variance/expected, inclusive"
+      },
+      "assumptions": "Independent simulated pixels; no row offset; fixed clean signal."
+    },
+    {
+      "id": 4,
+      "seed_index": 3,
+      "alpha": 5e-05,
+      "domain": "S3",
+      "input": {
+        "output_mode": "raw_quantized",
+        "noise_model": "poisson_gaussian",
+        "K": 0.5,
+        "clean_dn": 1,
+        "sigma_row_dn": 0,
+        "adc_lsb_dn": 1,
+        "negative_policy": "error",
+        "b_pre_quantization_dn2": 0,
+        "bl_dn": 256,
+        "white_level": 4095
+      },
+      "shape": [
+        1,
+        1000000
+      ],
+      "sample_count": 1000000,
+      "independent_unit": "pixel",
+      "statistic": "event_count",
+      "expected": 0.1353352832366127,
+      "threshold": {
+        "kind": "exact_equal_tail_binomial",
+        "rule": "accept iff both inclusive binomial tails at observed count are >= alpha/2"
+      },
+      "assumptions": "Independent simulated pixels; no row offset; fixed clean signal.",
+      "event_code": 256
+    },
+    {
+      "id": 5,
+      "seed_index": 4,
+      "alpha": 5e-05,
+      "domain": "S1",
+      "input": {
+        "output_mode": "linear_float",
+        "noise_model": "poisson_gaussian",
+        "K": 0.5,
+        "clean_dn": 1,
+        "sigma_row_dn": 0,
+        "adc_lsb_dn": 1,
+        "negative_policy": "error",
+        "b_measured_dn2": 0
+      },
+      "shape": [
+        1,
+        4000000
+      ],
+      "sample_count": 4000000,
+      "independent_unit": "pixel",
+      "statistic": "third_central_moment",
+      "expected": 0.25,
+      "threshold": {
+        "kind": "clt_normal",
+        "z": 4.055626981121907,
+        "se": 0.0006903350635742038,
+        "lower": 0.24720025849015395,
+        "upper": 0.252799741509846
+      },
+      "assumptions": "Independent simulated pixels; no row offset; fixed clean signal."
+    },
+    {
+      "id": 6,
+      "seed_index": 5,
+      "alpha": 5e-05,
+      "domain": "S3",
+      "input": {
+        "output_mode": "raw_quantized",
+        "noise_model": "poisson_gaussian",
+        "K": 0.5,
+        "clean_dn": 1000,
+        "sigma_row_dn": 0,
+        "adc_lsb_dn": 1,
+        "negative_policy": "error",
+        "b_pre_quantization_dn2": 4,
+        "bl_dn": 256,
+        "white_level": 4095
+      },
+      "shape": [
+        1,
+        1000000
+      ],
+      "sample_count": 1000000,
+      "independent_unit": "pixel",
+      "statistic": "mean",
+      "expected": 1256,
+      "threshold": {
+        "kind": "clt_normal",
+        "z": 4.055626981121907,
+        "se": 0.02245180022477782,
+        "lower": 1255.9089438732337,
+        "upper": 1256.0910561267663
+      },
+      "assumptions": "Independent simulated pixels; no row offset; fixed clean signal."
+    },
+    {
+      "id": 7,
+      "seed_index": 6,
+      "alpha": 5e-05,
+      "domain": "S3",
+      "input": {
+        "output_mode": "raw_quantized",
+        "noise_model": "poisson_gaussian",
+        "K": 0.5,
+        "clean_dn": 1000,
+        "sigma_row_dn": 0,
+        "adc_lsb_dn": 1,
+        "negative_policy": "error",
+        "b_pre_quantization_dn2": 4,
+        "bl_dn": 256,
+        "white_level": 4095
+      },
+      "shape": [
+        1,
+        1000000
+      ],
+      "sample_count": 1000000,
+      "independent_unit": "pixel",
+      "statistic": "sample_variance",
+      "expected": 504.0833333333333,
+      "threshold": {
+        "kind": "clt_normal",
+        "z": 4.055626981121907,
+        "se": 0.7129691476884223,
+        "lower": 501.1917964212607,
+        "upper": 506.97487024540595
+      },
+      "assumptions": "Independent simulated pixels; no row offset; fixed clean signal."
+    },
+    {
+      "id": 8,
+      "seed_index": 7,
+      "alpha": 5e-05,
+      "domain": "S3",
+      "input": {
+        "output_mode": "raw_quantized",
+        "noise_model": "poisson_gaussian",
+        "K": 0.5,
+        "clean_dn": 1,
+        "sigma_row_dn": 0,
+        "adc_lsb_dn": 1,
+        "negative_policy": "error",
+        "b_pre_quantization_dn2": 0,
+        "bl_dn": 256,
+        "white_level": 4095
+      },
+      "shape": [
+        1,
+        1000000
+      ],
+      "sample_count": 1000000,
+      "independent_unit": "pixel",
+      "statistic": "mean",
+      "expected": 257.24542109027783,
+      "threshold": {
+        "kind": "clt_normal",
+        "z": 4.055626981121907,
+        "se": 0.0007620988600401462,
+        "lower": 257.24233030157876,
+        "upper": 257.2485118789769
+      },
+      "assumptions": "Independent simulated pixels; no row offset; fixed clean signal."
+    },
+    {
+      "id": 9,
+      "seed_index": 8,
+      "alpha": 5e-05,
+      "domain": "S3",
+      "input": {
+        "output_mode": "raw_quantized",
+        "noise_model": "poisson_gaussian",
+        "K": 0.5,
+        "clean_dn": 1,
+        "sigma_row_dn": 0,
+        "adc_lsb_dn": 1,
+        "negative_policy": "error",
+        "b_pre_quantization_dn2": 0,
+        "bl_dn": 256,
+        "white_level": 4095
+      },
+      "shape": [
+        1,
+        1000000
+      ],
+      "sample_count": 1000000,
+      "independent_unit": "pixel",
+      "statistic": "sample_variance",
+      "expected": 0.5807946724744903,
+      "threshold": {
+        "kind": "clt_normal",
+        "z": 4.055626981121907,
+        "se": 0.0009117546273979074,
+        "lower": 0.5770969358074527,
+        "upper": 0.584492409141528
+      },
+      "assumptions": "Independent simulated pixels; no row offset; fixed clean signal."
+    },
+    {
+      "id": 10,
+      "seed_index": 9,
+      "alpha": 5e-05,
+      "domain": "S3",
+      "input": {
+        "output_mode": "raw_quantized",
+        "noise_model": "poisson_gaussian",
+        "K": 0.5,
+        "clean_dn": 0,
+        "sigma_row_dn": 0,
+        "adc_lsb_dn": 1,
+        "negative_policy": "error",
+        "b_pre_quantization_dn2": 4,
+        "bl_dn": 256,
+        "white_level": 4095
+      },
+      "shape": [
+        1,
+        1000000
+      ],
+      "sample_count": 1000000,
+      "independent_unit": "pixel",
+      "statistic": "mean",
+      "expected": 256,
+      "threshold": {
+        "kind": "clt_normal",
+        "z": 4.055626981121907,
+        "se": 0.00202072594216369,
+        "lower": 255.9918046893475,
+        "upper": 256.00819531065247
+      },
+      "assumptions": "Independent simulated pixels; no row offset; fixed clean signal."
+    },
+    {
+      "id": 11,
+      "seed_index": 10,
+      "alpha": 5e-05,
+      "domain": "S3",
+      "input": {
+        "output_mode": "raw_quantized",
+        "noise_model": "poisson_gaussian",
+        "K": 0.5,
+        "clean_dn": 0,
+        "sigma_row_dn": 0,
+        "adc_lsb_dn": 1,
+        "negative_policy": "error",
+        "b_pre_quantization_dn2": 4,
+        "bl_dn": 256,
+        "white_level": 4095
+      },
+      "shape": [
+        1,
+        1000000
+      ],
+      "sample_count": 1000000,
+      "independent_unit": "pixel",
+      "statistic": "sample_variance",
+      "expected": 4.083333333333333,
+      "threshold": {
+        "kind": "clt_normal",
+        "z": 4.055626981121907,
+        "se": 0.005773983797075295,
+        "lower": 4.059916208857354,
+        "upper": 4.106750457809312
+      },
+      "assumptions": "Independent simulated pixels; no row offset; fixed clean signal."
+    },
+    {
+      "id": 12,
+      "seed_index": 11,
+      "alpha": 5e-05,
+      "domain": "S3",
+      "input": {
+        "output_mode": "raw_quantized",
+        "noise_model": "poisson_gaussian",
+        "K": 0.5,
+        "clean_dn": 0,
+        "sigma_row_dn": 0,
+        "adc_lsb_dn": 1,
+        "negative_policy": "error",
+        "b_pre_quantization_dn2": 4,
+        "bl_dn": 2,
+        "white_level": 4095
+      },
+      "shape": [
+        1,
+        1000000
+      ],
+      "sample_count": 1000000,
+      "independent_unit": "pixel",
+      "statistic": "event_count",
+      "expected": 0.22662735237686826,
+      "threshold": {
+        "kind": "exact_equal_tail_binomial",
+        "rule": "accept iff both inclusive binomial tails at observed count are >= alpha/2"
+      },
+      "assumptions": "Independent simulated pixels; no row offset; fixed clean signal.",
+      "event_code": 0
+    },
+    {
+      "id": 13,
+      "seed_index": 12,
+      "alpha": 5e-05,
+      "domain": "S3",
+      "input": {
+        "output_mode": "raw_quantized",
+        "noise_model": "poisson_gaussian",
+        "K": 0.5,
+        "clean_dn": 0,
+        "sigma_row_dn": 0,
+        "adc_lsb_dn": 1,
+        "negative_policy": "error",
+        "b_pre_quantization_dn2": 4,
+        "bl_dn": 2,
+        "white_level": 4095
+      },
+      "shape": [
+        1,
+        1000000
+      ],
+      "sample_count": 1000000,
+      "independent_unit": "pixel",
+      "statistic": "sample_variance",
+      "expected": 3.0967309423315945,
+      "threshold": {
+        "kind": "clt_normal",
+        "z": 4.055626981121907,
+        "se": 0.0040905920428358136,
+        "lower": 3.080141026873907,
+        "upper": 3.113320857789282
+      },
+      "assumptions": "Independent simulated pixels; no row offset; fixed clean signal."
+    },
+    {
+      "id": 14,
+      "seed_index": 13,
+      "alpha": 5e-05,
+      "domain": "S3",
+      "input": {
+        "output_mode": "raw_quantized",
+        "noise_model": "poisson_gaussian",
+        "K": 0.5,
+        "clean_dn": 3839,
+        "sigma_row_dn": 0,
+        "adc_lsb_dn": 1,
+        "negative_policy": "error",
+        "b_pre_quantization_dn2": 4,
+        "bl_dn": 256,
+        "white_level": 4095
+      },
+      "shape": [
+        1,
+        1000000
+      ],
+      "sample_count": 1000000,
+      "independent_unit": "pixel",
+      "statistic": "event_count",
+      "expected": 0.5037916953925694,
+      "threshold": {
+        "kind": "exact_equal_tail_binomial",
+        "rule": "accept iff both inclusive binomial tails at observed count are >= alpha/2"
+      },
+      "assumptions": "Independent simulated pixels; no row offset; fixed clean signal.",
+      "event_code": 4095
+    },
+    {
+      "id": 15,
+      "seed_index": 14,
+      "alpha": 5e-05,
+      "domain": "S3",
+      "input": {
+        "output_mode": "raw_quantized",
+        "noise_model": "poisson_gaussian",
+        "K": 0.5,
+        "clean_dn": 3839,
+        "sigma_row_dn": 0,
+        "adc_lsb_dn": 1,
+        "negative_policy": "error",
+        "b_pre_quantization_dn2": 4,
+        "bl_dn": 256,
+        "white_level": 4095
+      },
+      "shape": [
+        1,
+        1000000
+      ],
+      "sample_count": 1000000,
+      "independent_unit": "pixel",
+      "statistic": "mean",
+      "expected": 4077.503678577,
+      "threshold": {
+        "kind": "clt_normal",
+        "z": 4.055626981121907,
+        "se": 0.02554917634053954,
+        "lower": 4077.4000606480877,
+        "upper": 4077.607296505912
+      },
+      "assumptions": "Independent simulated pixels; no row offset; fixed clean signal."
+    },
+    {
+      "id": 16,
+      "seed_index": 15,
+      "alpha": 5e-05,
+      "domain": "S3",
+      "input": {
+        "output_mode": "raw_quantized",
+        "noise_model": "poisson_gaussian",
+        "K": 0.5,
+        "clean_dn": 3839,
+        "sigma_row_dn": 0,
+        "adc_lsb_dn": 1,
+        "negative_policy": "error",
+        "b_pre_quantization_dn2": 4,
+        "bl_dn": 256,
+        "white_level": 4095
+      },
+      "shape": [
+        1,
+        1000000
+      ],
+      "sample_count": 1000000,
+      "independent_unit": "pixel",
+      "statistic": "sample_variance",
+      "expected": 652.7604116799855,
+      "threshold": {
+        "kind": "clt_normal",
+        "z": 4.055626981121907,
+        "se": 1.3637581457064556,
+        "lower": 647.2295173485336,
+        "upper": 658.2913060114374
+      },
+      "assumptions": "Independent simulated pixels; no row offset; fixed clean signal."
+    },
+    {
+      "id": 17,
+      "seed_index": 16,
+      "alpha": 5e-05,
+      "domain": "S1",
+      "input": {
+        "output_mode": "linear_float",
+        "noise_model": "poisson_gaussian",
+        "K": 0.5,
+        "clean_dn": 250,
+        "sigma_row_dn": 0,
+        "adc_lsb_dn": 1,
+        "negative_policy": "error",
+        "b_measured_dn2": 4
+      },
+      "shape": [
+        1,
+        1000000
+      ],
+      "sample_count": 1000000,
+      "independent_unit": "pixel",
+      "statistic": "sample_variance",
+      "expected": 2064,
+      "threshold": {
+        "kind": "clt_normal",
+        "z": 4.055626981121907,
+        "se": 2.920306833194074,
+        "lower": 2052.1563248141433,
+        "upper": 2075.8436751858567
+      },
+      "assumptions": "Independent simulated pixels; no row offset; fixed clean signal.",
+      "postprocess": {
+        "offset": 0,
+        "multiply": 4
+      }
+    },
+    {
+      "id": 18,
+      "seed_index": 17,
+      "alpha": 5e-05,
+      "domain": "S3",
+      "input": {
+        "output_mode": "raw_quantized",
+        "noise_model": "poisson_gaussian",
+        "K": 0.5,
+        "clean_dn": 250,
+        "sigma_row_dn": 0,
+        "adc_lsb_dn": 1,
+        "negative_policy": "error",
+        "b_pre_quantization_dn2": 4,
+        "bl_dn": 256,
+        "white_level": 4095
+      },
+      "shape": [
+        1,
+        1000000
+      ],
+      "sample_count": 1000000,
+      "independent_unit": "pixel",
+      "statistic": "sample_variance",
+      "expected": 2065.3333333333335,
+      "threshold": {
+        "kind": "clt_normal",
+        "z": 4.055626981121907,
+        "se": 2.922191202201222,
+        "lower": 2053.482015849689,
+        "upper": 2077.184650816978
+      },
+      "assumptions": "Independent simulated pixels; no row offset; fixed clean signal.",
+      "postprocess": {
+        "offset": -256,
+        "multiply": 4
+      }
+    },
+    {
+      "id": 19,
+      "seed_index": 18,
+      "alpha": 5e-05,
+      "domain": "S1",
+      "input": {
+        "output_mode": "linear_float",
+        "noise_model": "hetero_gaussian",
+        "K": 0,
+        "clean_dn": 0,
+        "sigma_row_dn": 0.7071067811865476,
+        "adc_lsb_dn": 1,
+        "negative_policy": "error",
+        "b_measured_dn2": 4.5
+      },
+      "shape": [
+        4096,
+        1000
+      ],
+      "sample_count": 4096,
+      "independent_unit": "row",
+      "statistic": "sample_variance_of_row_means",
+      "expected": 0.504,
+      "threshold": {
+        "kind": "exact_chi_square",
+        "df": 4095,
+        "rule": "accept iff chi-square quantiles at alpha/2 and 1-alpha/2 bracket (n-1)*sample_variance/expected, inclusive"
+      },
+      "assumptions": "Independent Gaussian row offsets and pixel Gaussian noise; pixel variance 4 plus row variance .5. Evaluate one mean per row."
+    },
+    {
+      "id": 20,
+      "seed_index": 19,
+      "alpha": 5e-05,
+      "domain": "S1",
+      "input": {
+        "output_mode": "linear_float",
+        "noise_model": "hetero_gaussian",
+        "K": 0,
+        "clean_dn": 0,
+        "sigma_row_dn": 0.7071067811865476,
+        "adc_lsb_dn": 1,
+        "negative_policy": "error",
+        "b_measured_dn2": 4.5
+      },
+      "shape": [
+        4096,
+        1000
+      ],
+      "sample_count": 4096,
+      "independent_unit": "row",
+      "statistic": "mean_of_row_means",
+      "expected": 0,
+      "threshold": {
+        "kind": "exact_normal",
+        "z": 4.055626981121907,
+        "se": 0.01109264959331178,
+        "lower": -0.0449876489827662,
+        "upper": 0.0449876489827662
+      },
+      "assumptions": "Independent Gaussian row offsets and pixel Gaussian noise; pixel variance 4 plus row variance .5. Evaluate one mean per row."
+    }
+  ]
+}

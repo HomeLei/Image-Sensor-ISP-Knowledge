@@ -98,6 +98,7 @@ plugins:
             language: zh
           nav_translations:
             03 Sensor Timing: 03 传感器时序
+            04 Sensor Noise: 04 传感器噪声
         - locale: ko-KR
           name: 한국어
           build: true
@@ -107,6 +108,7 @@ plugins:
             language: ko
           nav_translations:
             03 Sensor Timing: 03 센서 타이밍
+            04 Sensor Noise: 04 센서 노이즈
 
 hooks:
   - hooks/site_links.py
@@ -128,7 +130,22 @@ nav:
       - 03_Sensor_Timing/07_Flicker_and_Sync.md
       - 03_Sensor_Timing/08_Linux_V4L2.md
       - 03_Sensor_Timing/09_Troubleshooting.md
-  - 04_Sensor_Noise/README.md
+  - 04 Sensor Noise:
+      - 04_Sensor_Noise/README.md
+      - 04_Sensor_Noise/01_Noise_Fundamentals.md
+      - 04_Sensor_Noise/02_Photon_Shot_Noise.md
+      - 04_Sensor_Noise/03_Read_and_Quantization_Noise.md
+      - 04_Sensor_Noise/04_Dark_Signal_and_Dark_Current.md
+      - 04_Sensor_Noise/05_FPN_DSNU_PRNU.md
+      - 04_Sensor_Noise/06_Poisson_Gaussian_Model.md
+      - 04_Sensor_Noise/07_Photon_Transfer_Curve.md
+      - 04_Sensor_Noise/08_System_Gain_and_Conversion_Gain.md
+      - 04_Sensor_Noise/09_Dark_Frame_Calibration.md
+      - 04_Sensor_Noise/10_Flat_Field_Calibration.md
+      - 04_Sensor_Noise/11_Noise_Parameter_Fitting.md
+      - 04_Sensor_Noise/12_SNR_and_Dynamic_Range.md
+      - 04_Sensor_Noise/13_RAW_Noise_Synthesis.md
+      - 04_Sensor_Noise/14_Engineering_Guide.md
   - 05_Sensor_Interface/README.md
   - 06_Image_Format/README.md
   - 07_ISP_Pipeline/README.md
@@ -184,6 +201,8 @@ extra_css:
 extra_javascript:
   - javascripts/mathjax.js
   - javascripts/sensor-timing-calculator.js
+  - javascripts/sensor-noise-calculator.js
+  - javascripts/sensor-noise-ui.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 
 extra:
