@@ -1,0 +1,1362 @@
+{
+  "vectors": [
+    {
+      "id": "B-extra-pupil",
+      "tool": "B",
+      "entry": "depth_of_field",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 4,
+        "N": 2,
+        "coc_um": 3,
+        "s_mm": 1000,
+        "pupil_mag": 2
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "H_mm": 2670.6666666666665,
+          "h": 0.3735,
+          "near_mm": 728.066982162359,
+          "far_mm": 1596.1691939345571,
+          "far_infinite": false,
+          "dof_mm": 868.1022117721981,
+          "N_w": 2.004016064257028,
+          "depth_of_focus_half_um": 6.0120481927710845,
+          "depth_of_focus_total_um": 12.024096385542169,
+          "coc_um_used": 3
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "B-extra-tie-even-down",
+      "tool": "B",
+      "entry": "depth_of_field",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 1,
+        "N": 1,
+        "coc_um": 3,
+        "s_mm": 2,
+        "pupil_mag": 9007199254740992
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "H_mm": 334.3333333333333,
+          "h": 0.003,
+          "near_mm": 1.9940179461615155,
+          "far_mm": 2.0060180541624875,
+          "far_infinite": false,
+          "dof_mm": 0.01200010800097201,
+          "N_w": 1.0,
+          "depth_of_focus_half_um": 3.0000000000000004,
+          "depth_of_focus_total_um": 6.000000000000001,
+          "coc_um_used": 3
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "B-extra-tie-even-up",
+      "tool": "B",
+      "entry": "depth_of_field",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 1,
+        "N": 1.0000000000000002,
+        "coc_um": 3,
+        "s_mm": 2,
+        "pupil_mag": 9007199254740994
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "H_mm": 334.33333333333326,
+          "h": 0.0030000000000000005,
+          "near_mm": 1.9940179461615155,
+          "far_mm": 2.0060180541624875,
+          "far_infinite": false,
+          "dof_mm": 0.012000108000972011,
+          "N_w": 1.0000000000000004,
+          "depth_of_focus_half_um": 3.000000000000001,
+          "depth_of_focus_total_um": 6.000000000000002,
+          "coc_um_used": 3
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "B-extra-carry",
+      "tool": "B",
+      "entry": "depth_of_field",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 1,
+        "N": 1.9999999999999998,
+        "coc_um": 3,
+        "s_mm": 2,
+        "pupil_mag": 18014398509481982
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "H_mm": 167.66666666666669,
+          "h": 0.005999999999999999,
+          "near_mm": 1.9880715705765408,
+          "far_mm": 2.0120724346076457,
+          "far_infinite": false,
+          "dof_mm": 0.02400086403110512,
+          "N_w": 2.0,
+          "depth_of_focus_half_um": 6.0,
+          "depth_of_focus_total_um": 12.0,
+          "coc_um_used": 3
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "B-extra-max",
+      "tool": "B",
+      "entry": "depth_of_field",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 1,
+        "N": 0.25,
+        "coc_um": 1.7976931348623157e+308,
+        "s_mm": 2,
+        "pupil_mag": 1
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "H_mm": 1.0,
+          "h": 4.494232837155789e+304,
+          "near_mm": 4.4501477170144033e-305,
+          "far_mm": null,
+          "far_infinite": true,
+          "dof_mm": null,
+          "N_w": 0.5,
+          "depth_of_focus_half_um": 8.988465674311579e+307,
+          "depth_of_focus_total_um": 1.7976931348623157e+308,
+          "coc_um_used": 1.7976931348623157e+308
+        },
+        "notes_include": [
+          "W_FAR_INFINITE"
+        ],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "B-extra-subnormal",
+      "tool": "B",
+      "entry": "depth_of_field",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 1e-160,
+        "N": 2,
+        "coc_um": 1e-310,
+        "s_mm": 2e-160,
+        "pupil_mag": 1
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "H_mm": 5.000000000000015e-08,
+          "h": 1.999999999999994e-153,
+          "near_mm": 2e-160,
+          "far_mm": 2e-160,
+          "far_infinite": false,
+          "dof_mm": 8e-313,
+          "N_w": 4.0,
+          "depth_of_focus_half_um": 4e-310,
+          "depth_of_focus_total_um": 8e-310,
+          "coc_um_used": 1e-310
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "B-extra-underflow",
+      "tool": "B",
+      "entry": "depth_of_field",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 1e-160,
+        "N": 2,
+        "coc_um": 5e-324,
+        "s_mm": 2e-160,
+        "pupil_mag": 1
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "H_mm": 1012011.266536553,
+          "h": 9.88131291682493e-167,
+          "near_mm": 2e-160,
+          "far_mm": 2e-160,
+          "far_infinite": false,
+          "dof_mm": 0.0,
+          "N_w": 4.0,
+          "depth_of_focus_half_um": 2e-323,
+          "depth_of_focus_total_um": 4e-323,
+          "coc_um_used": 5e-324
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "E-extra-angle-inside",
+      "tool": "E",
+      "entry": "distort",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "kb4",
+        "theta_max_deg": 38.32881810145589,
+        "points": [
+          [
+            0.75,
+            0.25,
+            1
+          ]
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "points_distorted[0]": [
+            0.6346350442542613,
+            0.21154501475142046
+          ]
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "E-extra-angle-rounded-equality",
+      "tool": "E",
+      "entry": "distort",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "kb4",
+        "theta_max_deg": 38.32881810145588,
+        "points": [
+          [
+            0.75,
+            0.25,
+            1
+          ]
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "points_distorted[0]": [
+            0.6346350442542613,
+            0.21154501475142046
+          ]
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "E-extra-angle-outside",
+      "tool": "E",
+      "entry": "distort",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "kb4",
+        "theta_max_deg": 38.32881810145587,
+        "points": [
+          [
+            0.75,
+            0.25,
+            1
+          ]
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "points_distorted[0]": null
+        },
+        "notes_include": [
+          "W_POINT_OUTSIDE_THETA_MAX"
+        ],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-extra-overlap-0",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 1,
+        "nu_cy_mm": [
+          100
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "mtf_diff[0]": 0.8728885715695383
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-300",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-extra-overlap-1",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 1,
+        "nu_cy_mm": [
+          580
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "mtf_diff[0]": 0.30531652825975114
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-300",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-extra-overlap-2",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 1,
+        "nu_cy_mm": [
+          899.9999999999999
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "mtf_diff[0]": 0.03738607346849871
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-300",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-extra-overlap-3",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 1,
+        "nu_cy_mm": [
+          900.0000000000001
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "mtf_diff[0]": 0.037386073468498586
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-300",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-extra-overlap-4",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 1,
+        "nu_cy_mm": [
+          999.9999999999999
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "mtf_diff[0]": 1.4551210960844956e-24
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-300",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-extra-unknown-first",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": false,
+        "z": 0,
+        "\ud83d\ude00": 0,
+        "\ue000": 0
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_UNSUPPORTED_FIELD",
+          "field": "z"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-extra-unicode-order",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "\ud83d\ude00": 0,
+        "\ue000": 0
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_UNSUPPORTED_FIELD",
+          "field": "\ue000"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-extra-required-first",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": false
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_REQUIRED",
+          "field": "width_mm"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-extra-nonpositive",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 0,
+        "width_mm": 4,
+        "height_mm": 3
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_NONPOSITIVE",
+          "field": "f_mm"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-extra-format-only",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "optical_format": "1/2.3"
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_FORMAT_NOT_DIMENSION",
+          "field": "optical_format"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-extra-infinity",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": {
+          "$adapter": "Infinity"
+        },
+        "width_mm": 4,
+        "height_mm": 3
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_NONFINITE",
+          "field": "f_mm"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-extra-projection-all-out",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 0.5,
+        "width_mm": 4,
+        "height_mm": 3,
+        "projection": "orthographic"
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_PROJECTION_DOMAIN",
+          "field": "projection"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "E-extra-empty",
+      "tool": "E",
+      "entry": "distort",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "kb4",
+        "points": []
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_EMPTY",
+          "field": "points"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-extra-distant",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 4,
+        "width_mm": 4,
+        "height_mm": 3,
+        "s_o_mm": 1e+300
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "s_i_mm": 4,
+          "m": -4e-300,
+          "object_field_w_mm": 1e+300
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "geometry-boolean",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": false,
+        "width_mm": 4,
+        "height_mm": 3
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_NONFINITE",
+          "field": "f_mm"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "geometry-unknown",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 4,
+        "width_mm": 4,
+        "height_mm": 3,
+        "unknown": 1
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_UNSUPPORTED_FIELD",
+          "field": "unknown"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "intrinsics_transform-boolean",
+      "tool": "A",
+      "entry": "intrinsics_transform",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "fx": false,
+        "fy": 1,
+        "cx": 0,
+        "cy": 0,
+        "scale_x": 1,
+        "scale_y": 1,
+        "convention": "origin"
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_NONFINITE",
+          "field": "fx"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "intrinsics_transform-unknown",
+      "tool": "A",
+      "entry": "intrinsics_transform",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "fx": 1,
+        "fy": 1,
+        "cx": 0,
+        "cy": 0,
+        "scale_x": 1,
+        "scale_y": 1,
+        "convention": "origin",
+        "unknown": 1
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_UNSUPPORTED_FIELD",
+          "field": "unknown"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "depth_of_field-boolean",
+      "tool": "B",
+      "entry": "depth_of_field",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 4,
+        "N": false,
+        "s_mm": 100,
+        "coc_um": 3
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_NONFINITE",
+          "field": "N"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "depth_of_field-unknown",
+      "tool": "B",
+      "entry": "depth_of_field",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 4,
+        "N": 2,
+        "s_mm": 100,
+        "coc_um": 3,
+        "unknown": 1
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_UNSUPPORTED_FIELD",
+          "field": "unknown"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "diffraction_mtf-boolean",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": false,
+        "N_w": 2,
+        "pitch_um": 1
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_NONFINITE",
+          "field": "lambda_nm"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "diffraction_mtf-unknown",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 1,
+        "unknown": 1
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_UNSUPPORTED_FIELD",
+          "field": "unknown"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "distort-boolean",
+      "tool": "E",
+      "entry": "distort",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "kb4",
+        "points": [
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "k4": false
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_NONFINITE",
+          "field": "k4"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "distort-unknown",
+      "tool": "E",
+      "entry": "distort",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "kb4",
+        "points": [
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "k4": 0,
+        "unknown": 1
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_UNSUPPORTED_FIELD",
+          "field": "unknown"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "distortion_curve-boolean",
+      "tool": "E",
+      "entry": "distortion_curve",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "kb4",
+        "theta_max_deg": false
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_NONFINITE",
+          "field": "theta_max_deg"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "distortion_curve-unknown",
+      "tool": "E",
+      "entry": "distortion_curve",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "kb4",
+        "theta_max_deg": 40,
+        "unknown": 1
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_UNSUPPORTED_FIELD",
+          "field": "unknown"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "distortion_grid-boolean",
+      "tool": "E",
+      "entry": "distortion_grid",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "brown5",
+        "r_max": false
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_NONFINITE",
+          "field": "r_max"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "distortion_grid-unknown",
+      "tool": "E",
+      "entry": "distortion_grid",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "brown5",
+        "r_max": 1,
+        "unknown": 1
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_UNSUPPORTED_FIELD",
+          "field": "unknown"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "matching-boolean",
+      "tool": "F",
+      "entry": "matching",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "lambda_nm": false
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_NONFINITE",
+          "field": "lambda_nm"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "matching-unknown",
+      "tool": "F",
+      "entry": "matching",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "lambda_nm": 500,
+        "unknown": 1
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_UNSUPPORTED_FIELD",
+          "field": "unknown"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-extra-negative-infinity",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 1,
+        "nu_cy_mm": [
+          {
+            "$adapter": "-Infinity"
+          }
+        ]
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_NONFINITE",
+          "field": "nu_cy_mm[0]"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "E-extra-shape-first",
+      "tool": "E",
+      "entry": "distort",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "kb4",
+        "points": [
+          [
+            false,
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_SHAPE",
+          "field": "points[1]"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "E-extra-double-root",
+      "tool": "E",
+      "entry": "distort",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "brown5",
+        "k1": -10,
+        "k2": 45,
+        "r_max": 1,
+        "points": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_DISTORTION_NONMONOTONIC",
+          "field": "r_max"
+        },
+        "diag": {
+          "r_u_monotonic_limit": 0.25819888974716115
+        }
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    }
+  ]
+}

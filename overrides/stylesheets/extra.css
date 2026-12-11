@@ -74,6 +74,18 @@
   overflow-y: hidden;
 }
 
+/* Keep MathJax's clipped assistive MathML anchored to its inline formula. */
+.md-typeset:has(> h1:is([id^="016-psf"], #019, #019-distortion-and-camera-models))
+  span.arithmatex mjx-container {
+  position: relative;
+}
+.md-typeset:has(> h1:is([id^="016-psf"], #019, #019-distortion-and-camera-models))
+  span.arithmatex mjx-assistive-mml {
+  inset-inline-start: 0;
+  width: 1px !important;
+  height: 1px !important;
+}
+
 /* Code blocks: slightly smaller font. */
 .md-typeset pre > code { font-size: 0.78rem; }
 
@@ -173,3 +185,62 @@
 .md-typeset .noise-calc .nc-line.nc-c3, .md-typeset .noise-calc .nc-key.nc-c3, .md-typeset .noise-calc .nc-dot.nc-c3 { stroke: var(--nc-c3); fill: var(--nc-c3); }
 .md-typeset .noise-calc .nc-line { fill: none !important; }
 .md-typeset .noise-calc .nc-dot.nc-c2 { fill: none; stroke-width: 1.6; }
+
+/* Chapter 01 optics calculators (reuse the .timing-calc card above; scoped to .optics-calc). */
+.md-typeset .optics-calc { --oc-c1: #0072B2; --oc-c2: #D55E00; --oc-c3: #009E73; --oc-c4: #CC79A7; }
+[data-md-color-scheme="slate"] .md-typeset .optics-calc { --oc-c1: #56B4E9; --oc-c2: #E69F00; --oc-c3: #5CD6A9; --oc-c4: #E8A3CB; }
+.md-typeset .optics-calc .oc-panel + .oc-panel { margin-top: 1.2rem; padding-top: 0.8rem; border-top: 1px solid var(--md-default-fg-color--lightest); }
+.md-typeset .optics-calc .oc-title { margin: 0 0 0.5rem; font-size: 0.78rem; font-weight: 700; }
+.md-typeset .optics-calc label.oc-wide { grid-column: 1 / -1; }
+.md-typeset .optics-calc textarea {
+  margin-top: 0.15rem;
+  padding: 0.3rem 0.4rem;
+  font-size: 0.72rem;
+  font-family: var(--md-code-font-family);
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 4px;
+  resize: vertical;
+}
+.md-typeset .optics-calc textarea.tc-bad,
+.md-typeset .optics-calc select.tc-bad { outline: 2px solid #cf222e; outline-offset: -1px; }
+.md-typeset .optics-calc td:nth-child(2) { white-space: normal; overflow-wrap: normal; }
+.md-typeset .optics-calc .oc-scroll { overflow-x: auto; max-width: 100%; }
+.md-typeset .optics-calc table.oc-check, .md-typeset .optics-calc table.oc-detail { font-size: 0.68rem; margin-top: 0.6rem; }
+.md-typeset .optics-calc .oc-scroll > table.oc-check { min-width: 34rem; }
+.md-typeset .optics-calc table.oc-check td, .md-typeset .optics-calc table.oc-detail td { font-family: inherit; text-align: left; white-space: normal; }
+.md-typeset .optics-calc .oc-st { display: inline-block; padding: 0 0.4em; border-radius: 3px; border: 1px solid; font-weight: 700; white-space: nowrap; }
+.md-typeset .optics-calc .oc-st-ok { color: #1a7f37; border-color: #1a7f37; }
+.md-typeset .optics-calc .oc-st-warn { color: #b45309; border-color: #b45309; }
+.md-typeset .optics-calc .oc-st-info { color: #57606a; border-color: #57606a; }
+.md-typeset .optics-calc .oc-st-partial { color: #8250df; border-color: #8250df; border-style: dashed; }
+.md-typeset .optics-calc .oc-st-na { color: #57606a; border-color: #57606a; border-style: dotted; }
+[data-md-color-scheme="slate"] .md-typeset .optics-calc .oc-st-ok { color: #57d47a; border-color: #57d47a; }
+[data-md-color-scheme="slate"] .md-typeset .optics-calc .oc-st-warn { color: #f0a050; border-color: #f0a050; }
+[data-md-color-scheme="slate"] .md-typeset .optics-calc .oc-st-info,
+[data-md-color-scheme="slate"] .md-typeset .optics-calc .oc-st-na { color: #b0b8c0; border-color: #b0b8c0; }
+[data-md-color-scheme="slate"] .md-typeset .optics-calc .oc-st-partial { color: #c8a8ff; border-color: #c8a8ff; }
+.md-typeset .optics-calc .oc-chart-box { margin-top: 0.6rem; }
+.md-typeset .optics-calc svg.oc-chart { display: block; width: 100%; max-width: 36rem; height: auto; margin: 0.6rem auto 0; }
+.md-typeset .optics-calc .oc-grid { stroke: var(--md-default-fg-color--lightest); stroke-width: 1; }
+.md-typeset .optics-calc .oc-frame { fill: none; stroke: var(--md-default-fg-color--lighter); }
+.md-typeset .optics-calc .oc-tick { fill: var(--md-default-fg-color--light); font-size: 11px; }
+.md-typeset .optics-calc .oc-axis { fill: var(--md-default-fg-color); font-size: 12px; }
+.md-typeset .optics-calc svg.oc-compact .oc-tick { font-size: 12px; }
+.md-typeset .optics-calc svg.oc-compact .oc-axis { font-size: 13px; }
+.md-typeset .optics-calc .oc-ref { stroke: var(--md-default-fg-color--light); stroke-dasharray: 4 3; }
+.md-typeset .optics-calc .oc-ref.oc-ny { stroke: var(--oc-c4); }
+.md-typeset .optics-calc .oc-ref.oc-cut { stroke: var(--md-default-fg-color); }
+.md-typeset .optics-calc .oc-line { fill: none; stroke-width: 2; }
+.md-typeset .optics-calc .oc-line.oc-thin { stroke-width: 0.8; }
+.md-typeset .optics-calc .oc-line.oc-dash { stroke-dasharray: 6 4; }
+.md-typeset .optics-calc .oc-line.oc-c1, .md-typeset .optics-calc .oc-key.oc-c1 { stroke: var(--oc-c1); }
+.md-typeset .optics-calc .oc-line.oc-c2, .md-typeset .optics-calc .oc-key.oc-c2 { stroke: var(--oc-c2); }
+.md-typeset .optics-calc .oc-line.oc-c3, .md-typeset .optics-calc .oc-key.oc-c3 { stroke: var(--oc-c3); }
+.md-typeset .optics-calc .oc-key.oc-c1 { fill: var(--oc-c1); }
+.md-typeset .optics-calc .oc-key.oc-c2 { fill: var(--oc-c2); }
+.md-typeset .optics-calc .oc-key.oc-c3 { fill: var(--oc-c3); }
+.md-typeset .optics-calc .oc-band { fill: var(--oc-c1); fill-opacity: 0.35; stroke: var(--oc-c1); }
+.md-typeset .optics-calc .oc-band.oc-band2 { fill: var(--oc-c2); stroke: var(--oc-c2); }
+.md-typeset .optics-calc .oc-cap { font-size: 0.66rem; color: var(--md-default-fg-color--light); text-align: center; margin: 0.2rem 0 0; }

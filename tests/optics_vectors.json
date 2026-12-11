@@ -1,0 +1,4697 @@
+{
+  "vectors": [
+    {
+      "id": "A-R1-01",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "target_fov_deg": 90,
+        "fov_axis": "h",
+        "s_o_mm": 10
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "f_mm_for_target": "1.6666666666666666667",
+          "s_i_mm": "2",
+          "hfov_deg": "90"
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-R1-02",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "target_fov_deg": 90,
+        "fov_axis": "h",
+        "s_o_mm": null
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "f_mm_for_target": "2",
+          "s_i_mm": "2",
+          "hfov_deg": "90"
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-R1-03",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "f_mm": 2,
+        "target_fov_deg": 90,
+        "fov_axis": "h"
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_INPUT_CONFLICT",
+          "field": "target_fov_deg"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-R1-04",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_REQUIRED",
+          "field": "f_mm"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-R1-axis-equidistant-3/4",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "projection": "equidistant",
+        "f_mm": 0.75
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "hfov_deg": "305.57749073643904468",
+          "vfov_deg": "229.18311805232928351",
+          "dfov_deg": null
+        },
+        "notes_include": [
+          [
+            "warn",
+            "W_PROJECTION_AXIS_DOMAIN",
+            "dfov_deg"
+          ]
+        ],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-R1-axis-orthographic-9/5",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "projection": "orthographic",
+        "f_mm": 1.8
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "hfov_deg": null,
+          "vfov_deg": "112.88538047615856941",
+          "dfov_deg": null
+        },
+        "notes_include": [
+          [
+            "warn",
+            "W_PROJECTION_AXIS_DOMAIN",
+            "hfov_deg"
+          ],
+          [
+            "warn",
+            "W_PROJECTION_AXIS_DOMAIN",
+            "dfov_deg"
+          ]
+        ],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-R1-axis-equisolid-5/4",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "projection": "equisolid",
+        "f_mm": 1.25
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "hfov_deg": "212.52040941662391481",
+          "vfov_deg": "147.47959058337608519",
+          "dfov_deg": null
+        },
+        "notes_include": [
+          [
+            "warn",
+            "W_PROJECTION_AXIS_DOMAIN",
+            "dfov_deg"
+          ]
+        ],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-R1-axis-orthographic-2",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "projection": "orthographic",
+        "f_mm": 2.0
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "hfov_deg": "180.00000000000000000",
+          "vfov_deg": "97.180755781458281323",
+          "dfov_deg": null
+        },
+        "notes_include": [
+          [
+            "warn",
+            "W_PROJECTION_AXIS_DOMAIN",
+            "dfov_deg"
+          ]
+        ],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-R1-fisheye-finite",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "projection": "equidistant",
+        "f_mm": 1,
+        "s_o_mm": 100
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_FINITE_CONJUGATE_UNSUPPORTED",
+          "field": "s_o_mm"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-R1-rect-180",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "target_fov_deg": 180,
+        "fov_axis": "h"
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_FOV_DOMAIN",
+          "field": "target_fov_deg"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-R1-crop-odd",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "n_x": 4000,
+        "n_y": 3000,
+        "pitch_um": 1,
+        "f_mm": 4,
+        "crop_n_x": 3999,
+        "crop_n_y": 3000,
+        "binning": 2,
+        "crop_x0": 0
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_RANGE",
+          "field": "binning"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-R1-crop-bin-resize",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "n_x": 4000,
+        "n_y": 3000,
+        "pitch_um": 1,
+        "f_mm": 4,
+        "crop_n_x": 3998,
+        "crop_n_y": 2998,
+        "binning": 2,
+        "resize_out_n_x": 1000,
+        "resize_out_n_y": 750
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "width_mm": "3.998",
+          "binned_pitch_um": "2",
+          "out_sample_pitch_x_um": "3.998",
+          "hfov_deg": "53.107181750596028388"
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-R1-direct-size",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "f_mm": 4
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "diag_mm": "5",
+          "native_pitch_um": null,
+          "fx_px": null,
+          "out_n_x": null
+        },
+        "notes_include": [
+          [
+            "info",
+            "I_NO_PITCH",
+            "native_pitch_um"
+          ]
+        ],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-R1-size-conflict",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "n_x": 4000,
+        "n_y": 3000,
+        "pitch_um": 1,
+        "width_mm": 4.1,
+        "height_mm": 3,
+        "f_mm": 4
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_INPUT_CONFLICT",
+          "field": "width_mm"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-R1-crop-direct",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "f_mm": 4,
+        "crop_n_x": 2000
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_REQUIRED",
+          "field": "n_x"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-R1-fx",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "n_x": 4000,
+        "n_y": 3000,
+        "pitch_um": 1,
+        "f_mm": 4,
+        "s_o_mm": 1000
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "fx_px": "4016.0642570281124498",
+          "fx_px_at_infinity": "4000",
+          "hfov_deg": "52.946609221914385969"
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "F-R1-nw",
+      "tool": "F",
+      "entry": "matching",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "f_mm": 4,
+        "N": 2,
+        "pupil_mag": 2,
+        "s_mm": 8,
+        "lambda_nm": 550
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "derived.m_abs": "1",
+          "derived.N_w": "3",
+          "derived.z_XP_mm": "12",
+          "derived.D_XP_mm": "4",
+          "overall_pass": null
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "B-R1-s-next",
+      "tool": "B",
+      "entry": "depth_of_field",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 4,
+        "N": 2,
+        "coc_um": 3,
+        "s_mm": 4.000000000000001
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "near_mm": "4.0000000000000008868",
+          "far_mm": "4.0000000000000008895",
+          "far_infinite": false
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "B-R1-s-eq-f",
+      "tool": "B",
+      "entry": "depth_of_field",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 4,
+        "N": 2,
+        "coc_um": 3,
+        "s_mm": 4
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_OBJECT_INSIDE_FOCUS",
+          "field": "s_mm"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "B-R1-s-null",
+      "tool": "B",
+      "entry": "depth_of_field",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 4,
+        "N": 2,
+        "coc_um": 3,
+        "s_mm": null
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_REQUIRED",
+          "field": "s_mm"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "B-R1-no-coc",
+      "tool": "B",
+      "entry": "depth_of_field",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 4,
+        "N": 2,
+        "s_mm": 1000
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_REQUIRED",
+          "field": "coc_um"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "B-R1-H-below",
+      "tool": "B",
+      "entry": "depth_of_field",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 4,
+        "N": 2,
+        "coc_um": 3.90625,
+        "s_mm": 2051.9999999999995
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "H_mm": "2052",
+          "near_mm": "1025.9999999999998865",
+          "far_mm": "9241386435364255744",
+          "far_infinite": false,
+          "dof_mm": "9241386435364254718.0"
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "B-R1-H-equal",
+      "tool": "B",
+      "entry": "depth_of_field",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 4,
+        "N": 2,
+        "coc_um": 3.90625,
+        "s_mm": 2052.0
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "H_mm": "2052",
+          "near_mm": "1026",
+          "far_mm": null,
+          "far_infinite": true,
+          "dof_mm": null
+        },
+        "notes_include": [
+          [
+            "warn",
+            "W_FAR_INFINITE",
+            "far_mm"
+          ]
+        ],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "B-R1-H-above",
+      "tool": "B",
+      "entry": "depth_of_field",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 4,
+        "N": 2,
+        "coc_um": 3.90625,
+        "s_mm": 2052.0000000000005
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "H_mm": "2052",
+          "near_mm": "1026.0000000000001135",
+          "far_mm": null,
+          "far_infinite": true,
+          "dof_mm": null
+        },
+        "notes_include": [
+          [
+            "warn",
+            "W_FAR_INFINITE",
+            "far_mm"
+          ]
+        ],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-R1-cutoff-zero",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 1,
+        "nu_cy_mm": [
+          0.0
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "cutoff_cy_mm": "1000",
+          "mtf_diff[0]": "1.0000000000000000000"
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-300",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-R1-cutoff-eps_2^-30",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 1,
+        "nu_cy_mm": [
+          999.9999990686774
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "cutoff_cy_mm": "1000",
+          "mtf_diff[0]": "3.41180383062591216729e-14"
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-300",
+        "rel": "1e-9"
+      }
+    },
+    {
+      "id": "C-R1-cutoff-next_below",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 1,
+        "nu_cy_mm": [
+          999.9999999999999
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "cutoff_cy_mm": "1000",
+          "mtf_diff[0]": "1.4551210960844956e-24"
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-300",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-R1-cutoff-equal",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 1,
+        "nu_cy_mm": [
+          1000.0
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "cutoff_cy_mm": "1000",
+          "mtf_diff[0]": "0"
+        },
+        "notes_include": [
+          [
+            "warn",
+            "W_ABOVE_CUTOFF",
+            "nu_cy_mm[0]"
+          ]
+        ],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-300",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-R1-cutoff-next_above",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 1,
+        "nu_cy_mm": [
+          1000.0000000000001
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "cutoff_cy_mm": "1000",
+          "mtf_diff[0]": "0"
+        },
+        "notes_include": [
+          [
+            "warn",
+            "W_ABOVE_CUTOFF",
+            "nu_cy_mm[0]"
+          ]
+        ],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-300",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-R1-sinc-zero-1000",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 550,
+        "N_w": 2,
+        "pitch_um": 1,
+        "nu_cy_mm": [
+          1000
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "mtf_pix[0]": "0"
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "C-R1-sinc-zero-2000",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 550,
+        "N_w": 2,
+        "pitch_um": 1,
+        "nu_cy_mm": [
+          2000
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "mtf_pix[0]": "0"
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "C-R1-weights-rejected",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 550,
+        "N_w": 2,
+        "pitch_um": 1,
+        "weights": [
+          [
+            550,
+            1
+          ]
+        ]
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_UNSUPPORTED_FIELD",
+          "field": "weights"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-R1-negative-nu",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 550,
+        "N_w": 2,
+        "pitch_um": 1,
+        "nu_cy_mm": [
+          -1
+        ]
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_RANGE",
+          "field": "nu_cy_mm[0]"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-R1-too-many",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 550,
+        "N_w": 2,
+        "pitch_um": 1,
+        "nu_cy_mm": {
+          "$adapter": "linspace",
+          "start": 0,
+          "stop": 1000,
+          "count": 4097
+        }
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_SHAPE",
+          "field": "nu_cy_mm"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-R1-nan",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": {
+          "$adapter": "NaN"
+        },
+        "N_w": 2,
+        "pitch_um": 1
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_NONFINITE",
+          "field": "lambda_nm"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-R1-Q-equal",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 0.5
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "Q": "2",
+          "regime": "Q=2",
+          "aliasing_possible": false
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {},
+        "notes_exclude": [
+          "W_ALIASING_POSSIBLE"
+        ]
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-R1-Q-below",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 0.5001
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "Q": "1.9996000799840032434",
+          "regime": "Q<2",
+          "aliasing_possible": true
+        },
+        "notes_include": [
+          [
+            "warn",
+            "W_ALIASING_POSSIBLE",
+            "Q"
+          ]
+        ],
+        "error": null,
+        "diag": {},
+        "notes_exclude": []
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-R1-Q-above",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 0.4999
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "Q": "2.0004000800160031566",
+          "regime": "Q>2",
+          "aliasing_possible": false
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {},
+        "notes_exclude": [
+          "W_ALIASING_POSSIBLE"
+        ]
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-R1-K-crop_10_20",
+      "tool": "A",
+      "entry": "intrinsics_transform",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "fx": 800,
+        "fy": 1000,
+        "cx": 319.5,
+        "cy": 239.5,
+        "crop_x0": 10,
+        "crop_y0": 20,
+        "scale_x": 1,
+        "scale_y": 1,
+        "convention": "half_pixel"
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "fx": "800",
+          "fy": "1000",
+          "cx": "309.5",
+          "cy": "219.5"
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "A-R1-K-crop_then_resize_half_pixel",
+      "tool": "A",
+      "entry": "intrinsics_transform",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "fx": 800,
+        "fy": 1000,
+        "cx": 319.5,
+        "cy": 239.5,
+        "crop_x0": 10,
+        "crop_y0": 20,
+        "scale_x": 0.5,
+        "scale_y": 0.25,
+        "convention": "half_pixel"
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "fx": "400",
+          "fy": "250",
+          "cx": "154.5",
+          "cy": "54.5"
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "A-R1-K-crop_then_resize_origin",
+      "tool": "A",
+      "entry": "intrinsics_transform",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "fx": 800,
+        "fy": 1000,
+        "cx": 319.5,
+        "cy": 239.5,
+        "crop_x0": 10,
+        "crop_y0": 20,
+        "scale_x": 0.5,
+        "scale_y": 0.25,
+        "convention": "origin"
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "fx": "400",
+          "fy": "250",
+          "cx": "154.75",
+          "cy": "54.875"
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "E-R1-brown-nonmono",
+      "tool": "E",
+      "entry": "distort",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "brown5",
+        "k1": -0.4,
+        "k2": 0,
+        "k3": 0,
+        "p1": 0,
+        "p2": 0,
+        "r_max": 1.0,
+        "points": [
+          [
+            0.1,
+            0
+          ]
+        ]
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_DISTORTION_NONMONOTONIC",
+          "field": "r_max"
+        },
+        "diag": {
+          "r_u_monotonic_limit": "0.91287092917527685576"
+        }
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "E-R1-kb-axis",
+      "tool": "E",
+      "entry": "distort",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "kb4",
+        "k1": 0,
+        "k2": 0,
+        "k3": 0,
+        "k4": 0,
+        "points": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1e-10,
+            0,
+            1
+          ]
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "points_distorted[0]": [
+            "0",
+            "0"
+          ],
+          "points_distorted[1]": [
+            "9.99999999999999999997e-11",
+            "0"
+          ]
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "E-R1-z0",
+      "tool": "E",
+      "entry": "distort",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "kb4",
+        "k1": 0,
+        "k2": 0,
+        "k3": 0,
+        "k4": 0,
+        "points": [
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_POINT_BEHIND_CAMERA",
+          "field": "points[0]"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "E-R1-center-pct",
+      "tool": "E",
+      "entry": "distortion_curve",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "brown5",
+        "k1": -0.1,
+        "k2": 0,
+        "k3": 0,
+        "p1": 0,
+        "p2": 0,
+        "r_max": 0.5,
+        "r_u": [
+          0,
+          0.5
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "distortion_pct[0]": null,
+          "distortion_pct[1]": "-2.5"
+        },
+        "notes_include": [
+          [
+            "info",
+            "I_PCT_UNDEFINED_AT_CENTER",
+            "distortion_pct[0]"
+          ]
+        ],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "E-R1-outside-rmax",
+      "tool": "E",
+      "entry": "distort",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "brown5",
+        "k1": -0.1,
+        "k2": 0,
+        "k3": 0,
+        "p1": 0,
+        "p2": 0,
+        "r_max": 0.5,
+        "points": [
+          [
+            0.6,
+            0
+          ]
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "points_distorted[0]": null
+        },
+        "notes_include": [
+          [
+            "warn",
+            "W_POINT_OUTSIDE_RMAX",
+            "points[0]"
+          ]
+        ],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "E-R1-k4-brown",
+      "tool": "E",
+      "entry": "distort",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "brown5",
+        "k1": 0,
+        "k2": 0,
+        "k3": 0,
+        "p1": 0,
+        "p2": 0,
+        "k4": 0.01,
+        "points": [
+          [
+            0.1,
+            0
+          ]
+        ]
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_UNSUPPORTED_FIELD",
+          "field": "k4"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "E-R1-undistort",
+      "tool": "E",
+      "entry": "undistort",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "brown5"
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "error": {
+          "code": "E_UNSUPPORTED_ENTRY",
+          "field": "entry"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "F-R1-cra-EX11-full-tol2",
+      "tool": "F",
+      "entry": "matching",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "f_mm": 4,
+        "N": 2,
+        "lambda_nm": 550,
+        "lens_cra_x_unit": "field",
+        "lens_field_norm_radius_mm": 2.5,
+        "lens_cra_table": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.2,
+            10.0
+          ],
+          [
+            0.4,
+            18.0
+          ],
+          [
+            0.6,
+            25.0
+          ],
+          [
+            0.8,
+            30.0
+          ],
+          [
+            1.0,
+            33.0
+          ]
+        ],
+        "sensor_cra_x_unit": "field",
+        "sensor_field_norm_radius_mm": 2.5,
+        "sensor_cra_table": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.2,
+            8.0
+          ],
+          [
+            0.4,
+            16.0
+          ],
+          [
+            0.6,
+            24.0
+          ],
+          [
+            0.8,
+            30.0
+          ],
+          [
+            1.0,
+            34.0
+          ]
+        ],
+        "cra_tol_deg": 2.0,
+        "lens_cra_axisymmetric": true,
+        "sensor_cra_axisymmetric": true
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "checklist.cra.status": "ok",
+          "checklist.cra.max_abs_diff_deg": "2",
+          "checklist.cra.at_mm": "0.5",
+          "checklist.cra.coverage": "full",
+          "overall_pass": null
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "F-R1-cra-EX11-no-tol",
+      "tool": "F",
+      "entry": "matching",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "f_mm": 4,
+        "N": 2,
+        "lambda_nm": 550,
+        "lens_cra_x_unit": "field",
+        "lens_field_norm_radius_mm": 2.5,
+        "lens_cra_table": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.2,
+            10.0
+          ],
+          [
+            0.4,
+            18.0
+          ],
+          [
+            0.6,
+            25.0
+          ],
+          [
+            0.8,
+            30.0
+          ],
+          [
+            1.0,
+            33.0
+          ]
+        ],
+        "sensor_cra_x_unit": "field",
+        "sensor_field_norm_radius_mm": 2.5,
+        "sensor_cra_table": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.2,
+            8.0
+          ],
+          [
+            0.4,
+            16.0
+          ],
+          [
+            0.6,
+            24.0
+          ],
+          [
+            0.8,
+            30.0
+          ],
+          [
+            1.0,
+            34.0
+          ]
+        ],
+        "lens_cra_axisymmetric": true,
+        "sensor_cra_axisymmetric": true
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "checklist.cra.status": "info",
+          "checklist.cra.max_abs_diff_deg": "2",
+          "checklist.cra.at_mm": "0.5",
+          "checklist.cra.coverage": "full",
+          "overall_pass": null
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "F-R1-cra-partial",
+      "tool": "F",
+      "entry": "matching",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "f_mm": 4,
+        "N": 2,
+        "lambda_nm": 550,
+        "lens_cra_x_unit": "mm",
+        "lens_cra_table": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            10.0
+          ],
+          [
+            1.0,
+            18.0
+          ],
+          [
+            1.5,
+            25.0
+          ],
+          [
+            2.0,
+            30.0
+          ],
+          [
+            2.5,
+            33.0
+          ]
+        ],
+        "sensor_cra_x_unit": "mm",
+        "sensor_cra_table": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            8.0
+          ],
+          [
+            1.0,
+            16.0
+          ],
+          [
+            1.5,
+            24.0
+          ],
+          [
+            2.0,
+            30.0
+          ]
+        ],
+        "cra_tol_deg": 2.0,
+        "lens_cra_axisymmetric": true,
+        "sensor_cra_axisymmetric": true
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "checklist.cra.status": "partial",
+          "checklist.cra.max_abs_diff_deg": "2",
+          "checklist.cra.at_mm": "0.5",
+          "checklist.cra.coverage": "partial",
+          "overall_pass": null
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "F-R1-cra-no-overlap",
+      "tool": "F",
+      "entry": "matching",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "f_mm": 4,
+        "N": 2,
+        "lambda_nm": 550,
+        "lens_cra_x_unit": "mm",
+        "lens_cra_table": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            5.0
+          ]
+        ],
+        "sensor_cra_x_unit": "mm",
+        "sensor_cra_table": [
+          [
+            1.5,
+            5.0
+          ],
+          [
+            2.5,
+            10.0
+          ]
+        ],
+        "cra_tol_deg": 2.0,
+        "lens_cra_axisymmetric": true,
+        "sensor_cra_axisymmetric": true
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "checklist.cra.status": "n/a",
+          "checklist.cra.max_abs_diff_deg": null,
+          "checklist.cra.at_mm": null,
+          "checklist.cra.coverage": "none",
+          "overall_pass": null
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "F-R1-cra-centre-only",
+      "tool": "F",
+      "entry": "matching",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "f_mm": 4,
+        "N": 2,
+        "lambda_nm": 550,
+        "lens_cra_x_unit": "mm",
+        "lens_cra_table": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            2.5,
+            20.0
+          ]
+        ],
+        "sensor_cra_x_unit": "mm",
+        "sensor_cra_table": [
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "cra_tol_deg": 2.0,
+        "lens_cra_axisymmetric": true,
+        "sensor_cra_axisymmetric": true
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "checklist.cra.status": "n/a",
+          "checklist.cra.max_abs_diff_deg": null,
+          "checklist.cra.at_mm": null,
+          "checklist.cra.coverage": "single_point",
+          "overall_pass": null
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "F-R1-cra-narrow-peak",
+      "tool": "F",
+      "entry": "matching",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 1.6,
+        "height_mm": 1.2,
+        "f_mm": 4,
+        "N": 2,
+        "lambda_nm": 550,
+        "lens_cra_x_unit": "mm",
+        "lens_cra_table": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.549,
+            10.98
+          ],
+          [
+            0.55,
+            15.0
+          ],
+          [
+            0.551,
+            11.02
+          ],
+          [
+            1.0,
+            20.0
+          ]
+        ],
+        "sensor_cra_x_unit": "mm",
+        "sensor_cra_table": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            20.0
+          ]
+        ],
+        "cra_tol_deg": 2.0,
+        "lens_cra_axisymmetric": true,
+        "sensor_cra_axisymmetric": true
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "checklist.cra.status": "warn",
+          "checklist.cra.max_abs_diff_deg": "4",
+          "checklist.cra.at_mm": "0.55",
+          "checklist.cra.coverage": "full",
+          "overall_pass": null
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "F-R1-ic-equal",
+      "tool": "F",
+      "entry": "matching",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "f_mm": 4,
+        "N": 2,
+        "lambda_nm": 550,
+        "image_circle_mm": 6.0,
+        "sensor_offset_mm": 0,
+        "decenter_tol_mm": 0.5
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "checklist.image_circle.required_mm": "6",
+          "checklist.image_circle.status": "ok",
+          "overall_pass": null
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "F-R1-ic-short",
+      "tool": "F",
+      "entry": "matching",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "f_mm": 4,
+        "N": 2,
+        "lambda_nm": 550,
+        "image_circle_mm": 5.99,
+        "sensor_offset_mm": 0,
+        "decenter_tol_mm": 0.5
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "checklist.image_circle.required_mm": "6",
+          "checklist.image_circle.status": "warn",
+          "overall_pass": null
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "F-R1-focus-missing",
+      "tool": "F",
+      "entry": "matching",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "f_mm": 4,
+        "N": 2,
+        "s_mm": 1000,
+        "lambda_nm": 550,
+        "focus_tolerance_halfwidth_um": 10
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "checklist.focus.status": "n/a",
+          "overall_pass": null
+        },
+        "notes_include": [
+          [
+            "info",
+            "I_MISSING_INPUT",
+            "coc_um"
+          ]
+        ],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "F-R1-focus-ok",
+      "tool": "F",
+      "entry": "matching",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "f_mm": 4,
+        "N": 2,
+        "s_mm": 1000,
+        "pupil_mag": 1,
+        "lambda_nm": 550,
+        "coc_um": 3,
+        "focus_tolerance_halfwidth_um": 6
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "checklist.focus.half_width_um": "6.0240963855421686747",
+          "checklist.focus.status": "ok"
+        },
+        "notes_include": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-FINAL-roi",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "n_x": 4000,
+        "n_y": 3000,
+        "pitch_um": 1,
+        "f_mm": 4,
+        "crop_x0": 1000,
+        "crop_n_x": 3000,
+        "s_o_mm": null
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "hfov_deg": 40.601294645004465,
+          "s_i_mm": 4.0,
+          "binned_n_x": 3000,
+          "binned_n_y": 3000,
+          "fx_px": 4000.0,
+          "fx_px_at_infinity": 4000,
+          "fy_px_at_infinity": 4000,
+          "dfov_deg": null
+        },
+        "notes_include": [
+          "I_FOV_ASYMMETRIC"
+        ],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-FINAL-roi-finite",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "n_x": 4000,
+        "n_y": 3000,
+        "pitch_um": 1,
+        "f_mm": 4,
+        "crop_x0": 1000,
+        "crop_n_x": 3000,
+        "s_o_mm": 10
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "hfov_deg": 25.230009843941755,
+          "s_i_mm": 6.666666666666667,
+          "binned_n_x": 3000,
+          "binned_n_y": 3000,
+          "fx_px": 6666.666666666667,
+          "fx_px_at_infinity": 4000,
+          "fy_px_at_infinity": 4000,
+          "dfov_deg": null
+        },
+        "notes_include": [
+          "I_FOV_ASYMMETRIC"
+        ],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-FINAL-roi-centered",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "n_x": 4000,
+        "n_y": 3000,
+        "pitch_um": 1,
+        "f_mm": 4,
+        "crop_x0": 500,
+        "crop_n_x": 3000,
+        "s_o_mm": null
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "hfov_deg": 41.11209043916693,
+          "s_i_mm": 4.0,
+          "binned_n_x": 3000,
+          "binned_n_y": 3000,
+          "fx_px": 4000.0,
+          "fx_px_at_infinity": 4000,
+          "fy_px_at_infinity": 4000
+        },
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-FINAL-roi-one-side",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "n_x": 4000,
+        "n_y": 3000,
+        "pitch_um": 1,
+        "f_mm": 4,
+        "crop_x0": 2500,
+        "crop_n_x": 1000,
+        "s_o_mm": null
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "hfov_deg": 13.431028870681667,
+          "s_i_mm": 4.0,
+          "binned_n_x": 1000,
+          "binned_n_y": 3000,
+          "fx_px": 4000.0,
+          "fx_px_at_infinity": 4000,
+          "fy_px_at_infinity": 4000,
+          "dfov_deg": null
+        },
+        "notes_include": [
+          "I_FOV_ASYMMETRIC"
+        ],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-FINAL-rectilinear-zero",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "target_fov_deg": 0,
+        "fov_axis": "h",
+        "projection": "rectilinear"
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": {
+          "code": "E_FOV_DOMAIN",
+          "field": "target_fov_deg"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-FINAL-rectilinear-upper",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "target_fov_deg": 180,
+        "fov_axis": "h",
+        "projection": "rectilinear"
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": {
+          "code": "E_FOV_DOMAIN",
+          "field": "target_fov_deg"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-FINAL-rectilinear-above",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "target_fov_deg": 180.00000000000003,
+        "fov_axis": "h",
+        "projection": "rectilinear"
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": {
+          "code": "E_FOV_DOMAIN",
+          "field": "target_fov_deg"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-FINAL-equidistant-zero",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "target_fov_deg": 0,
+        "fov_axis": "h",
+        "projection": "equidistant"
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": {
+          "code": "E_FOV_DOMAIN",
+          "field": "target_fov_deg"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-FINAL-equidistant-upper",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "target_fov_deg": 360,
+        "fov_axis": "h",
+        "projection": "equidistant"
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": {
+          "code": "E_FOV_DOMAIN",
+          "field": "target_fov_deg"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-FINAL-equidistant-above",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "target_fov_deg": 360.00000000000006,
+        "fov_axis": "h",
+        "projection": "equidistant"
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": {
+          "code": "E_FOV_DOMAIN",
+          "field": "target_fov_deg"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-FINAL-equisolid-zero",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "target_fov_deg": 0,
+        "fov_axis": "h",
+        "projection": "equisolid"
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": {
+          "code": "E_FOV_DOMAIN",
+          "field": "target_fov_deg"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-FINAL-equisolid-upper",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "target_fov_deg": 360,
+        "fov_axis": "h",
+        "projection": "equisolid"
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": {
+          "code": "E_FOV_DOMAIN",
+          "field": "target_fov_deg"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-FINAL-equisolid-above",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "target_fov_deg": 360.00000000000006,
+        "fov_axis": "h",
+        "projection": "equisolid"
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": {
+          "code": "E_FOV_DOMAIN",
+          "field": "target_fov_deg"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-FINAL-stereographic-zero",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "target_fov_deg": 0,
+        "fov_axis": "h",
+        "projection": "stereographic"
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": {
+          "code": "E_FOV_DOMAIN",
+          "field": "target_fov_deg"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-FINAL-stereographic-upper",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "target_fov_deg": 360,
+        "fov_axis": "h",
+        "projection": "stereographic"
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": {
+          "code": "E_FOV_DOMAIN",
+          "field": "target_fov_deg"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-FINAL-stereographic-above",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "target_fov_deg": 360.00000000000006,
+        "fov_axis": "h",
+        "projection": "stereographic"
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": {
+          "code": "E_FOV_DOMAIN",
+          "field": "target_fov_deg"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-FINAL-orthographic-zero",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "target_fov_deg": 0,
+        "fov_axis": "h",
+        "projection": "orthographic"
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": {
+          "code": "E_FOV_DOMAIN",
+          "field": "target_fov_deg"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-FINAL-orthographic-upper",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "target_fov_deg": 180,
+        "fov_axis": "h",
+        "projection": "orthographic"
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "hfov_deg": 180,
+          "f_mm_for_target": 2,
+          "dfov_deg": null
+        },
+        "notes_include": [
+          "W_PROJECTION_AXIS_DOMAIN"
+        ],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-FINAL-orthographic-above",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "target_fov_deg": 180.00000000000003,
+        "fov_axis": "h",
+        "projection": "orthographic"
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": {
+          "code": "E_FOV_DOMAIN",
+          "field": "target_fov_deg"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-FINAL-size-string",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "n_x": 4000,
+        "n_y": 3000,
+        "pitch_um": 1,
+        "f_mm": 4,
+        "width_mm": "4.1",
+        "height_mm": 3
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": {
+          "code": "E_NONFINITE",
+          "field": "width_mm"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-FINAL-crop-origin",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "n_x": 4000,
+        "n_y": 3000,
+        "pitch_um": 1,
+        "f_mm": 4,
+        "crop_n_x": 3999,
+        "binning": 2
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": {
+          "code": "E_REQUIRED",
+          "field": "crop_x0"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-FINAL-direct-nulls",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "f_mm": 4
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "native_pitch_um": null,
+          "binned_n_x": null,
+          "binned_n_y": null,
+          "binned_pitch_um": null,
+          "out_n_x": null,
+          "out_n_y": null,
+          "out_sample_pitch_x_um": null,
+          "out_sample_pitch_y_um": null,
+          "fx_px": null,
+          "fy_px": null,
+          "fx_px_at_infinity": null,
+          "fy_px_at_infinity": null
+        },
+        "notes_include": [
+          "I_NO_PITCH"
+        ],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-FINAL-roi-fisheye",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "n_x": 4000,
+        "n_y": 3000,
+        "pitch_um": 1,
+        "f_mm": 4,
+        "crop_x0": 1000,
+        "crop_n_x": 3000,
+        "projection": "equidistant"
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "hfov_deg": null,
+          "vfov_deg": null,
+          "dfov_deg": null
+        },
+        "notes_include": [
+          "I_FOV_ASYMMETRIC"
+        ],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-FINAL-roi-target",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "n_x": 4000,
+        "n_y": 3000,
+        "pitch_um": 1,
+        "crop_x0": 1000,
+        "crop_n_x": 3000,
+        "target_fov_deg": 60,
+        "fov_axis": "h"
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": {
+          "code": "E_FOV_DOMAIN",
+          "field": "target_fov_deg"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "A-FINAL-binned-counts",
+      "tool": "A",
+      "entry": "geometry",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "n_x": 4000,
+        "n_y": 3000,
+        "pitch_um": 1,
+        "f_mm": 4,
+        "crop_n_x": 3998,
+        "crop_n_y": 2998,
+        "binning": 2,
+        "resize_out_n_x": 1000,
+        "resize_out_n_y": 750
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "binned_n_x": 1999,
+          "binned_n_y": 1499,
+          "out_n_x": 1000,
+          "out_n_y": 750
+        },
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "B-FINAL-r2",
+      "tool": "B",
+      "entry": "depth_of_field",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 2.8,
+        "N": 1.4,
+        "coc_um": 3,
+        "s_mm": 1869.4666666666662
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "H_mm": 1869.4666666666665,
+          "h": 0.9999999999999999,
+          "near_mm": 934.7333333333332,
+          "far_mm": 1.1410514169152164e+19,
+          "far_infinite": false,
+          "dof_mm": 1.1410514169152162e+19,
+          "N_w": 1.4021,
+          "depth_of_focus_half_um": 4.2063,
+          "depth_of_focus_total_um": 8.4126,
+          "coc_um_used": 3
+        },
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "B-FINAL-H-below",
+      "tool": "B",
+      "entry": "depth_of_field",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 4,
+        "N": 2,
+        "coc_um": 3.90625,
+        "s_mm": 2051.9999999999995
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "H_mm": 2052.0,
+          "h": 0.9999999999999998,
+          "near_mm": 1026.0,
+          "far_mm": 9.241386435364256e+18,
+          "far_infinite": false,
+          "dof_mm": 9.241386435364254e+18,
+          "N_w": 2.00390625,
+          "depth_of_focus_half_um": 7.8277587890625,
+          "depth_of_focus_total_um": 15.655517578125,
+          "coc_um_used": 3.90625
+        },
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "B-FINAL-H-equal",
+      "tool": "B",
+      "entry": "depth_of_field",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 4,
+        "N": 2,
+        "coc_um": 3.90625,
+        "s_mm": 2052.0
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "H_mm": 2052.0,
+          "h": 1.0,
+          "near_mm": 1026.0,
+          "far_mm": null,
+          "far_infinite": true,
+          "dof_mm": null,
+          "N_w": 2.00390625,
+          "depth_of_focus_half_um": 7.8277587890625,
+          "depth_of_focus_total_um": 15.655517578125,
+          "coc_um_used": 3.90625
+        },
+        "notes_include": [
+          "W_FAR_INFINITE"
+        ],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "B-FINAL-H-above",
+      "tool": "B",
+      "entry": "depth_of_field",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 4,
+        "N": 2,
+        "coc_um": 3.90625,
+        "s_mm": 2052.0000000000005
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "H_mm": 2052.0,
+          "h": 1.0000000000000002,
+          "near_mm": 1026.0,
+          "far_mm": null,
+          "far_infinite": true,
+          "dof_mm": null,
+          "N_w": 2.00390625,
+          "depth_of_focus_half_um": 7.8277587890625,
+          "depth_of_focus_total_um": 15.655517578125,
+          "coc_um_used": 3.90625
+        },
+        "notes_include": [
+          "W_FAR_INFINITE"
+        ],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "B-FINAL-focus-next",
+      "tool": "B",
+      "entry": "depth_of_field",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 4,
+        "N": 2,
+        "coc_um": 3,
+        "s_mm": 4.000000000000001
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "H_mm": 2670.6666666666665,
+          "h": 3.3306690738754697e-19,
+          "near_mm": 4.000000000000001,
+          "far_mm": 4.000000000000001,
+          "far_infinite": false,
+          "dof_mm": 2.664535259100376e-18,
+          "N_w": 9007199254740994.0,
+          "depth_of_focus_half_um": 2.7021597764222984e+16,
+          "depth_of_focus_total_um": 5.404319552844597e+16,
+          "coc_um_used": 3
+        },
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "B-FINAL-large",
+      "tool": "B",
+      "entry": "depth_of_field",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 1e+160,
+        "N": 2,
+        "coc_um": 1e+163,
+        "s_mm": 2e+160
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "H_mm": 1.5e+160,
+          "h": 1.9999999999999998,
+          "near_mm": 6.666666666666667e+159,
+          "far_mm": null,
+          "far_infinite": true,
+          "dof_mm": null,
+          "N_w": 4.0,
+          "depth_of_focus_half_um": 4e+163,
+          "depth_of_focus_total_um": 8e+163,
+          "coc_um_used": 1e+163
+        },
+        "notes_include": [
+          "W_FAR_INFINITE"
+        ],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "B-FINAL-small",
+      "tool": "B",
+      "entry": "depth_of_field",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 1e-170,
+        "N": 2,
+        "coc_um": 1e-167,
+        "s_mm": 2e-170
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "H_mm": 1.4999999999999999e-170,
+          "h": 2.0,
+          "near_mm": 6.666666666666667e-171,
+          "far_mm": null,
+          "far_infinite": true,
+          "dof_mm": null,
+          "N_w": 4.0,
+          "depth_of_focus_half_um": 4e-167,
+          "depth_of_focus_total_um": 8e-167,
+          "coc_um_used": 1e-167
+        },
+        "notes_include": [
+          "W_FAR_INFINITE"
+        ],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "B-FINAL-coc-subnormal",
+      "tool": "B",
+      "entry": "depth_of_field",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 1e-310,
+        "N": 2,
+        "coc_um": 5e-324,
+        "s_mm": 2e-310
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "H_mm": 1.012011266536547e-294,
+          "h": 9.881312916824962e-17,
+          "near_mm": 2e-310,
+          "far_mm": 2e-310,
+          "far_infinite": false,
+          "dof_mm": 0.0,
+          "N_w": 4.0,
+          "depth_of_focus_half_um": 2e-323,
+          "depth_of_focus_total_um": 4e-323,
+          "coc_um_used": 5e-324
+        },
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "B-FINAL-far-overflow",
+      "tool": "B",
+      "entry": "depth_of_field",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "f_mm": 1.0972248137587377e+304,
+        "N": 1,
+        "coc_um": 1.0972248137587377e+307,
+        "s_mm": 2.1944496275174752e+304
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": {
+          "code": "E_NUMERIC_OVERFLOW",
+          "field": "far_mm"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-FINAL-below",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 209,
+        "N_w": 2,
+        "pitch_um": 1,
+        "nu_cy_mm": [
+          2392.344497607655
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "cutoff_cy_mm": 2392.3444976076553,
+          "mtf_diff[0]": 3.1459625378670764e-24
+        },
+        "notes_include": [],
+        "notes_exclude": [
+          "W_ABOVE_CUTOFF"
+        ],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-300",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-FINAL-equal",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 209,
+        "N_w": 2,
+        "pitch_um": 1,
+        "nu_cy_mm": [
+          2392.3444976076553
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "cutoff_cy_mm": 2392.3444976076553,
+          "mtf_diff[0]": 0.0
+        },
+        "notes_include": [
+          "W_ABOVE_CUTOFF"
+        ],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-300",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-FINAL-above",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 209,
+        "N_w": 2,
+        "pitch_um": 1,
+        "nu_cy_mm": [
+          2392.3444976076557
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "cutoff_cy_mm": 2392.3444976076553,
+          "mtf_diff[0]": 0.0
+        },
+        "notes_include": [
+          "W_ABOVE_CUTOFF"
+        ],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-300",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-FINAL-switch-below",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 1,
+        "nu_cy_mm": [
+          899.9999999999999
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "cutoff_cy_mm": 1000.0,
+          "mtf_diff[0]": 0.03738607346849871
+        },
+        "notes_include": [],
+        "notes_exclude": [
+          "W_ABOVE_CUTOFF"
+        ],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-300",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-FINAL-switch",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 1,
+        "nu_cy_mm": [
+          900
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "cutoff_cy_mm": 1000.0,
+          "mtf_diff[0]": 0.03738607346849865
+        },
+        "notes_include": [],
+        "notes_exclude": [
+          "W_ABOVE_CUTOFF"
+        ],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-300",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-FINAL-switch-above",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 1,
+        "nu_cy_mm": [
+          900.0000000000001
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "cutoff_cy_mm": 1000.0,
+          "mtf_diff[0]": 0.037386073468498586
+        },
+        "notes_include": [],
+        "notes_exclude": [
+          "W_ABOVE_CUTOFF"
+        ],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-300",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-FINAL-sinc-1",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 1,
+        "nu_cy_mm": [
+          1000
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "cutoff_cy_mm": 1000.0,
+          "mtf_diff[0]": 0.0,
+          "mtf_pix[0]": 0
+        },
+        "notes_include": [
+          "W_ABOVE_CUTOFF"
+        ],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-300",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-FINAL-sinc-2",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 1,
+        "nu_cy_mm": [
+          2000
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "cutoff_cy_mm": 1000.0,
+          "mtf_diff[0]": 0.0,
+          "mtf_pix[0]": 0
+        },
+        "notes_include": [
+          "W_ABOVE_CUTOFF"
+        ],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-300",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "C-FINAL-Q-outside-below",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 0.5001
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "Q": 1.9996000799840032,
+          "regime": "Q<2",
+          "aliasing_possible": true,
+          "nyquist_over_cutoff": 0.9998000399920016
+        },
+        "notes_include": [
+          "W_ALIASING_POSSIBLE"
+        ],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "F-FINAL-Q-outside-below",
+      "tool": "F",
+      "entry": "matching",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 0.5001,
+        "n_x": 4000,
+        "n_y": 3000
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "checklist.sampling.Q": 1.9996000799840032,
+          "checklist.sampling.regime": "Q<2",
+          "checklist.sampling.aliasing_possible": true,
+          "checklist.sampling.nyquist_over_cutoff": 0.9998000399920016
+        },
+        "notes_include": [
+          "W_ALIASING_POSSIBLE"
+        ],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "C-FINAL-Q-inside-below",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 0.50000000000025
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "Q": 1.999999999999,
+          "regime": "Q=2",
+          "aliasing_possible": true,
+          "nyquist_over_cutoff": 0.9999999999995
+        },
+        "notes_include": [
+          "W_ALIASING_POSSIBLE"
+        ],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "F-FINAL-Q-inside-below",
+      "tool": "F",
+      "entry": "matching",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 0.50000000000025,
+        "n_x": 4000,
+        "n_y": 3000
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "checklist.sampling.Q": 1.999999999999,
+          "checklist.sampling.regime": "Q=2",
+          "checklist.sampling.aliasing_possible": true,
+          "checklist.sampling.nyquist_over_cutoff": 0.9999999999995
+        },
+        "notes_include": [
+          "W_ALIASING_POSSIBLE"
+        ],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "C-FINAL-Q-equal",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 0.5
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "Q": 2.0,
+          "regime": "Q=2",
+          "aliasing_possible": false,
+          "nyquist_over_cutoff": 1.0
+        },
+        "notes_include": [],
+        "notes_exclude": [
+          "W_ALIASING_POSSIBLE"
+        ],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "F-FINAL-Q-equal",
+      "tool": "F",
+      "entry": "matching",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 0.5,
+        "n_x": 4000,
+        "n_y": 3000
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "checklist.sampling.Q": 2.0,
+          "checklist.sampling.regime": "Q=2",
+          "checklist.sampling.aliasing_possible": false,
+          "checklist.sampling.nyquist_over_cutoff": 1.0
+        },
+        "notes_include": [],
+        "notes_exclude": [
+          "W_ALIASING_POSSIBLE"
+        ],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "C-FINAL-Q-inside-above",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 0.49999999999975
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "Q": 2.000000000001,
+          "regime": "Q=2",
+          "aliasing_possible": false,
+          "nyquist_over_cutoff": 1.0000000000005
+        },
+        "notes_include": [],
+        "notes_exclude": [
+          "W_ALIASING_POSSIBLE"
+        ],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "F-FINAL-Q-inside-above",
+      "tool": "F",
+      "entry": "matching",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 0.49999999999975,
+        "n_x": 4000,
+        "n_y": 3000
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "checklist.sampling.Q": 2.000000000001,
+          "checklist.sampling.regime": "Q=2",
+          "checklist.sampling.aliasing_possible": false,
+          "checklist.sampling.nyquist_over_cutoff": 1.0000000000005
+        },
+        "notes_include": [],
+        "notes_exclude": [
+          "W_ALIASING_POSSIBLE"
+        ],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "C-FINAL-Q-outside-above",
+      "tool": "C",
+      "entry": "diffraction_mtf",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 0.4999
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "Q": 2.000400080016003,
+          "regime": "Q>2",
+          "aliasing_possible": false,
+          "nyquist_over_cutoff": 1.0002000400080016
+        },
+        "notes_include": [],
+        "notes_exclude": [
+          "W_ALIASING_POSSIBLE"
+        ],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "F-FINAL-Q-outside-above",
+      "tool": "F",
+      "entry": "matching",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "lambda_nm": 500,
+        "N_w": 2,
+        "pitch_um": 0.4999,
+        "n_x": 4000,
+        "n_y": 3000
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "checklist.sampling.Q": 2.000400080016003,
+          "checklist.sampling.regime": "Q>2",
+          "checklist.sampling.aliasing_possible": false,
+          "checklist.sampling.nyquist_over_cutoff": 1.0002000400080016
+        },
+        "notes_include": [],
+        "notes_exclude": [
+          "W_ALIASING_POSSIBLE"
+        ],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "0",
+        "rel": "0"
+      }
+    },
+    {
+      "id": "E-FINAL-theta-prev",
+      "tool": "E",
+      "entry": "distort",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "kb4",
+        "theta_max_deg": 44.99999999999999,
+        "points": [
+          [
+            1,
+            0,
+            1
+          ]
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "points_distorted[0]": null
+        },
+        "notes_include": [
+          "W_POINT_OUTSIDE_THETA_MAX"
+        ],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "E-FINAL-theta-equal",
+      "tool": "E",
+      "entry": "distort",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "kb4",
+        "theta_max_deg": 45,
+        "points": [
+          [
+            1,
+            0,
+            1
+          ]
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "points_distorted[0]": [
+            0.7853981633974483,
+            0
+          ]
+        },
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "E-FINAL-theta-next",
+      "tool": "E",
+      "entry": "distort",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "kb4",
+        "theta_max_deg": 45.00000000000001,
+        "points": [
+          [
+            1,
+            0,
+            1
+          ]
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "points_distorted[0]": [
+            0.7853981633974483,
+            0
+          ]
+        },
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "E-FINAL-r2",
+      "tool": "E",
+      "entry": "distort",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "kb4",
+        "k4": -0.01,
+        "theta_max_deg": 75,
+        "points": [
+          [
+            10,
+            0,
+            1
+          ]
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "points_distorted[0]": null
+        },
+        "notes_include": [
+          "W_POINT_OUTSIDE_THETA_MAX"
+        ],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "E-FINAL-mixed",
+      "tool": "E",
+      "entry": "distort",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "kb4",
+        "k4": -0.01,
+        "theta_max_deg": 75,
+        "points": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            10,
+            0,
+            1
+          ]
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "points_distorted[0]": [
+            0,
+            0
+          ],
+          "points_distorted[1]": null
+        },
+        "notes_include": [
+          "W_POINT_OUTSIDE_THETA_MAX"
+        ],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "E-FINAL-mixed-bad-z",
+      "tool": "E",
+      "entry": "distort",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "kb4",
+        "k4": -0.01,
+        "theta_max_deg": 75,
+        "points": [
+          [
+            10,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": {
+          "code": "E_POINT_BEHIND_CAMERA",
+          "field": "points[1]"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "E-FINAL-k4-turn",
+      "tool": "E",
+      "entry": "distort",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "kb4",
+        "k4": -0.01,
+        "theta_max_deg": 80,
+        "points": [
+          [
+            10,
+            0,
+            1
+          ]
+        ]
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": {
+          "code": "E_DISTORTION_NONMONOTONIC",
+          "field": "theta_max_deg"
+        },
+        "diag": {
+          "theta_monotonic_limit_deg": 77.41806614786654
+        }
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "E-FINAL-curve",
+      "tool": "E",
+      "entry": "distortion_curve",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "kb4",
+        "k4": -0.01,
+        "theta_max_deg": 75,
+        "theta_deg": [
+          0,
+          75,
+          75.00000000000001
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "theta_deg": [
+            0,
+            75,
+            75.00000000000001
+          ],
+          "r_u": null,
+          "distortion_pct": [
+            null,
+            -8.620035370418577,
+            null
+          ]
+        },
+        "notes_include": [
+          "I_PCT_UNDEFINED_AT_CENTER",
+          "W_POINT_OUTSIDE_THETA_MAX"
+        ],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "E-FINAL-grid",
+      "tool": "E",
+      "entry": "distortion_grid",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "kb4",
+        "k4": -0.01,
+        "theta_max_deg": 75
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "radial_monotonic": true
+        },
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "E-FINAL-kb-unsupported",
+      "tool": "E",
+      "entry": "distort",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "model": "kb4",
+        "k4": -0.01,
+        "theta_max_deg": 75,
+        "p1": 0,
+        "points": [
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "expect": {
+        "status": "error",
+        "fields": {},
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": {
+          "code": "E_UNSUPPORTED_FIELD",
+          "field": "p1"
+        },
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "F-FINAL-cra-different",
+      "tool": "F",
+      "entry": "matching",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "lambda_nm": 550,
+        "lens_cra_x_unit": "mm",
+        "sensor_cra_x_unit": "mm",
+        "lens_cra_table": [
+          [
+            0,
+            0
+          ],
+          [
+            2.5,
+            10
+          ],
+          [
+            3,
+            10
+          ]
+        ],
+        "sensor_cra_table": [
+          [
+            0,
+            0
+          ],
+          [
+            2.5,
+            10
+          ],
+          [
+            3,
+            10
+          ]
+        ],
+        "cra_tol_deg": 2,
+        "lens_cra_azimuth_deg": 0,
+        "sensor_cra_azimuth_deg": 90
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "checklist.cra.status": "n/a",
+          "checklist.cra.coverage": "full",
+          "checklist.cra.within_tolerance": null,
+          "checklist.cra.max_abs_diff_deg": null,
+          "checklist.cra.at_mm": null,
+          "checklist.cra.covered_from_mm": 0,
+          "checklist.cra.covered_to_mm": 2.5,
+          "overall_pass": null
+        },
+        "notes_include": [
+          "I_AZIMUTH_DIFFERS"
+        ],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "F-FINAL-cra-unknown",
+      "tool": "F",
+      "entry": "matching",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "lambda_nm": 550,
+        "lens_cra_x_unit": "mm",
+        "sensor_cra_x_unit": "mm",
+        "lens_cra_table": [
+          [
+            0,
+            0
+          ],
+          [
+            2.5,
+            10
+          ],
+          [
+            3,
+            15
+          ]
+        ],
+        "sensor_cra_table": [
+          [
+            0,
+            0
+          ],
+          [
+            2.5,
+            10
+          ],
+          [
+            3,
+            10
+          ]
+        ],
+        "cra_tol_deg": 2
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "checklist.cra.status": "n/a",
+          "checklist.cra.coverage": "full",
+          "checklist.cra.within_tolerance": null,
+          "checklist.cra.max_abs_diff_deg": null,
+          "checklist.cra.at_mm": null,
+          "checklist.cra.covered_from_mm": 0,
+          "checklist.cra.covered_to_mm": 2.5,
+          "overall_pass": null
+        },
+        "notes_include": [
+          "I_AZIMUTH_UNKNOWN"
+        ],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "F-FINAL-cra-clipped",
+      "tool": "F",
+      "entry": "matching",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "lambda_nm": 550,
+        "lens_cra_x_unit": "mm",
+        "sensor_cra_x_unit": "mm",
+        "lens_cra_table": [
+          [
+            0,
+            0
+          ],
+          [
+            2.5,
+            10
+          ],
+          [
+            3,
+            15
+          ]
+        ],
+        "sensor_cra_table": [
+          [
+            0,
+            0
+          ],
+          [
+            2.5,
+            10
+          ],
+          [
+            3,
+            10
+          ]
+        ],
+        "cra_tol_deg": 2,
+        "lens_cra_azimuth_deg": 90,
+        "sensor_cra_azimuth_deg": 90
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "checklist.cra.status": "ok",
+          "checklist.cra.coverage": "full",
+          "checklist.cra.within_tolerance": true,
+          "checklist.cra.max_abs_diff_deg": 0,
+          "checklist.cra.at_mm": 0,
+          "checklist.cra.covered_from_mm": 0,
+          "checklist.cra.covered_to_mm": 2.5,
+          "overall_pass": null
+        },
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "F-FINAL-cra-partial-fail",
+      "tool": "F",
+      "entry": "matching",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "lambda_nm": 550,
+        "lens_cra_x_unit": "mm",
+        "sensor_cra_x_unit": "mm",
+        "lens_cra_table": [
+          [
+            0,
+            0
+          ],
+          [
+            2.5,
+            10
+          ],
+          [
+            3,
+            15
+          ]
+        ],
+        "sensor_cra_table": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "cra_tol_deg": 2,
+        "lens_cra_axisymmetric": true,
+        "sensor_cra_azimuth_deg": 0
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "checklist.cra.status": "warn",
+          "checklist.cra.coverage": "partial",
+          "checklist.cra.within_tolerance": false,
+          "checklist.cra.max_abs_diff_deg": 8,
+          "checklist.cra.at_mm": 2,
+          "checklist.cra.covered_from_mm": 0,
+          "checklist.cra.covered_to_mm": 2,
+          "overall_pass": null
+        },
+        "notes_include": [
+          "W_CRA_MISMATCH"
+        ],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    },
+    {
+      "id": "F-FINAL-cra-missing",
+      "tool": "F",
+      "entry": "matching",
+      "languages": [
+        "py",
+        "js"
+      ],
+      "inputs": {
+        "width_mm": 4,
+        "height_mm": 3,
+        "lambda_nm": 550
+      },
+      "expect": {
+        "status": "ok",
+        "fields": {
+          "overall_pass": null,
+          "checklist.cra.status": "n/a",
+          "checklist.cra.coverage": null,
+          "checklist.cra.within_tolerance": null
+        },
+        "notes_include": [],
+        "notes_exclude": [],
+        "error": null,
+        "diag": {}
+      },
+      "tolerance": {
+        "abs": "1e-15",
+        "rel": "1e-12"
+      }
+    }
+  ]
+}

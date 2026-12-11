@@ -97,6 +97,7 @@ plugins:
           theme:
             language: zh
           nav_translations:
+            01 Optics: 01 光学基础（Optics）
             03 Sensor Timing: 03 传感器时序
             04 Sensor Noise: 04 传感器噪声
         - locale: ko-KR
@@ -107,6 +108,7 @@ plugins:
           theme:
             language: ko
           nav_translations:
+            01 Optics: 01 광학 기초 (Optics)
             03 Sensor Timing: 03 센서 타이밍
             04 Sensor Noise: 04 센서 노이즈
 
@@ -117,7 +119,20 @@ hooks:
 # shows English, Chinese or Korean titles depending on the language.
 nav:
   - README.md
-  - 01_Optics/README.md
+  - 01 Optics:
+      - 01_Optics/README.md
+      - 01_Optics/01_Imaging_Optics_Fundamentals.md
+      - 01_Optics/02_Sensor_Format_Focal_Length_FOV.md
+      - 01_Optics/03_Aperture_F_Number_T_Stop.md
+      - 01_Optics/04_Focus_and_Depth_of_Field.md
+      - 01_Optics/05_Diffraction_and_Airy_Disk.md
+      - 01_Optics/06_PSF_LSF_MTF.md
+      - 01_Optics/07_Sampling_Nyquist_Aliasing.md
+      - 01_Optics/08_Aberrations_and_Stray_Light.md
+      - 01_Optics/09_Distortion_and_Camera_Models.md
+      - 01_Optics/10_CRA_Relative_Illumination_Shading.md
+      - 01_Optics/11_Spectral_Response_and_Filters.md
+      - 01_Optics/12_Lens_Sensor_Matching.md
   - 02_Image_Sensor/README.md
   - 03 Sensor Timing:
       - 03_Sensor_Timing/README.md
@@ -203,6 +218,8 @@ extra_javascript:
   - javascripts/sensor-timing-calculator.js
   - javascripts/sensor-noise-calculator.js
   - javascripts/sensor-noise-ui.js
+  - javascripts/optics-calculator.js
+  - javascripts/optics-ui.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 
 extra:

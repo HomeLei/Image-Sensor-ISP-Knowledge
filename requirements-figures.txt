@@ -1,0 +1,6 @@
+# Figure generation for chapter 01 Optics (examples/python/optics_figures.py).
+# Not needed by the optics calculators (standard library only) or by the
+# MkDocs build (the SVG files are committed as static assets).
+# Byte-identical SVG output was checked with these exact versions on Python 3.13.
+numpy==2.2.6
+matplotlib==3.11.1
