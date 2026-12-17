@@ -719,6 +719,352 @@ def fig_cra(out):
     save(fig, out, "fig1-19_cra_mismatch.svg")
 
 
+def fig_chief_marginal_ray(out):
+    """Figure 1-22: chief/rim rays, exit pupil and CRA vs exit-pupil distance (01.10 S2).
+
+    Reuses the verified paraxial geometry of pupil_layout() (01.3, Figure 1-2) rather than
+    inventing new ray-tracing numbers. The exit pupil this model produces sits well behind the
+    rear group (a virtual image of the stop), so the panel must span that full range, and the
+    chief ray's backward extension to it is drawn dashed (a construction line, not a light path),
+    matching the convention already used in Figure 1-2.
+    """
+    g = pupil_layout()
+    D = g["D"]
+    zxp, rxp = g["pupils"]["xp"]
+    zi = g["zi"]
+    chief = g["rays"]["chief"]["points"]
+    upper = g["rays"]["upper_rim"]["points"]
+    lower = g["rays"]["lower_rim"]["points"]
+    yi = chief[-1][1]
+    y2u, y4u = upper[3][1], upper[4][1]
+    y2l, y4l = lower[3][1], lower[4][1]
+    ext = g["extensions"]["image_side"]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.4, 4.3), gridspec_kw=dict(width_ratios=[1.35, 1]))
+    a1.axis("off")
+    pad = 0.5
+    ylo = min(y4u, y4l, yi) - pad
+    yhi = max(y2u, y2l, rxp, ext[1][1]) + pad
+    a1.set_xlim(zxp - 0.3, zi + 0.7)
+    a1.set_ylim(ylo, yhi)
+    a1.set_aspect("equal")
+    lens(a1, D, 1.75, w=0.22)
+    a1.text(D, 1.95, "rear lens\ngroup", ha="center", fontsize=8.4)
+    a1.plot([zxp, zxp], [-rxp, rxp], color=C["green"], lw=2.2, ls=(0, (2, 1.5)))
+    a1.text(zxp, -rxp - 0.15, "exit pupil (XP)\n(virtual image of the\nstop, distance z_XP)",
+            ha="center", va="top", fontsize=7.4, color=C["green"])
+    a1.plot([p[0] for p in ext], [p[1] for p in ext], color=C["red"], lw=1.1, ls=(0, (4, 2.5)))
+    a1.fill_between([D, zi], [y2u, y4u], [y2l, y4l], color=FILL["sky"], alpha=.6, zorder=0)
+    a1.plot([D, zi], [y2u, y4u], color=C["purple"], lw=1.3, label="rim rays")
+    a1.plot([D, zi], [y2l, y4l], color=C["purple"], lw=1.3)
+    a1.plot([D, zi], [chief[3][1], chief[4][1]], color=C["red"], lw=2.0, label="chief ray")
+    a1.plot([zi, zi], [ylo + 0.1, yhi - 0.1], color=C["dark"], lw=1.6)
+    a1.text(zi, ylo + 0.15, "sensor", ha="center", va="bottom", fontsize=9)
+    a1.plot([zi, zi + 0.6], [yi, yi], color=C["grey"], lw=1, ls="--")
+    a1.text(zi + 0.65, yi, "local\nnormal", fontsize=7.6, color=C["grey"], va="center")
+    a1.annotate("CRA  theta'", (zi, yi), xytext=(zi - 1.1, yi - 0.55),
+                arrowprops=dict(arrowstyle="->", color=C["dark"]), fontsize=9.3, color=C["dark"])
+    a1.plot(zi, yi, "o", color=C["dark"], ms=4, zorder=6)
+    a1.legend(loc="upper left", fontsize=8.3, framealpha=.9)
+    a1.set_title("(a) Chief and rim rays converge on one image point\n(dashed: virtual backward extension to the XP)", fontsize=8.8)
+    tag(a1, "Concept")
+
+    h = np.linspace(0, 3.2, 161)
+    for zxp_ex, col in ((3.0, C["blue"]), (6.0, C["orange"])):
+        a2.plot(h, np.degrees(np.arctan(h / zxp_ex)), color=col, label="z_XP = %.0f mm" % zxp_ex)
+    a2.set_xlabel("image height h [mm]")
+    a2.set_ylabel("CRA theta' [deg]")
+    a2.set_title("(b) CRA vs height, eq. (1.28),\ntwo example z_XP", fontsize=9.8)
+    a2.legend(loc="upper left", fontsize=9)
+    tag(a2, "Theory")
+    fig.tight_layout()
+    save(fig, out, "fig1-22_chief_marginal_ray.svg")
+
+
+def fig_pixel_stack_angular_response(out):
+    """Figure 1-23: pixel optical stack and illustrative angular acceptance (01.10 S3)."""
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.0), gridspec_kw=dict(width_ratios=[1.3, 1]))
+    a1.axis("off")
+    a1.set_xlim(-0.5, 9.5)
+    a1.set_ylim(-0.3, 4.6)
+    a1.set_aspect("equal")
+
+    def stack(x0, shift, title):
+        pd_w, cf_w, ml_w = 1.6, 1.3, 1.5
+        a1.add_patch(Rectangle((x0 - pd_w / 2, 0.0), pd_w, 0.9, fc=FILL["grey"], ec=C["dark"], lw=1.3))
+        a1.text(x0, 0.45, "photodiode", ha="center", va="center", fontsize=7.4)
+        a1.add_patch(Rectangle((x0 - pd_w / 2, 0.9), pd_w, 1.1, fc="white", ec=C["grey"], lw=1.1))
+        a1.text(x0, 1.45, "light guide /\nmetal stack", ha="center", va="center", fontsize=7.0)
+        cx = x0 + shift
+        a1.add_patch(Rectangle((cx - cf_w / 2, 2.0), cf_w, 0.55, fc=FILL["green"], ec=C["green"], lw=1.3))
+        a1.text(cx, 2.275, "CFA", ha="center", va="center", fontsize=7.4)
+        t = np.linspace(-1, 1, 40)
+        mlx = cx + ml_w / 2 * t
+        mly = 2.55 + 0.42 * (1 - t ** 2)
+        a1.fill(mlx, mly, fc=FILL["sky"], ec=C["blue"], lw=1.3)
+        a1.text(cx, 3.25, "microlens", ha="center", fontsize=7.4)
+        ang = 0 if shift == 0 else 22
+        x_src = cx - 1.6 * math.tan(math.radians(ang))
+        arrow(a1, (x_src, 4.3), (cx, 2.9), color=C["orange"], lw=1.6)
+        arrow(a1, (cx, 2.9), (x0, 0.95), color=C["orange"], lw=1.4, ls=(0, (3, 2)))
+        a1.text(x0, -0.22, title, ha="center", fontsize=8.3)
+
+    stack(2.2, 0.0, "array centre: no shift, CRA = 0")
+    stack(7.0, -0.55, "near array edge: microlens + CFA\nshifted toward centre")
+    a1.set_title("(a) CMOS pixel optical stack", fontsize=10)
+    tag(a1, "Concept")
+
+    dth = np.linspace(-40, 40, 161)
+    dthc = 15.0
+    A = np.exp(-(dth / dthc) ** 2)
+    a2.plot(dth, A, color=C["blue"])
+    a2.axvline(0, color=C["grey"], lw=1, ls=":")
+    a2.text(0.5, 1.03, "pixel's own\ndesign CRA", fontsize=7.8, color=C["grey"])
+    a2.set_xlabel("angle from the pixel's design CRA,\ndelta-theta [deg]")
+    a2.set_ylabel("illustrative acceptance A(delta-theta)")
+    a2.set_ylim(0, 1.18)
+    a2.set_title("(b) Illustrative acceptance model,\neq. (1.33)", fontsize=9.8)
+    tag(a2, "Theory")
+    fig.tight_layout()
+    save(fig, out, "fig1-23_pixel_stack_angular_response.svg")
+
+
+def fig_fnumber_cos4_derivation(out):
+    """Figure 1-24: beam half-angle vs F-number, and the cos^4 derivation geometry (01.10 S4)."""
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.0))
+    Nw = np.linspace(0.9, 10, 161)
+    u = np.degrees(np.arctan(1.0 / (2 * Nw)))
+    a1.plot(Nw, u, color=C["blue"])
+    for n in (1.4, 2.0, 4.0, 8.0):
+        uu = math.degrees(math.atan(1.0 / (2 * n)))
+        a1.plot(n, uu, "o", color=C["red"], ms=4)
+        a1.annotate("N_w=%.1f: %.1f deg" % (n, uu), (n, uu), xytext=(n + 0.3, uu + 2), fontsize=8.1)
+    a1.set_xlabel("working F-number N_w")
+    a1.set_ylabel("marginal-ray half-angle u [deg] (paraxial)")
+    a1.set_title("(a) Beam half-angle vs F-number\n(paraxial: tan u = 1/(2 N_w))", fontsize=9.3)
+    tag(a1, "Theory")
+
+    a2.axis("off")
+    a2.set_xlim(-1.2, 3.6)
+    a2.set_ylim(-2.3, 2.0)
+    a2.set_aspect("equal")
+    z = 1.8
+    th = 32.0
+    tr = math.radians(th)
+    a2.plot([0, 0], [1.1, -2.0], color=C["grey"], lw=1, ls=(0, (6, 3)))
+    a2.add_patch(Circle((0, 0.9), 0.35, fc=FILL["green"], ec=C["green"], lw=1.3))
+    a2.text(0, 1.35, "exit pupil,\nface-on (on axis)", ha="center", va="bottom", fontsize=7.2, color=C["green"])
+    a2.add_patch(Ellipse((1.7, 0.9), 0.35 * math.cos(tr) * 2, 0.35 * 2, fc=FILL["sky"], ec=C["blue"], lw=1.2))
+    a2.text(1.7, 1.35, "same pupil,\nforeshortened by cos(theta')\nas seen off-axis", ha="center", va="bottom", fontsize=7.0, color=C["blue"])
+    px, py = z * math.tan(tr), 0.9 - z
+    a2.plot([0, px], [0.9, py], color=C["red"], lw=1.8)
+    a2.plot(px, py, "o", color=C["dark"], ms=4)
+    a2.text(px + 0.1, py, "sensor point", fontsize=7.8, va="center")
+    mx, my = px * 0.5, (0.9 + py) * 0.5
+    a2.text(mx + 0.15, my, "r = z_XP / cos(theta')\n(inverse-square: cos^2)", fontsize=7.2, color=C["dark"])
+    a2.plot([px, px], [py, py - 0.6], color=C["dark"], lw=1.2, ls="--")
+    a2.text(px + 0.08, py - 0.65, "sensor normal", fontsize=7.2)
+    arc_t = np.linspace(-90, -90 + th, 24)
+    a2.plot(px + 0.3 * np.cos(np.radians(arc_t)), py + 0.3 * np.sin(np.radians(arc_t)), color=C["dark"], lw=1.1)
+    a2.text(px + 0.38, py - 0.3, "theta'\n(Lambert cosine)", fontsize=7.2)
+    a2.set_title("(b) Geometric construction\nbehind eq. (1.32)", fontsize=9.6)
+    tag(a2, "Concept")
+    fig.tight_layout()
+    save(fig, out, "fig1-24_fnumber_cos4_derivation.svg")
+
+
+def fig_vignetting_types(out):
+    """Figure 1-25: optical vignetting (cat's-eye) vs mechanical vignetting (01.10 S5)."""
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.0))
+    a1.axis("off")
+    a1.set_xlim(-1.8, 1.8)
+    a1.set_ylim(-1.6, 1.6)
+    a1.set_aspect("equal")
+    a1.add_patch(Circle((0, 0), 1.0, fc="none", ec=C["grey"], lw=1.1, ls=":"))
+    a1.text(0, 1.15, "on-axis aperture (full circle)", ha="center", fontsize=7.8, color=C["grey"])
+    a1.add_patch(Circle((-0.28, 0), 1.0, fc=FILL["blue"], ec=C["blue"], lw=1.3, alpha=.55))
+    a1.add_patch(Circle((0.28, 0), 0.85, fc=FILL["orange"], ec=C["orange"], lw=1.3, alpha=.55))
+    a1.text(0, -1.35, "two internal apertures, offset as seen from\nan off-axis point: overlap = \"cat's-eye\" opening",
+            ha="center", fontsize=8.0)
+    a1.set_title("(a) Optical vignetting", fontsize=10)
+    tag(a1, "Concept")
+
+    a2.axis("off")
+    apx, apr = 0.6, 1.0
+    ipx, y_img = 5.6, 1.3
+    edge_x, edge_half = 3.8, 0.9
+    a2.set_xlim(-0.3, ipx + 0.9)
+    a2.set_ylim(-2.3, 2.5)
+    a2.set_aspect("equal")
+    frac = (edge_x - apx) / (ipx - apx)
+    for y0 in np.linspace(-apr, apr, 13):
+        y_edge = y0 + (y_img - y0) * frac
+        clipped = abs(y_edge) > edge_half
+        col, ls = (C["grey"], ":") if clipped else (C["orange"], "-")
+        a2.plot([apx, ipx], [y0, y_img], color=col, lw=1.3, ls=ls)
+    a2.add_patch(Ellipse((apx, 0), 0.3, 2 * apr, fc=FILL["sky"], ec=C["blue"], lw=1.3))
+    a2.text(apx, apr + 0.25, "aperture\nstop", ha="center", fontsize=7.8)
+    a2.plot([edge_x, edge_x], [edge_half, 1.9], color=C["dark"], lw=3)
+    a2.plot([edge_x, edge_x], [-1.95, -edge_half], color=C["dark"], lw=3)
+    a2.text(edge_x, 2.35, "mechanical edge\n(barrel / hood / housing)", ha="center", va="top", fontsize=7.6)
+    a2.plot(ipx, y_img, "o", color=C["dark"], ms=4)
+    a2.text(ipx + 0.12, y_img, "off-axis\nimage point", fontsize=7.8, va="center")
+    a2.text(0, -2.3, "grey dotted: ray blocked by the edge.  Orange: transmitted. Illustrative geometry only.",
+            ha="left", va="bottom", fontsize=7.4, color=C["grey"])
+    a2.set_title("(b) Mechanical vignetting", fontsize=10)
+    tag(a2, "Concept")
+    fig.tight_layout()
+    save(fig, out, "fig1-25_optical_mechanical_vignetting.svg")
+
+
+def fig_cra_curve_matching(out):
+    """Figure 1-26: lens vs sensor CRA curves with a tolerance band (01.10 S6)."""
+    h = np.linspace(0, 3.0, 161)
+    sensor_cra = 30.0 * (h / 3.0) ** 1.05
+    lens_cra = 30.0 * (h / 3.0) ** 0.85
+    tol = 5.0
+    fig, ax = plt.subplots(figsize=(7.4, 4.3))
+    ax.fill_between(h, sensor_cra - tol, sensor_cra + tol, color=FILL["green"], alpha=.6,
+                     label="example +/- %.0f deg tolerance band\n(a vendor's own figure, not universal)" % tol)
+    ax.plot(h, sensor_cra, color=C["green"], lw=2.0, label="sensor design CRA (example)")
+    ax.plot(h, lens_cra, color=C["blue"], lw=2.0, label="lens CRA (example)")
+    diff = np.abs(lens_cra - sensor_cra)
+    i_max = int(np.argmax(diff))
+    ax.annotate("max |difference| = %.1f deg\nat h = %.2f mm" % (diff[i_max], h[i_max]),
+                (h[i_max], lens_cra[i_max]), xytext=(h[i_max] - 1.6, lens_cra[i_max] + 6),
+                arrowprops=dict(arrowstyle="->", color=C["red"]), fontsize=9, color=C["red"])
+    ax.set_xlabel("image height h [mm]")
+    ax.set_ylabel("CRA [deg]")
+    ax.set_title("Lens vs sensor CRA curves and an example tolerance band\n(illustrative numbers, not a real device)", fontsize=10)
+    ax.legend(loc="upper left", fontsize=8.3)
+    tag(ax, "Theory")
+    fig.tight_layout()
+    save(fig, out, "fig1-26_cra_curve_matching.svg")
+
+
+def fig_rgb_color_shading(out):
+    """Figure 1-27: per-channel RAW response divergence and the resulting colour cast (01.10 S7)."""
+    h = np.linspace(0, 3.0, 151)
+    ri0 = np.cos(np.arctan(h / 3.0)) ** 4
+    widths = {"R": 3.6, "G": 3.0, "B": 2.5}
+    colors = {"R": C["red"], "G": C["green"], "B": C["blue"]}
+    chans = {k: ri0 * np.exp(-(h / w) ** 2 * 0.35) for k, w in widths.items()}
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.0), gridspec_kw=dict(width_ratios=[1.3, 1]))
+    for k in ("R", "G", "B"):
+        a1.plot(h, chans[k], color=colors[k], label="RAW_%s(h)" % k)
+    a1.set_xlabel("image height h [mm]")
+    a1.set_ylabel("relative response")
+    a1.set_title("(a) Per-channel RAW response, eq. (1.34)\n(illustrative widths, not measured)", fontsize=9.2)
+    a1.legend(loc="lower left", fontsize=9)
+    tag(a1, "Theory")
+
+    a2.axis("off")
+    a2.set_xlim(-0.6, 11.8)
+    a2.set_ylim(-0.6, 2.1)
+    step = 4.0
+    for i, hh in enumerate((0.0, 1.5, 3.0)):
+        idx = int(np.argmin(np.abs(h - hh)))
+        r, g, bb = chans["R"][idx], chans["G"][idx], chans["B"][idx]
+        m = max(r, g, bb, 1e-9)
+        col = (r / m, g / m, bb / m)
+        cx = i * step
+        a2.add_patch(Rectangle((cx, 0), 2.6, 1.3, fc=col, ec=C["dark"], lw=1.1))
+        a2.text(cx + 1.3, -0.28, "h = %.1f mm" % hh, ha="center", fontsize=8.3)
+        a2.text(cx + 1.3, 1.5, "R:G:B\n%.2f : 1.00 : %.2f" % (r / g, bb / g), ha="center", va="bottom", fontsize=7.2)
+    a2.set_title("(b) Resulting colour cast relative to G\n(swatch, illustrative)", fontsize=9.2)
+    tag(a2, "Concept")
+    fig.tight_layout()
+    save(fig, out, "fig1-27_rgb_color_shading.svg")
+
+
+def fig_mesh_lsc(out):
+    """Figure 1-28: mesh-based LSC gain map and bilinear interpolation (01.10 S9)."""
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.2), gridspec_kw=dict(width_ratios=[1.2, 1]))
+    nx, ny = 7, 5
+    xs = np.linspace(-1, 1, nx)
+    ys = np.linspace(-0.68, 0.68, ny)
+    a1.add_patch(Rectangle((-1, -0.68), 2, 1.36, fc=FILL["grey"], ec=C["grey"], lw=1.0))
+    gmax = 2.2
+    for yy in ys:
+        a1.plot(xs, [yy] * nx, color=C["dark"], lw=.5, alpha=.5)
+    for xx in xs:
+        a1.plot([xx] * ny, ys, color=C["dark"], lw=.5, alpha=.5)
+    for yy in ys:
+        for xx in xs:
+            r2 = xx ** 2 + (yy / 0.68) ** 2
+            gg = 1.0 + (gmax - 1.0) * min(r2, 1.0)
+            size = 40 + 90 * (gg - 1.0) / (gmax - 1.0)
+            a1.scatter(xx, yy, s=size, color=C["red"], alpha=.75, zorder=5)
+    a1.set_xlim(-1.15, 1.15)
+    a1.set_ylim(-0.85, 0.85)
+    a1.set_aspect("equal")
+    a1.axis("off")
+    a1.text(0, 0.78, "mesh node, marker size/colour ~ gain G_c(h)", ha="center", fontsize=8.3)
+    a1.set_title("(a) Sparse gain mesh over the image", fontsize=10)
+    tag(a1, "Concept")
+
+    a2.set_xlim(-0.3, 1.3)
+    a2.set_ylim(-0.3, 1.3)
+    a2.set_aspect("equal")
+    nodes = {(0, 0): 1.0, (1, 0): 1.3, (0, 1): 1.25, (1, 1): 1.7}
+    for (xx, yy), gg in nodes.items():
+        a2.plot(xx, yy, "o", color=C["red"], ms=9)
+        a2.text(xx, yy + 0.08, "%.2f" % gg, ha="center", fontsize=9, color=C["red"])
+    a2.add_patch(Rectangle((0, 0), 1, 1, fc="none", ec=C["dark"], lw=1.2))
+    px, py = 0.35, 0.6
+    g00, g10, g01, g11 = nodes[(0, 0)], nodes[(1, 0)], nodes[(0, 1)], nodes[(1, 1)]
+    gi = g00 * (1 - px) * (1 - py) + g10 * px * (1 - py) + g01 * (1 - px) * py + g11 * px * py
+    a2.plot(px, py, "s", color=C["blue"], ms=8)
+    a2.annotate("pixel: G = %.3f\n(bilinear)" % gi, (px, py), xytext=(px + 0.15, py - 0.22),
+                arrowprops=dict(arrowstyle="->", color=C["blue"]), fontsize=8.6, color=C["blue"])
+    a2.axis("off")
+    a2.set_title("(b) Bilinear interpolation inside\none mesh cell", fontsize=10)
+    tag(a2, "Concept")
+    fig.tight_layout()
+    save(fig, out, "fig1-28_mesh_lsc.svg")
+
+
+def fig_lsc_noise_snr(out):
+    """Figure 1-29: signal, noise and SNR before/after LSC gain (01.10 S10)."""
+    a, b = 0.5, 4.0
+    x0 = 2000.0
+    h = np.linspace(0, 3.0, 151)
+    ri0 = np.cos(np.arctan(h / 3.0)) ** 4
+    x = x0 * ri0
+    noise_before = np.sqrt(a * x + b)
+    snr_before = x / noise_before
+    gmax = 6.0
+    gain = np.clip(1.0 / np.clip(ri0, 1e-6, None), 1.0, gmax)
+    x_after = gain * x
+    noise_after = gain * noise_before
+    snr_after = x_after / noise_after
+    fig, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.6, 3.9))
+    a1.plot(h, x, color=C["grey"], label="before (falling)")
+    a1.plot(h, x_after, color=C["blue"], label="after (restored)")
+    a1.set_xlabel("image height h [mm]")
+    a1.set_ylabel("mean signal [DN]")
+    a1.set_title("(a) Signal", fontsize=10)
+    a1.set_ylim(top=x0 * 1.18)  # headroom so the provenance tag does not cover the flat "after" line
+    a1.legend(fontsize=8.3, loc="center left")
+    tag(a1, "Theory")
+    a2.plot(h, noise_before, color=C["grey"], label="before")
+    a2.plot(h, noise_after, color=C["orange"], label="after (amplified)")
+    a2.set_xlabel("image height h [mm]")
+    a2.set_ylabel("noise std dev [DN]")
+    a2.set_title("(b) Noise", fontsize=10)
+    a2.set_ylim(top=noise_after.max() * 1.18)  # headroom so the provenance tag does not cover the curve
+    a2.legend(fontsize=8.3, loc="upper left")
+    tag(a2, "Theory")
+    a3.plot(h, snr_before, color=C["dark"], lw=2.6, label="before")
+    a3.plot(h, snr_after, color=C["red"], lw=1.3, ls="--", label="after (coincides)")
+    a3.set_xlabel("image height h [mm]")
+    a3.set_ylabel("SNR")
+    a3.set_title("(c) SNR, eq. (1.38)", fontsize=10)
+    a3.legend(fontsize=8.3)
+    tag(a3, "Theory")
+    fig.tight_layout()
+    save(fig, out, "fig1-29_lsc_noise_snr.svg")
+
+
 # --------------------------------------------------------------------------- 01.11
 def fig_spectrum(out):
     lam = [400, 450, 500, 550, 600, 650, 700]
@@ -771,7 +1117,10 @@ def fig_filter_shift(out):
 
 FIGURES = [fig_thick_lens, fig_pupils, fig_image_distance, fig_fov, fig_f_vs_t, fig_coc, fig_dof, fig_airy,
            fig_psf_lsf_esf, fig_mtf, fig_alias, fig_q, fig_chromatic, fig_field_curvature, fig_distortion_grids,
-           fig_distortion_curve, fig_perspective, fig_relative_illumination, fig_cra, fig_spectrum, fig_filter_shift]
+           fig_distortion_curve, fig_perspective, fig_relative_illumination, fig_cra,
+           fig_chief_marginal_ray, fig_pixel_stack_angular_response, fig_fnumber_cos4_derivation,
+           fig_vignetting_types, fig_cra_curve_matching, fig_rgb_color_shading, fig_mesh_lsc, fig_lsc_noise_snr,
+           fig_spectrum, fig_filter_shift]
 
 
 def main():
